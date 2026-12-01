@@ -179,23 +179,6 @@ button {
     opacity 0.4s,
     transform 0.4s;
 }
-.eyebrow {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-size: 9px;
-  letter-spacing: 2px;
-  font-weight: 500;
-  margin: 0 0 23px;
-  line-height: 1.5;
-  color: #628677;
-}
-.eyebrow > span {
-  width: 5px;
-  height: 5px;
-  background: #bba574;
-  border-radius: 50%;
-}
 .welcome h1 {
   font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
   font-size: 36px;
@@ -208,37 +191,12 @@ button {
   font-size: 33px;
   letter-spacing: 0;
 }
-.title-dot {
-  color: #ad9e73;
-}
 .welcome-story {
   font-size: 12px;
   line-height: 2.1;
   color: #5c7e73;
   letter-spacing: 0.3px;
   margin: 0 0 25px;
-}
-.welcome-instructions {
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-  width: 294px;
-}
-.welcome-instructions p {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-size: 10px;
-  line-height: 1.7;
-  color: #69887c;
-  margin: 9px 0;
-}
-.welcome-instructions b {
-  font-weight: 500;
-  color: #385d50;
-}
-.instruction-symbol {
-  font-size: 17px;
-  width: 18px;
 }
 .primary-button {
   display: flex;
@@ -264,25 +222,6 @@ button {
 .primary-button > span {
   font-size: 19px;
   line-height: 1;
-}
-.channel-link {
-  display: flex;
-  justify-content: space-between;
-  width: 225px;
-  background: none;
-  padding: 14px 2px 6px;
-  font-family: Georgia, serif;
-  font-size: 12px;
-  color: #5c7b6a;
-}
-.channel-link span {
-  font-size: 17px;
-}
-.welcome-note {
-  font-size: 9px;
-  letter-spacing: 0.4px;
-  color: #789385;
-  margin: 17px 0 0;
 }
 .exploring .welcome {
   opacity: 0;
@@ -455,12 +394,6 @@ button {
   border-radius: 50%;
   background: #345e50;
 }
-.compass {
-  position: absolute;
-  right: 42px;
-  bottom: 150px;
-  display: none;
-}
 .bottom-bar {
   position: absolute;
   left: 38px;
@@ -557,22 +490,6 @@ button {
   background: #f7f8ed73;
   transition: opacity 0.3s;
 }
-.work-panel {
-  position: absolute;
-  top: 110px;
-  right: 35px;
-  bottom: 115px;
-  width: 333px;
-  background: #fffcf3f5;
-  border: 1px solid #fff;
-  border-radius: 17px;
-  box-shadow: 0 14px 55px #264e411a;
-  z-index: 6;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #c2ceb9 transparent;
-  animation: slideIn 0.35s ease-out;
-}
 .close-button {
   position: absolute;
   top: 13px;
@@ -590,127 +507,6 @@ button {
 }
 .close-button:hover {
   background: #e7ecdc;
-}
-.panel-scene {
-  height: 153px;
-  position: relative;
-  background: linear-gradient(145deg, #e6ecda, #f5ecd8);
-  color: #9b997a;
-  border-radius: 16px 16px 0 0;
-  padding: 18px 22px;
-}
-.panel-scene > span {
-  position: absolute;
-  left: 22px;
-  top: 20px;
-  font:
-    italic 32px Georgia,
-    serif;
-  opacity: 0.45;
-}
-.panel-scene svg {
-  position: absolute;
-  left: 65px;
-  top: 7px;
-  width: 220px;
-  height: 110px;
-}
-.panel-scene > p {
-  position: absolute;
-  bottom: 10px;
-  left: 22px;
-  font-size: 7px;
-  letter-spacing: 2px;
-  color: #818e74;
-}
-.panel-body {
-  padding: 23px 25px 21px;
-}
-.panel-body .eyebrow {
-  font-size: 8px;
-  margin-bottom: 11px;
-}
-.panel-body h2 {
-  font-family: "Songti SC", serif;
-  font-size: 28px;
-  font-weight: 400;
-  letter-spacing: 2px;
-  margin: 0 0 16px;
-}
-.work-intro {
-  font-family: "Songti SC", serif;
-  font-size: 13px;
-  line-height: 1.9;
-  color: #536f61;
-  margin: 0 0 13px;
-}
-#work-description {
-  font-size: 10px;
-  line-height: 1.9;
-  color: #7a8b7b;
-  margin: 0 0 21px;
-}
-.section-row {
-  display: flex;
-  gap: 14px;
-  padding: 13px 0;
-  border-top: 1px solid #6c7b6217;
-}
-.section-row > span {
-  font:
-    italic 14px Georgia,
-    serif;
-  color: #a5ad90;
-  line-height: 1.7;
-}
-.section-row h3 {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 1px;
-  margin: 0 0 5px;
-}
-.section-row p {
-  font-size: 10px;
-  line-height: 1.6;
-  color: #88917f;
-  margin: 0;
-}
-.pending-note {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
-  margin-top: 15px;
-  padding: 11px 12px;
-  background: #e8eddf80;
-  border-radius: 7px;
-  color: #819079;
-}
-.pending-note > span {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #a6b08e;
-  margin-top: 5px;
-  flex-shrink: 0;
-}
-.pending-note p {
-  margin: 0;
-  font-size: 10px;
-  line-height: 1.7;
-}
-.pending-note small {
-  display: block;
-  font-size: 8px;
-  color: #9aa18f;
-}
-.continue-button {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  padding: 15px 0 0;
-  background: none;
-  color: #557b65;
-  font-size: 11px;
 }
 .panel-open .island-tools {
   opacity: 0;
@@ -750,22 +546,12 @@ button {
   transition: opacity 0.7s;
   pointer-events: none;
 }
-.loading-island {
-  font-size: 45px;
-  color: #779c7d;
-  animation: turn 8s linear infinite;
-}
 #loading p {
   font:
     16px "Songti SC",
     serif;
   letter-spacing: 2px;
   margin: 25px 0 13px;
-}
-#loading > span {
-  font-size: 7px;
-  letter-spacing: 2px;
-  color: #8da391;
 }
 #loading.loaded {
   opacity: 0;
@@ -814,11 +600,6 @@ dialog dd {
   line-height: 1.8;
   margin: 0;
   color: #7d8d78;
-}
-.help-foot {
-  font-size: 10px;
-  line-height: 1.8;
-  color: #93a088;
 }
 dialog .primary-button {
   width: 100%;
@@ -883,14 +664,6 @@ body[data-theme="desert"] .primary-button {
 body[data-theme="ocean"] .primary-button {
   background: #5e7e9f;
 }
-body[data-theme="desert"] .panel-scene {
-  background: linear-gradient(145deg, #ecddc2, #f6ead8);
-  color: #b09c7f;
-}
-body[data-theme="ocean"] .panel-scene {
-  background: linear-gradient(145deg, #dce5ed, #e5ddea);
-  color: #92a1b5;
-}
 @keyframes slideIn {
   from {
     opacity: 0;
@@ -916,12 +689,6 @@ body[data-theme="ocean"] .panel-scene {
   }
   .welcome h1 > span {
     font-size: 37px;
-  }
-  .work-panel {
-    width: 365px;
-  }
-  .panel-body {
-    padding: 28px;
   }
   .welcome-story {
     font-size: 13px;
@@ -960,10 +727,6 @@ body[data-theme="ocean"] .panel-scene {
   }
   .island-tools {
     right: 22px;
-  }
-  .work-panel {
-    right: 22px;
-    width: 310px;
   }
   .discovery {
     min-width: 65px;
@@ -1038,11 +801,6 @@ body[data-theme="ocean"] .panel-scene {
     border-radius: 15px;
     box-shadow: 0 10px 40px #315a4d12;
   }
-  .welcome .eyebrow {
-    font-size: 7px;
-    margin-bottom: 11px;
-    letter-spacing: 1.6px;
-  }
   .welcome h1 {
     font-size: 25px;
     line-height: 1.35;
@@ -1056,29 +814,10 @@ body[data-theme="ocean"] .panel-scene {
     line-height: 1.9;
     margin-bottom: 14px;
   }
-  .welcome-instructions {
-    width: 100%;
-    padding-top: 5px;
-  }
-  .welcome-instructions p {
-    font-size: 9px;
-    margin: 6px 0;
-  }
   .welcome .primary-button {
     width: 100%;
     margin-top: 17px;
     padding: 11px 16px;
-  }
-  .channel-link {
-    width: 100%;
-    font-size: 10px;
-    padding: 10px 0 0;
-  }
-  .welcome-note {
-    display: none;
-  }
-  .welcome-instructions .instruction-symbol {
-    font-size: 15px;
   }
   .bottom-bar {
     left: 12px;
@@ -1147,58 +886,6 @@ body[data-theme="ocean"] .panel-scene {
     padding: 6px 10px;
     white-space: nowrap;
     max-width: 95vw;
-  }
-  .work-panel {
-    left: 14px;
-    right: 14px;
-    top: auto;
-    bottom: 90px;
-    width: auto;
-    max-height: 51svh;
-    border-radius: 14px;
-  }
-  .panel-scene {
-    height: 95px;
-  }
-  .panel-scene svg {
-    height: 80px;
-    width: 150px;
-    top: -1px;
-    left: auto;
-    right: 34px;
-  }
-  .panel-scene > span {
-    font-size: 26px;
-    top: 16px;
-  }
-  .panel-scene > p {
-    bottom: 5px;
-    font-size: 6px;
-  }
-  .panel-body {
-    padding: 17px 21px;
-  }
-  .panel-body h2 {
-    font-size: 24px;
-    margin-bottom: 10px;
-  }
-  .panel-body .eyebrow {
-    font-size: 7px;
-    margin-bottom: 7px;
-  }
-  .work-intro {
-    font-size: 12px;
-    margin-bottom: 9px;
-  }
-  #work-description {
-    font-size: 10px;
-    margin-bottom: 15px;
-  }
-  .section-row {
-    padding: 10px 0;
-  }
-  .pending-note {
-    margin-top: 10px;
   }
   .panel-open .touch-pad {
     opacity: 0;
@@ -1295,27 +982,11 @@ body[data-theme="ocean"] .panel-scene {
   .welcome h1 > span {
     font-size: 27px;
   }
-  .welcome .eyebrow {
-    margin-bottom: 12px;
-  }
   .welcome-story {
     margin-bottom: 14px;
   }
   .welcome .primary-button {
     margin-top: 14px;
-  }
-  .welcome-note {
-    display: none;
-  }
-  .work-panel {
-    top: 88px;
-    bottom: 100px;
-  }
-  .panel-scene {
-    height: 110px;
-  }
-  .panel-scene svg {
-    height: 88px;
   }
   .island-tools {
     bottom: 112px;
@@ -1357,17 +1028,150 @@ body:not(.exploring) .walk-status {
     top: 20%;
     box-shadow: 0 8px 30px #315a4d0b;
   }
-  .welcome-instructions {
-    width: 100%;
-  }
   .welcome h1,
   .welcome h1 > span {
     font-size: 27px;
   }
-  .welcome .eyebrow {
-    font-size: 8px;
-  }
   .welcome .primary-button {
     margin-top: 17px;
   }
+}
+
+/* ---------- Yue Chen: shell overrides ---------- */
+.edge-light {
+  background:
+    linear-gradient(90deg, #f0f7f0e6, #eef6f0a8 24%, transparent 46%),
+    linear-gradient(0deg, #e0f1eb8c, transparent 20%, transparent 82%, #edf6ef8c);
+  transition: opacity 0.5s;
+}
+.exploring .edge-light { opacity: 0.35; }
+.panel-open .edge-light { opacity: 0; }
+.brand-copy { font-size: 17px; letter-spacing: 0.5px; }
+.brand-copy small { font-size: 11px; letter-spacing: 0.4px; margin-top: 5px; }
+.theme-picker button { font-size: 13px; letter-spacing: 0; }
+.about-button {
+  pointer-events: auto;
+  padding: 11px 19px;
+  border-radius: 28px;
+  background: #ffffefb5;
+  border: 1px solid #fff9;
+  font-size: 13px;
+  color: #3f665a;
+}
+.about-button:hover { background: #fffdf5; }
+.round-button { width: 42px; height: 42px; }
+.loading-cup { width: 62px; animation: bob 1.4s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-8px) rotate(4deg); } }
+#loading p { font: 700 18px var(--serif); }
+
+.welcome { left: 5%; top: 50%; width: 410px; transform: translateY(-50%); }
+.exploring .welcome { transform: translateY(calc(-50% + 10px)); }
+.hello { margin: 0 0 12px; font-size: 16px; color: #4d7165; }
+.welcome h1 {
+  font: 700 clamp(38px, 3.9vw, 58px)/1.24 var(--serif);
+  white-space: nowrap;
+  letter-spacing: 0;
+  margin: 0 0 20px;
+  color: #1f3d37;
+}
+.welcome-story { font-size: 15px; line-height: 1.9; letter-spacing: 0; color: #46655b; margin: 0; }
+.welcome-actions { display: flex; align-items: center; gap: 12px; margin-top: 26px; }
+.primary-button { width: auto; gap: 22px; margin: 0; padding: 15px 24px; border-radius: 99px; font-size: 15px; letter-spacing: 0; }
+.ghost-button { padding: 14px 22px; border-radius: 99px; background: #fffef6c4; color: #27493f; font-size: 15px; }
+.ghost-button:hover { background: #fffef6; }
+.entries { margin-top: 30px; padding-top: 20px; border-top: 1px solid #365f4a26; }
+.entries p { margin: 0 0 11px; font-size: 13px; color: #5d7f72; }
+#entries { display: flex; flex-wrap: wrap; gap: 8px; }
+#entries button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px 9px 12px;
+  border-radius: 99px;
+  background: #fffef6b8;
+  font-size: 14px;
+  color: #27493f;
+  transition: background 0.2s, transform 0.2s;
+}
+#entries button:hover { background: #fffef6; transform: translateY(-2px); }
+#entries i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+
+.camp-label { gap: 10px; padding: 9px 17px 9px 13px; font-size: 12px; letter-spacing: 0; border-radius: 16px; text-align: left; color: #5b7468; }
+.camp-label > i { width: 10px; height: 10px; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.camp-label > span:first-child, .camp-label > span { display: block; width: auto; height: auto; border: 0; font: inherit; color: inherit; line-height: 1.45; }
+.camp-label b { display: block; font: 700 16px/1.3 var(--serif); color: #1f3d37; }
+.panel-open .camp-label { opacity: 0; pointer-events: none; }
+.panel-open .walk-status { opacity: 0; }
+
+.world-caption > span { font-size: 11px; letter-spacing: 1px; }
+.world-caption p { font: 700 14px/1.5 var(--serif); letter-spacing: 0; margin-top: 5px; }
+.category-nav button { font-size: 14px; padding: 12px 17px; gap: 9px; color: #3f6054; }
+.category-nav i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.category-nav button.active { background: var(--c); color: #fff; }
+.category-nav button.active i { background: #fff; }
+.discovery > span:first-child { font: 700 32px var(--serif); }
+.discovery > span:last-child { font-size: 12px; }
+.discovery small { font-size: 12px; letter-spacing: 0; }
+.walk-status { font-size: 13px; letter-spacing: 0; background: #f7f8edb0; }
+.overview-button { font-size: 13px; }
+.map-caption { font-size: 11px; letter-spacing: 0; }
+.map-site { background: var(--c); }
+.map-site.visited { background: var(--c); }
+#toast { font-size: 14px; }
+dialog h2 { font: 700 26px var(--serif); letter-spacing: 0; }
+.help-intro, dialog dt, dialog dd { font-size: 14px; }
+.close-button { top: 18px; right: 18px; width: 34px; height: 34px; }
+
+@media (min-width: 701px) {
+  .panel-open .bottom-bar { right: calc(min(860px, 60vw) + 34px); left: 20px; justify-content: center; }
+  .panel-open .world-caption, .panel-open .discovery { display: none; }
+  .panel-open .category-nav { margin: 0; flex-wrap: wrap; justify-content: center; }
+  .panel-open .top-controls { visibility: hidden; }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .welcome .primary-button { margin: 0; }
+  .welcome { width: 400px; left: 24px; top: 50%; padding: 26px; background: #fffdf2d9; }
+  .welcome h1 { font-size: 38px; margin-bottom: 14px; }
+  .reader { width: 66vw; }
+  .panel-open .bottom-bar { right: calc(66vw + 24px); }
+  .panel-open .category-nav { flex-direction: column; }
+  .brand-copy small { display: none; }
+}
+@media (max-height: 720px) and (min-width: 701px) {
+  .welcome { top: 48%; }
+  .welcome h1 { font-size: 38px; margin-bottom: 12px; }
+  .entries { margin-top: 20px; padding-top: 14px; }
+  .welcome-actions { margin-top: 18px; }
+}
+@media (max-width: 700px) {
+  .edge-light { opacity: 0.5; }
+  .brand-copy { font-size: 15px; white-space: nowrap; padding-top: 8px; }
+  .brand-copy small { display: none; }
+  .top-controls { max-width: 176px; }
+  .theme-picker { display: none; }
+  .about-button { padding: 8px 15px; }
+  .round-button { width: 36px; height: 36px; }
+  .welcome { left: 14px; top: auto; bottom: 100px; width: calc(100% - 28px); padding: 22px 20px 20px; border-radius: 22px; transform: none; background: #fffdf2ee; }
+  .exploring .welcome { transform: translateY(10px); }
+  .hello { font-size: 14px; margin-bottom: 6px; }
+  .welcome h1 { font-size: 29px; line-height: 1.3; margin-bottom: 10px; }
+  .welcome-story { font-size: 14px; line-height: 1.75; }
+  .welcome-actions { margin-top: 16px; gap: 8px; }
+  .welcome .primary-button { width: auto; margin: 0; padding: 13px 19px; font-size: 15px; gap: 12px; }
+  .ghost-button { padding: 13px 16px; font-size: 14px; background: #e9efe0; }
+  .entries { margin-top: 16px; padding-top: 13px; }
+  .entries p { margin-bottom: 8px; }
+  #entries { gap: 6px; }
+  #entries button { padding: 7px 12px 7px 10px; font-size: 13px; background: #eef2e5; }
+  .camp-label { padding: 6px 11px 6px 9px; font-size: 11px; gap: 7px; border-radius: 12px; }
+  .camp-label b { font-size: 13px; }
+  .camp-label > span:first-child { width: auto; height: auto; }
+  body:not(.exploring) .camp-label { opacity: 0; }
+  .category-nav button { font-size: 12px; padding: 9px 8px; gap: 6px; flex: 1; align-items: center; }
+  .category-nav button.active { border-radius: 9px; }
+  .walk-status { font-size: 12px; }
+  .overview-button { font-size: 12px; }
+  .map-caption { display: none; }
+  .panel-open .bottom-bar, .panel-open .topbar { opacity: 0; pointer-events: none; }
+  .panel-open .topbar button, .panel-open .bottom-bar button { pointer-events: none; }
 }

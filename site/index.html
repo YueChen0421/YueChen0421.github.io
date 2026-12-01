@@ -8,142 +8,63 @@
     <link rel="icon" href="data:," />
     <meta
       name="description"
-      content="Yue Chen 的个人作品集。"
+      content="理解用户，验证判断，推动增长落地。陈越的个人作品集。"
     />
-    <title>Yue Chen 的小岛 · 个人作品集</title>
+    <title>Yue Chen 全画像</title>
   </head>
   <body data-theme="forest">
     <main id="app">
-      <div id="world" aria-label="Yue Chen 的小岛三维场景"></div>
+      <div id="world" aria-label="三维小岛"></div>
       <div class="edge-light" aria-hidden="true"></div>
       <div id="loading" role="status">
-        <div class="loading-island">✳</div>
-        <p>正在抵达你的好奇心小岛…</p>
-        <span>A LITTLE WORLD, A LOT TO DISCOVER.</span>
+        <svg class="loading-cup" viewBox="0 0 120 200" aria-hidden="true"><path d="M18 54H102L93 180Q92 188 84 188H36Q28 188 27 180Z" fill="#fff"/><path class="loading-fill" d="M22 100H98L93 180Q92 188 84 188H36Q28 188 27 180Z" fill="#ff9a72"/><path d="M20 46Q60 2 100 46Z" fill="#fff" opacity=".8"/><rect x="12" y="44" width="96" height="11" rx="5.5" fill="#fff"/><path d="M70 50 82 2" stroke="#ff9a72" stroke-width="6" stroke-linecap="round"/></svg>
+        <p>正在登岛…</p>
       </div>
       <header class="topbar">
-        <button id="home" class="brand" aria-label="显示欢迎介绍">
+        <button id="home" class="brand" aria-label="回到首页">
           <span class="brand-mark">y<span>·</span></span
-          ><span class="brand-copy"
-            >Yue Chen 的小岛<small>SELECTED WORK &amp; THINKING</small></span
-          >
+          ><span class="brand-copy">Yue Chen 全画像<small>Selected work &amp; thinking</small></span>
         </button>
         <div class="top-controls">
+          <button id="about" class="about-button">关于我</button>
           <div class="theme-picker" role="group" aria-label="小岛主题">
-            <button data-theme="forest" aria-pressed="true">
-              <span>♧</span> 森屿</button
-            ><button data-theme="desert" aria-pressed="false">
-              <span>☼</span> 沙洲</button
-            ><button data-theme="ocean" aria-pressed="false">
-              <span>≈</span> 浅海
-            </button>
+            <button data-theme="forest" aria-pressed="true"><span>♧</span>森屿</button
+            ><button data-theme="desert" aria-pressed="false"><span>☼</span>沙洲</button
+            ><button data-theme="ocean" aria-pressed="false"><span>≈</span>浅海</button>
           </div>
-          <button
-            id="sound"
-            class="round-button"
-            aria-label="开启环境音"
-            aria-pressed="false"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-            >
+          <button id="sound" class="round-button" aria-label="开启环境音" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M10 5 5 9H2v6h3l5 4V5Z" />
               <path id="sound-waves" d="m16 9 5 6m0-6-5 6" />
             </svg></button
-          ><button id="help" class="round-button" aria-label="查看玩法">
-            ?
-          </button>
+          ><button id="help" class="round-button" aria-label="查看玩法">?</button>
         </div>
       </header>
       <section id="welcome" class="welcome">
-        <p class="eyebrow"><span></span> A WORLD OF YOUR OWN</p>
-        <h1>
-          欢迎来到<br /><span>Yue Chen 的小岛<span class="title-dot">。</span></span>
-        </h1>
+        <p class="hello">你好，我是陈越。</p>
+        <h1>理解用户，<br />验证判断，<br />推动增长落地。</h1>
         <p class="welcome-story">
-          用你自己的经历，开启这段旅程。
+          我做过新品增长、全渠道经营和价格实验，也在用 AI 搭建内容与运营工作流。习惯从用户的一个选择出发，追到背后的业务机制。
         </p>
-        <div class="welcome-instructions">
-          <p>
-            <span class="instruction-symbol">↔</span><b>拖动环顾</b
-            ><span>360° 看看这座小岛</span>
-          </p>
-          <p>
-            <span class="instruction-symbol">⌖</span><b>点击行走</b
-            ><span>走近微光，发现我的故事</span>
-          </p>
+        <div class="welcome-actions">
+          <button id="explore" class="primary-button">逛逛小岛 <span>→</span></button>
+          <button class="ghost-button" data-camp-goto="business:top">看三个业务案例</button>
         </div>
-        <button id="explore" class="primary-button">
-          出发，去逛逛 <span>↗</span></button
-        ><button id="channel" class="channel-link">
-          与我联系 <span>↗</span>
-        </button>
-        <p class="welcome-note">也可以使用 WASD / 方向键自由行走</p>
+        <div class="entries" aria-label="我可以贡献什么">
+          <p>我可以贡献什么</p>
+          <div id="entries"></div>
+        </div>
       </section>
       <div id="camp-labels" aria-label="岛上的营地"></div>
-      <aside id="work" class="work-panel" aria-label="作品分类详情" hidden>
-        <button id="close-work" class="close-button" aria-label="关闭详情">
-          ×
-        </button>
-        <div class="panel-scene">
-          <span id="panel-number"></span
-          ><svg
-            id="panel-art"
-            viewBox="0 0 240 120"
-            fill="none"
-            aria-hidden="true"
-          >
-            <ellipse
-              cx="125"
-              cy="102"
-              rx="79"
-              ry="9"
-              fill="currentColor"
-              opacity=".08"
-            />
-            <path
-              d="M45 100 116 24l75 76H45Z"
-              stroke="currentColor"
-              stroke-width="1.4"
-            />
-            <path
-              d="m116 24-3 76m0-48-30 48m30-48 28 48M45 100l-15 8m161-8 15 8"
-              stroke="currentColor"
-              stroke-width="1.4"
-            />
-            <circle cx="189" cy="31" r="12" stroke="currentColor" />
-            <path
-              d="M201 31h9m-21-21V3m-20 28h-8m28 21v9"
-              stroke="currentColor"
-            />
-            <path
-              d="m39 63 4-6 4 6m-4-6v17m151 8 3-5 3 5m-3-5v12"
-              stroke="currentColor"
-            />
-          </svg>
-          <p id="panel-english"></p>
-        </div>
-        <div class="panel-body">
-          <p class="eyebrow" id="panel-category"></p>
-          <h2 id="work-title"></h2>
-          <p id="work-intro" class="work-intro"></p>
-          <p id="work-description"></p>
-          <div id="work-sections"></div>
-          <button id="continue" class="continue-button">
-            继续逛小岛 <span>→</span>
+      <aside id="work" class="reader" aria-label="内容" hidden>
+        <div class="reader-bar">
+          <nav id="reader-tabs" class="reader-tabs" aria-label="本页内容"></nav>
+          <button id="close-work" class="reader-close" aria-label="关闭">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 14 14M14 2 2 14" /></svg>
           </button>
         </div>
+        <div id="reader-scroll" class="reader-scroll" tabindex="-1"></div>
       </aside>
-      <dialog id="evidence-dialog" aria-label="查看完整图片">
-        <button id="close-evidence" aria-label="关闭图片">×</button
-        ><img alt="" />
-        <p></p>
-      </dialog>
       <aside class="island-tools">
         <button id="overview" class="overview-button">
           <svg
@@ -157,7 +78,7 @@
             <circle cx="12" cy="12" r="8" />
             <path d="M4 12h16M12 4c5 4 5 12 0 16-5-4-5-12 0-16Z" />
           </svg>
-          全岛视角 <span>↗</span>
+          全岛视角
         </button>
         <div class="minimap" aria-label="全岛位置图">
           <span class="map-north">N</span>
@@ -168,19 +89,16 @@
           </div>
           <span class="map-caption"><i></i> 你在这里</span>
         </div>
-        <div class="compass" aria-hidden="true">
-          <span id="compass-needle">↑</span><span>N</span>
-        </div>
       </aside>
       <footer class="bottom-bar">
         <div class="world-caption">
           <span id="theme-english">FOREST ISLAND</span>
-          <p id="theme-caption">把好奇心，走成一座岛。</p>
+          <p id="theme-caption">从用户的一个选择出发。</p>
         </div>
         <nav
           id="category-nav"
           class="category-nav"
-          aria-label="前往作品分类"
+          aria-label="前往营地"
         ></nav>
         <div class="discovery">
           <span id="visited-count">00</span
@@ -201,19 +119,18 @@
         <button id="close-help" class="close-button" aria-label="关闭玩法">
           ×
         </button>
-        <p class="eyebrow">A FIELD GUIDE</p>
         <h2>小岛漫游指南</h2>
         <p class="help-intro">
-          不必按顺序，也没有规定路线。<br />找到微光，就能找到一个故事。
+          不必按顺序，也没有规定路线。走进光圈，就能看到内容。
         </p>
         <dl>
           <div>
             <dt>环顾小岛</dt>
-            <dd>鼠标按住拖动 / 单指拖动，360° 旋转；视角俯仰有边界。</dd>
+            <dd>按住拖动，360° 旋转。</dd>
           </div>
           <div>
-            <dt>靠近风景</dt>
-            <dd>滚轮 / 双指捏合缩放，始终停留在舒适的观看范围。</dd>
+            <dt>远近</dt>
+            <dd>滚轮或双指捏合缩放。</dd>
           </div>
           <div>
             <dt>自由行走</dt>
@@ -222,22 +139,20 @@
           <div>
             <dt>发现故事</dt>
             <dd>
-              走进发光圆点会打开营地。点击分类或地图标记，也会带你走过去。
+              走进光圈会打开营地。点底部导航或地图标记，也会带你走过去。
             </dd>
           </div>
           <div>
             <dt>切换世界</dt>
-            <dd>森屿、沙洲、浅海拥有不同风景，营地故事和你的位置保持不变。</dd>
+            <dd>森屿、沙洲、浅海，三种风景随时切换。</dd>
           </div>
         </dl>
-        <p class="help-foot">
-          湖泊和岸边会挡住脚步，不会掉出小岛。<br />按 Esc 可关闭详情或指南。
-        </p>
+        
         <button id="help-done" class="primary-button">知道了，出发 ↗</button>
       </dialog>
       <div id="fallback" hidden>
-        <h2>这座小岛需要 WebGL 支持</h2>
-        <p>仍可通过下方分类阅读内容。换用支持 WebGL 的浏览器即可自由漫游。</p>
+        <h2>这座小岛需要 WebGL</h2>
+        <p>点底部导航可以直接看内容。</p>
       </div>
     </main>
     <script type="module" src="/src/main.js"></script>

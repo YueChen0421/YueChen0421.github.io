@@ -1,0 +1,213 @@
+import { cup, PEACH, RUBY, LEMON, fold, steps, tags, count } from "./kit.js";
+
+const seeds = () => {
+  let out = "";
+  for (let c = 0; c < 6; c++) {
+    const a0 = (c * Math.PI) / 3 + 0.12;
+    for (let r = 0; r < 3; r++)
+      for (let k = 0; k <= r + 1; k++) {
+        const a = a0 + ((k + 0.6) / (r + 2.2)) * 0.84,
+          d = 26 + r * 16;
+        out += `<ellipse class="seed" style="--i:${(c * 7 + r * 3 + k) % 13}" cx="${(100 + Math.cos(a) * d).toFixed(1)}" cy="${(100 + Math.sin(a) * d).toFixed(1)}" rx="6.4" ry="5" transform="rotate(${((a * 180) / Math.PI).toFixed(0)} ${(100 + Math.cos(a) * d).toFixed(1)} ${(100 + Math.sin(a) * d).toFixed(1)})"/>`;
+      }
+  }
+  return out;
+};
+const ringLength = 2 * Math.PI * 90,
+  outerLength = 2 * Math.PI * 104;
+
+const lane = (who, gift, color, n) => `<div class="lane" style="--lane:${color}">
+  <p class="lane-who">${who}</p>
+  <div class="lane-track">${Array.from({ length: n }, (_, i) => `<i style="--d:${((i * 2.9) / n).toFixed(2)}s;--y:${((i * 37) % 13) - 6}px"></i>`).join("")}</div>
+  <p class="ticket"><span>${gift}</span></p></div>`;
+
+const prices = ["16.9", "15.9", "14.9", "13.9"];
+
+export const tabs = [
+  ["think", "怎么想"],
+  ["peach", "桃桃"],
+  ["pomegranate", "石榴"],
+  ["pricing", "价格实验"],
+  ["collab", "怎么协作"],
+];
+
+export const html = `
+<header class="cover cover-tea">
+  <div class="awning" aria-hidden="true">${"<i></i>".repeat(11)}</div>
+  <p class="kicker">What I've Delivered</p>
+  <h2>三个项目，<br>三种业务能力。</h2>
+  <p class="lede">从一位用户的优惠选择，到整款新品的渠道组合，再到每一元让利的价值。</p>
+  <div class="counter">
+    <button data-goto="peach">${cup(PEACH)}<span><b>桃桃</b>用户转化</span></button>
+    <button data-goto="pomegranate">${cup(RUBY)}<span><b>石榴</b>全渠道经营</span></button>
+    <button data-goto="pricing">${cup({ ...LEMON, label: "13.9" })}<span><b>价格实验</b>商业判断</span></button>
+  </div>
+</header>
+
+<section id="think" class="sec sec-think">
+  <p class="kicker">How I Think</p>
+  <h3 class="big">先提出判断，<br>再让业务检验。</h3>
+  <p class="lede">单次结果提供线索，跨项目复验帮助我判断：什么值得保留，什么需要换条件再测。</p>
+  <div class="thinks">
+    <article class="think" data-reveal>
+      <div class="vis vis-race">
+        <p><span>8 折券</span><em>2.47%</em></p><div class="race a"><i></i></div>
+        <p><span>10.9 元</span><em>3.08%</em></p><div class="race b"><i></i></div>
+        <small>同轮对照 · 下单人数 / 成功触达人数</small>
+      </div>
+      <h4><b>01</b>顺着漏斗，找到真正的目标。</h4>
+      <p>芭乐测试中，10.9 元方案的点击率更低，最终购买却更好。我把比较口径统一到“每次成功触达带来的指定品下单”。</p>
+      <blockquote>中间指标帮助诊断，最终购买决定策略选择。</blockquote>
+    </article>
+    <article class="think" data-reveal>
+      <div class="vis vis-retest">
+        <div class="fruit f1"><svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="30" cy="36" r="22" fill="#ff9f7d"/><path d="M30 15q-8 18 0 43" stroke="#e8744f" stroke-width="2" fill="none"/><circle cx="56" cy="42" r="15" fill="#8c3b6b"/><path d="M30 15q6-12 18-9-4 10-18 9Z" fill="#7fae6a"/></svg><b>桃李</b><span>单杯券更优，形成假设</span></div>
+        <svg class="hop" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 32Q50 -18 98 32" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 6" vector-effect="non-scaling-stroke"/></svg>
+        <div class="fruit f2"><svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="40" cy="38" r="23" fill="#ffa63d"/><circle cx="40" cy="38" r="17" fill="#ffd08a"/><g stroke="#fff" stroke-width="2">${[0, 60, 120].map((a) => `<path d="M23 38H57" transform="rotate(${a} 40 38)"/>`).join("")}</g><path d="M40 15q4-11 16-9-2 10-16 9Z" fill="#6f9e54"/></svg><b>泰橘</b><span>跨商品、跨渠道再次验证</span></div>
+        <div class="versus"><p><em>7.4%</em>单杯</p><i style="--w:100%"></i><i class="dim" style="--w:43.2%"></i><p><em>3.2%</em>第二杯半价</p></div>
+        <small>泰橘订阅渠道核销率</small>
+      </div>
+      <h4><b>02</b>把有效结论，放到新场景复验。</h4>
+      <p>桃李的单杯券核销更好；到了泰橘，我继续在企微与订阅渠道比较单杯和第二杯半价，两条渠道方向一致。</p>
+      <blockquote>沉淀“独饮尝鲜优先测单杯”，同时记住适用条件。</blockquote>
+    </article>
+    <article class="think" data-reveal>
+      <div class="vis vis-leak" data-leak="0">
+        <div class="pipe" role="tablist" aria-label="损失环节">
+          <button role="tab" data-l="0"><b>曝光</b></button><button role="tab" data-l="1"><b>点击</b></button><button role="tab" data-l="2"><b>下单</b></button>
+        </div>
+        <div class="leak-out"><p><span>曝光少</span>补内容供给</p><p><span>点击低</span>改开头与卖点</p><p><span>下单低</span>查价格与承接</p></div>
+      </div>
+      <h4><b>03</b>先定位损失，再选择动作。</h4>
+      <p>葡萄项目让我把“销量下降”拆开看：是内容曝光减少、点击变差，还是点击后不买？不同环节，对应不同动作。</p>
+      <blockquote>用数据缩小问题范围，让调整有明确的落点。</blockquote>
+    </article>
+    <article class="think" data-reveal>
+      <div class="vis vis-wave">
+        <svg viewBox="0 0 300 130" aria-hidden="true">
+          <path class="flow" d="M50 58C56 4 150 4 150 44M150 88C150 124 236 130 250 104" fill="none" stroke="#f07a4b" stroke-width="2.5" stroke-dasharray="4 7"/>
+          <g fill="#8d5bb0">${[0, 1, 2, 3, 4, 5].map((i) => `<circle class="grape" style="--i:${i}" cx="${26 + (i % 3) * 19 + (i > 2 ? 9 : 0)}" cy="${74 + Math.floor(i / 3) * 17}" r="10.4"/>`).join("")}</g>
+          <g fill="#6aa66b">${[0, 1, 2, 3, 4, 5].map((i) => `<circle class="grape" style="--i:${i + 6}" cx="${226 + (i % 3) * 19 + (i > 2 ? 9 : 0)}" cy="${72 + Math.floor(i / 3) * 17}" r="10.4"/>`).join("")}</g>
+          <rect x="126" y="50" width="48" height="34" rx="6" fill="#fff" stroke="#e5cfbb"/><path d="M134 60h32M134 67h24M134 74h28" stroke="#d9b79a" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div class="wave-cap"><p><b>复盘问题</b>供给节奏与卖点</p><p><b>改生产方式</b>分批发布、迭代 Brief</p></div>
+      </div>
+      <h4><b>04</b>让复盘改变下一次生产。</h4>
+      <p>葡萄复盘发现内容集中发布后供给不足。果蔬上新时，我把达人分为两批，前批验证卖点，后批 Brief 吸收反馈。</p>
+      <blockquote>留下可执行的新规则，让项目经验能够复用。</blockquote>
+    </article>
+  </div>
+</section>
+
+<section id="peach" class="sec case case-peach">
+  <div class="case-head">
+    <p class="kicker">Case 01 / User Growth</p>
+    <h3 class="big">桃桃：把合适的权益，<br>交给合适的用户。</h3>
+    <p class="role">小程序新品活动负责人</p>
+    <p>我负责季节性新品的小程序增长。把口味偏好、活跃状态和已有权益结合起来，设计分层发券与游戏化承接，让“看到新品”顺畅地走向“愿意尝鲜”。</p>
+  </div>
+  <div class="stage stage-peach" data-reveal>
+    <p class="stage-cap">用户分层 → 权益匹配 → 购买承接</p>
+    ${lane("相似口味偏好<br>较久未购", "9.9 元", "#ff7a4d", 7)}
+    ${lane("近期活跃<br>适合新品尝鲜", "减 3 元", "#f2a03d", 9)}
+    ${lane("指定相邻产品已购<br>目标品未购", "限量免单", "#d9466f", 5)}
+    <p class="merge"><span>统一规则</span><span>动效展示</span><span>商品页</span></p>
+    <div class="pour">
+      ${cup({ ...PEACH, cls: "pour-cup" })}
+      <div class="pour-num"><p class="num">${count(35.6, 1)}<small>万杯</small></p><p>活动累计出杯</p></div>
+      <div class="ctr"><p>点单页弹窗 CTR</p><div><i style="--w:100%"></i><em>30.15%</em></div><div class="dim"><i style="--w:78.8%"></i><em>23.77%<small>同类活动参考</small></em></div></div>
+    </div>
+  </div>
+  ${steps([["人群", "用相似品偏好与购买状态，识别不同尝鲜阻力。"], ["权益", "匹配优惠力度，明确优先级与库存兜底。"], ["路径", "动效展示优惠，点击直达商品，跟踪发券到购买。"]])}
+  ${fold("项目概览", `<p>桃桃是季节性回归新品，我独立负责小程序侧的方案、人群与权益设计、上线协同和复盘。我重点解决的是：不同用户尝鲜所需的刺激不同，所以把相似品偏好、最近购买和已有优惠一起纳入分层，再用动效展示权益、直接承接购买。活动累计出杯约 35.6 万杯，点单页弹窗 CTR 为 30.15%。</p>`)}
+  ${fold("从活动成绩，走向经营判断", `<p>复盘时，我把覆盖、核销与购买放在一起看：覆盖扩大后，平均核销率可能下降，但总出杯仍会增加。继续优化时，要识别哪些人轻券即可转化、哪些人需要更强刺激，并用同期对照检验额外购买与补贴收益。</p>`)}
+  ${tags(["用户分层", "权益规则", "转化路径"])}
+</section>
+
+<section id="pomegranate" class="sec case case-ruby">
+  <div class="case-head">
+    <p class="kicker">Case 02 / Go to Market</p>
+    <h3 class="big">石榴：让不同渠道，<br>围绕同一个新品目标。</h3>
+    <p class="role">全渠道新品 PM / 统筹负责人</p>
+    <p>七夕上新叠加预售、平台券与节日活动。我担任全渠道新品 PM，把商品判断、阶段价盘、渠道资源和上线节奏整合成一套经营计划。</p>
+  </div>
+  <div class="stage stage-ruby" data-reveal>
+    <figure class="ruby-photo"><img src="/img/pomegranate.webp" alt="石榴系列产品图" loading="lazy"></figure>
+    <div class="ruby-goal">
+      <svg viewBox="-14 -14 228 228" role="img" aria-label="新品整体目标达成率 124%">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#ffffff2e" stroke-width="9"/>
+        <circle class="ring lap1" cx="100" cy="100" r="90" style="--len:${ringLength.toFixed(1)};--to:0" />
+        <circle class="ring lap2" cx="100" cy="100" r="104" style="--len:${outerLength.toFixed(1)};--to:${(outerLength * 0.76).toFixed(1)}" />
+        <circle cx="100" cy="100" r="78" fill="#f7d9c8"/><circle cx="100" cy="100" r="73" fill="#b3163f"/>
+        ${[0, 60, 120].map((a) => `<path d="M27 100H173" transform="rotate(${a} 100 100)" stroke="#f7d9c8" stroke-width="6"/>`).join("")}
+        ${seeds()}
+        <circle cx="100" cy="100" r="13" fill="#f7d9c8"/>
+      </svg>
+      <p class="num">${count(124)}<small>%</small></p><p class="num-cap">新品整体目标达成率</p>
+    </div>
+    <ul class="channels">
+      <li><b>抖音 · 团购</b>预售蓄水、套餐与核销承接</li>
+      <li><b>小程序</b>七夕互动、用户触达与新品券</li>
+      <li><b>外卖平台</b>平台资源、补贴与门店承接</li>
+    </ul>
+    <ol class="beats"><li>预售</li><li>七夕活动</li><li>正式期</li></ol>
+  </div>
+  ${steps([["定方向", "结合时令、历史表现、竞品价格带与用户反馈，明确主副推。"], ["统筹价盘", "同时核对用户实付、门店实收、平台与品牌出资。"], ["推进落地", "串联预售、七夕活动与正式期，统一视觉和推荐表达。"]])}
+  ${fold("项目概览", `<p>石榴系列中，我负责全渠道新品统筹。新品碰上七夕，各平台的预售、优惠和资源不同，我先整理商品与市场依据，再把各渠道放到同一张目标、价盘和节奏表里。平台有价差时，我会核对实付、实收和出资方；上线后结合店均出杯、核销与实收跟进问题。最终新品整体目标达成率为 124%。</p>`)}
+  ${fold("关键取舍：不同标价，如何服务整体目标？", `<p>平台券会改变用户到手价，因此价盘需要连同补贴机制一起比较。执行上，我保留各渠道适配的活动方式，同时统一商品卖点、视觉与阶段安排；复盘时区分售券来源和实际履约，避免同一杯被多个渠道重复统计。</p>`)}
+  ${tags(["市场判断", "渠道组合", "协同推进"])}
+</section>
+
+<section id="pricing" class="sec case case-price">
+  <div class="case-head">
+    <p class="kicker">Case 03 / Pricing Experiment</p>
+    <h3 class="big">价格实验：<br>多让利一元，值不值？</h3>
+    <p class="role">实验方案设计与结果沉淀</p>
+    <p>我将常见的“两档价格选一个”推进为等步长四价方案，用成熟老品降低新品热度干扰，为促销价盘建立更连续的比较依据。</p>
+  </div>
+  <div class="stage stage-price" data-reveal data-step="0">
+    <p class="stage-cap">16 元价格带 · 四价梯度方案 <em>点一级台阶试试</em></p>
+    <div class="stairs">
+      <div class="stair-cup">${cup({ ...LEMON })}</div>
+      ${prices.map((p, i) => `<button class="stair" style="--i:${i}" data-step="${i}" aria-label="${p} 元">${i ? `<small>−1 元</small>` : ""}<b>${p}</b><span>元</span></button>`).join("")}
+      <p class="stamp">核销表现<br>最佳</p>
+    </div>
+    <p class="control"><b>自然价留白组</b>识别促销带来的额外购买</p>
+    <ul class="guards"><li><b>稳定老品</b>减少热度干扰</li><li><b>等步长</b>比较边际响应</li><li><b>到手价可见</b>覆盖选购决策</li></ul>
+    <p class="verdict"><b>13.9 元</b>形成该价格带的促销参考。</p>
+  </div>
+  ${steps([["控制干扰", "选择稳定老品，设计用户分流与同店比较。"], ["看边际响应", "每次降 1 元，比较购买提升是否发生变化。"], ["接经营决策", "将核销表现与优惠成本、品类替代一起评估。"]])}
+  ${fold("项目概览", `<p>这个专项由我负责方案设计与结果沉淀。业务常需要在相差一元的促销价之间选择，我把测试扩成四档等步长价格，选择销售稳定的成熟商品，并在方案中纳入自然价对照、用户分流和前端到手价展示。最终记录的结果是：16 元价格带商品在 13.9 元促销价下核销表现最好，为后续定价提供了参考。</p>`)}
+  ${fold("让实验回答具体的业务问题", `<p>我会先区分目标：扩大尝鲜看购买响应，追求经营收益还要看实际收入、优惠承担与同品类替代。多优惠一元，需要核算全部用券订单的让利，再判断额外销量是否值得；识别心理阈值，则需要继续比较阈值附近的边际变化。</p>`)}
+  ${tags(["实验设计", "成本意识", "决策边界"])}
+</section>
+
+<section id="collab" class="sec sec-work">
+  <p class="kicker">How I Work</p>
+  <h3 class="big">把判断写清楚，<br>把协作往前推。</h3>
+  <p class="lede">让策略成为可执行的规则，让反馈能够转化为下一步动作。</p>
+  <div class="works">
+    <button class="workrow" data-goto="peach" data-reveal><b>01</b><span><strong>先让方案可执行</strong>写清楚人群条件、权益优先级、页面去向与库存兜底，让设计、配置与数据围绕同一套规则工作。<em>桃桃：从分层策略到上线承接</em></span></button>
+    <button class="workrow" data-goto="pomegranate" data-reveal><b>02</b><span><strong>围绕共同目标协调</strong>遇到价盘与资源分歧时，把阶段目标、用户实付和各方出资放到一起讨论，明确取舍与负责人。<em>石榴：整合渠道方案与上线节奏</em></span></button>
+    <button class="workrow" data-camp-goto="ai:science" data-reveal><b>03</b><span><strong>让每轮工作留下资产</strong>保留方案、判断条件和复盘记录。能重复使用的内容，进一步整理成模板、组件或 skill。<em>AI 创作：文件交接与规则回写</em></span></button>
+  </div>
+</section>`;
+
+export function mount(root) {
+  const leak = root.querySelector(".vis-leak");
+  leak.querySelectorAll("button").forEach((b) =>
+    b.addEventListener("click", () => (leak.dataset.leak = b.dataset.l)),
+  );
+  const price = root.querySelector(".stage-price");
+  const go = (i) => (price.dataset.step = i);
+  let timers = [];
+  price.addEventListener("revealed", () => {
+    timers = [1, 2, 3].map((i) => setTimeout(() => go(i), 500 + i * 650));
+  });
+  price.querySelectorAll(".stair").forEach((b) =>
+    b.addEventListener("click", () => {
+      timers.forEach(clearTimeout);
+      go(b.dataset.step);
+    }),
+  );
+}

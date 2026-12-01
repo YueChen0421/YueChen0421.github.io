@@ -25,9 +25,9 @@ import {
   palm,
   cactus,
   coral,
-  landmark,
   fish,
 } from "./models.js";
+import { landmarks, balloon, sailboat, cloud } from "./landmarks.js";
 const TAU = Math.PI * 2,
   RADIUS = 13.8;
 export const POND = { x: -1.15, z: -0.65, r: 1.8 };
@@ -71,7 +71,7 @@ export function buildObstacleMap() {
       ...categories.map((c) => ({
         x: c.position[0],
         z: c.position[1],
-        r: 1.35,
+        r: 1.45,
       })),
       ...trees
         .filter((t) => Math.hypot(t.x, t.z) < 12.2)
@@ -166,7 +166,6 @@ export function createIsland(
   scene.add(fill);
   const { trees, obstacles } = buildObstacleMap(),
     biomes = {},
-    propRoots = {},
     animated = {};
   const topGeo = new T.CircleGeometry(RADIUS, 112); // replace fan with concentric rings for a gently curved walkable surface
   const verts = [0, groundHeight(0, 0), 0],
@@ -296,12 +295,10 @@ export function createIsland(
   };
   for (const id of Object.keys(themes)) {
     const root = new T.Group(),
-      scenery = new T.Group(),
-      props = new T.Group();
-    root.add(scenery, props);
+      scenery = new T.Group();
+    root.add(scenery);
     scene.add(root);
     biomes[id] = root;
-    propRoots[id] = props;
     animated[id] = [];
     const p = palette[id],
       rng = randFactory(16);
@@ -352,7 +349,7 @@ export function createIsland(
         categories.some(
           (c) =>
             Math.hypot(x - c.arrival[0], z - c.arrival[1]) < 1.25 ||
-            Math.hypot(x - c.position[0], z - c.position[1]) < 1.8,
+            Math.hypot(x - c.position[0], z - c.position[1]) < 2.6,
         )
       )
         continue;
@@ -420,20 +417,6 @@ export function createIsland(
       }
     }
     mergeScenery(scenery);
-    categories.forEach((c, i) => {
-      const prop = landmark(id, i);
-      prop.position.set(
-        c.position[0],
-        groundHeight(...c.position),
-        c.position[1],
-      );
-      prop.rotation.y = [0.2, -0.35, 0.2, -0.25][i];
-      prop.traverse((o) => {
-        if (o.isMesh) o.userData.category = i;
-      });
-      props.add(prop);
-      if (id === "ocean" && i === 0) animated[id].push(prop);
-    });
     if (id === "ocean") {
       for (let i = 0; i < 6; i++) {
         const f = fish(root, i % 2 ? "#dfb88e" : "#a2c8d4", 0.35);
@@ -442,6 +425,53 @@ export function createIsland(
       }
     }
     root.visible = id === "forest";
+  }
+  // The four camps stay the same in every landscape.
+  const props = new T.Group();
+  scene.add(props);
+  categories.forEach((c, i) => {
+    const prop = landmarks[i]();
+    prop.position.set(c.position[0], groundHeight(...c.position) - 0.04, c.position[1]);
+    prop.rotation.y = [0.12, 0.34, 0.36, 0.16][i];
+    prop.scale.setScalar(1.1);
+    prop.traverse((o) => {
+      if (o.isMesh) o.userData.category = i;
+    });
+    props.add(prop);
+  });
+  // Stepping stones link the shore, the pond and the camps.
+  const stoneMat = mat("#efe6d2"),
+    stones = new T.Group();
+  const trail = (points) => {
+    const curve = new T.CatmullRomCurve3(points.map(([x, z]) => new T.Vector3(x, 0, z))),
+      n = Math.round(curve.getLength() / 0.62);
+    for (let i = 1; i < n; i++) {
+      const q = curve.getPoint(i / n),
+        w = 0.2 + ((i * 7) % 5) * 0.018;
+      const stone = mesh(stones, new T.CylinderGeometry(1, 1.08, 1, 9), stoneMat, [q.x + Math.sin(i * 2.4) * 0.07, groundHeight(q.x, q.z) + 0.02, q.z + Math.cos(i * 1.9) * 0.07], [w, 0.07, w * 0.86]);
+      stone.rotation.y = i;
+    }
+  };
+  const [A, B, C, D] = categories.map((c) => c.arrival);
+  trail([SPAWN, [-2.4, 6.7], A]);
+  trail([SPAWN, [2.4, 6.6], B]);
+  trail([B, [5.4, 0.4], C]);
+  trail([A, [-5.2, 0.6], D]);
+  trail([D, [0, -5.2], C]);
+  mergeScenery(stones);
+  scene.add(stones);
+  // Life around the island.
+  const air = balloon(),
+    boat = sailboat(),
+    clouds = [];
+  air.position.set(-13.5, 5, -11);
+  scene.add(air, boat);
+  for (let i = 0; i < 7; i++) {
+    const c = cloud(i);
+    c.userData = { a: (i / 7) * TAU, r: 27 + (i % 3) * 7, y: 5.5 + (i % 4) * 1.4 };
+    c.scale.setScalar(1 + (i % 3) * 0.35);
+    clouds.push(c);
+    scene.add(c);
   }
   const beacons = [],
     labels = [...document.querySelectorAll(".camp-label")];
@@ -570,13 +600,10 @@ export function createIsland(
       .normalize()
       .multiplyScalar(distance)
       .add(new T.Vector3(0, 0.8, 0));
-    if (animate && !reduced.matches)
-      overviewAnimation = {
-        from: camera.position.clone(),
-        to: targetPos,
-        start: performance.now(),
-      };
-    else {
+    if (animate) {
+      focused = -1;
+      glide(targetPos, new T.Vector3(0, 0.8, 0), 1100);
+    } else {
       camera.position.copy(targetPos);
       controls.target.set(0, 0.8, 0);
       controls.update();
@@ -584,6 +611,36 @@ export function createIsland(
     isOverview = true;
   }
   resetCamera(false);
+  // Moves the camera close to a camp while its page is open.
+  let focused = -1;
+  function glide(to, target, duration) {
+    overviewAnimation = {
+      from: camera.position.clone(),
+      to,
+      fromTarget: controls.target.clone(),
+      toTarget: target,
+      start: performance.now(),
+      duration: reduced.matches ? 1 : duration,
+    };
+  }
+  function focus(i) {
+    const narrow = innerWidth < 700,
+      c = categories[i],
+      target = new T.Vector3(c.position[0], groundHeight(...c.position) + (narrow ? 1.1 : 1.4), c.position[1]);
+    focused = i;
+    isOverview = false;
+    controls.minDistance = 6;
+    glide(
+      new T.Vector3(c.arrival[0] > c.position[0] ? -0.34 : 0.42, 0.56, 0.92).normalize().multiplyScalar(narrow ? 18 : 15).add(target),
+      target,
+      1500,
+    );
+  }
+  function unfocus() {
+    if (focused < 0) return;
+    focused = -1;
+    resetCamera(true);
+  }
   function moveTo(destination) {
     const route = findRoute(playerPosition, destination, obstacles);
     if (!route.length) {
@@ -633,7 +690,7 @@ export function createIsland(
       dragging = true;
     if (pointerDown) return;
     cast(e);
-    const hit = raycaster.intersectObjects(propRoots[theme].children, true)[0];
+    const hit = raycaster.intersectObjects(props.children, true)[0];
     hoverCategory = hit?.object.userData.category ?? -1;
     canvas.style.cursor = hoverCategory >= 0 ? "pointer" : "grab";
   });
@@ -646,7 +703,7 @@ export function createIsland(
     dragging = false;
     if (moved || e.button === 2) return;
     cast(e);
-    const prop = raycaster.intersectObjects(propRoots[theme].children, true)[0];
+    const prop = raycaster.intersectObjects(props.children, true)[0];
     if (prop) {
       travelTo(prop.object.userData.category);
       return;
@@ -758,6 +815,8 @@ export function createIsland(
     lastViewKey = "";
   const api = {
     travelTo,
+    focus,
+    unfocus,
     setTheme,
     overview: () => {
       resetCamera(true);
@@ -823,8 +882,8 @@ export function createIsland(
       next = slideStep(
         playerPosition,
         [
-          (dx * Math.cos(az) + dz * Math.sin(az)) * dt * 3.2,
-          (-dx * Math.sin(az) + dz * Math.cos(az)) * dt * 3.2,
+          (dx * Math.cos(az) + dz * Math.sin(az)) * dt * 3.6,
+          (-dx * Math.sin(az) + dz * Math.cos(az)) * dt * 3.6,
         ],
         obstacles,
       );
@@ -838,7 +897,7 @@ export function createIsland(
         next = target;
         path.shift();
       } else {
-        const step = Math.min(d, dt * 3.2);
+        const step = Math.min(d, dt * (path.length ? 6.4 : 3.6));
         next = [
           playerPosition[0] + ((target[0] - playerPosition[0]) / d) * step,
           playerPosition[1] + ((target[1] - playerPosition[1]) / d) * step,
@@ -885,11 +944,16 @@ export function createIsland(
       } else onLeave?.();
     }
     if (overviewAnimation) {
-      const p = Math.min(1, (now - overviewAnimation.start) / 800),
-        ease = p * p * (3 - 2 * p);
+      const p = Math.min(1, (now - overviewAnimation.start) / overviewAnimation.duration),
+        ease = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
       camera.position.lerpVectors(
         overviewAnimation.from,
         overviewAnimation.to,
+        ease,
+      );
+      controls.target.lerpVectors(
+        overviewAnimation.fromTarget,
+        overviewAnimation.toTarget,
         ease,
       );
       if (p === 1) overviewAnimation = null;
@@ -899,18 +963,22 @@ export function createIsland(
       innerWidth < 700 &&
       (!document.body.classList.contains("exploring") ||
         document.body.classList.contains("panel-open"))
-        ? 0.21
+        ? document.body.classList.contains("panel-open")
+          ? 0.385
+          : 0.24
         : 0;
     viewOffset = reduced.matches
       ? offsetTarget
       : T.MathUtils.lerp(viewOffset, offsetTarget, 1 - Math.exp(-dt * 7));
     if (Math.abs(viewOffset - offsetTarget) < 0.0001) viewOffset = offsetTarget;
     const offsetTargetX =
-      innerWidth > 1100
+      innerWidth >= 700
         ? document.body.classList.contains("panel-open")
-          ? 0.08
+          ? Math.min(innerWidth * (innerWidth > 1100 ? 0.3 : 0.33), 438) / innerWidth
           : !document.body.classList.contains("exploring")
-            ? -0.08
+            ? innerWidth > 1100
+              ? -0.155
+              : -0.24
             : 0
         : 0;
     viewOffsetX = reduced.matches
@@ -953,7 +1021,7 @@ export function createIsland(
       });
       const c = categories[i];
       vec
-        .set(c.position[0], groundHeight(...c.position) + 3.15, c.position[1])
+        .set(c.position[0], groundHeight(...c.position) + 3.5, c.position[1])
         .project(camera);
       let x = (vec.x * 0.5 + 0.5) * innerWidth,
         y = (-vec.y * 0.5 + 0.5) * innerHeight;
@@ -969,20 +1037,23 @@ export function createIsland(
       labels[i].classList.toggle("near", near === i);
       labels[i].classList.toggle("hovered", hoverCategory === i);
     });
-    animated[theme].forEach((g, i) => {
-      if (reduced.matches) return;
-      if (g.userData.swimmer !== undefined) {
-        let a = t * 0.1 + (g.userData.swimmer * TAU) / 6;
-        g.position.set(
-          Math.cos(a) * 15.8,
-          0.2 + Math.sin(t + i) * 0.15,
-          Math.sin(a) * 15.8,
-        );
+    if (!reduced.matches) {
+      animated[theme].forEach((g, i) => {
+        const a = t * 0.1 + (g.userData.swimmer * TAU) / 6;
+        g.position.set(Math.cos(a) * 15.8, 0.2 + Math.sin(t + i) * 0.15, Math.sin(a) * 15.8);
         g.rotation.y = -a - Math.PI / 2;
-      } else
-        g.position.y =
-          groundHeight(...categories[0].position) + Math.sin(t * 1.3) * 0.15;
-    });
+      });
+      props.children.forEach((p) => p.userData.tick(t));
+      air.position.y = 5 + Math.sin(t * 0.5) * 0.7;
+      air.position.x = -13.5 + Math.sin(t * 0.13) * 2;
+      const b = t * 0.05 + 0.6;
+      boat.position.set(Math.cos(b) * 19, -0.6 + Math.sin(t * 1.3) * 0.06, Math.sin(b) * 19);
+      boat.rotation.set(Math.sin(t) * 0.04, -b - Math.PI / 2, Math.sin(t * 1.2) * 0.05);
+      clouds.forEach((c) => {
+        const a = c.userData.a + t * 0.006;
+        c.position.set(Math.cos(a) * c.userData.r, c.userData.y, Math.sin(a) * c.userData.r);
+      });
+    }
     // Read-only diagnostics and minimap are driven by the same authoritative simulation state.
     if (frame % 8 === 0) {
       container.dataset.playerX = playerPosition[0].toFixed(3);
@@ -998,8 +1069,6 @@ export function createIsland(
         dot.style.left = `${50 + (playerPosition[0] / 28) * 100}%`;
         dot.style.top = `${50 + (playerPosition[1] / 28) * 100}%`;
       }
-      const compass = document.getElementById("compass-needle");
-      if (compass) compass.style.rotate = `${-controls.getAzimuthalAngle()}rad`;
     }
     renderer.render(scene, camera);
     if (++frame === 2) onReady?.();
