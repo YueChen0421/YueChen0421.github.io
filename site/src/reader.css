@@ -303,7 +303,8 @@
 .ctr .dim i { background: #e3a985; }
 .ctr em { font: 700 17px var(--serif); color: var(--ink); }
 .ctr .dim em { color: #9c6a4d; }
-.ctr em small { font: 400 12px/1.3 "PingFang SC", "Microsoft YaHei", sans-serif; margin-left: 6px; }
+.ctr i { flex: none; width: calc(var(--w) * 0.5); }
+.ctr em small { display: block; font: 400 12px/1.4 "PingFang SC", "Microsoft YaHei", sans-serif; white-space: nowrap; }
 
 .case-ruby { --c: #c2265a; --c-deep: #a1113e; --c-tint: #fbe3e8; }
 .stage-ruby { display: grid; grid-template-columns: 40% 1fr; background: radial-gradient(120% 90% at 85% 10%, #d22a5c, #96103a 60%, #6d0a2a); }

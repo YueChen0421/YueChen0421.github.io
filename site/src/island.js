@@ -464,7 +464,7 @@ export function createIsland(
   const air = balloon(),
     boat = sailboat(),
     clouds = [];
-  air.position.set(-13.5, 5, -11);
+  air.position.set(-6.2, 2.2, -16.2);
   scene.add(air, boat);
   for (let i = 0; i < 7; i++) {
     const c = cloud(i);
@@ -1029,7 +1029,7 @@ export function createIsland(
         vec.z < 1 &&
         x > 30 &&
         x < innerWidth - 30 &&
-        y > 85 &&
+        y > 118 &&
         y < innerHeight - 85;
       labels[i].style.transform =
         `translate(-50%,-100%) translate(${x}px,${y}px)`;
@@ -1044,8 +1044,8 @@ export function createIsland(
         g.rotation.y = -a - Math.PI / 2;
       });
       props.children.forEach((p) => p.userData.tick(t));
-      air.position.y = 5 + Math.sin(t * 0.5) * 0.7;
-      air.position.x = -13.5 + Math.sin(t * 0.13) * 2;
+      air.position.y = 2.2 + Math.sin(t * 0.5) * 0.5;
+      air.position.x = -6.2 + Math.sin(t * 0.13) * 0.8;
       const b = t * 0.05 + 0.6;
       boat.position.set(Math.cos(b) * 19, -0.6 + Math.sin(t * 1.3) * 0.06, Math.sin(b) * 19);
       boat.rotation.set(Math.sin(t) * 0.04, -b - Math.PI / 2, Math.sin(t * 1.2) * 0.05);
