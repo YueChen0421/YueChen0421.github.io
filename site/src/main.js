@@ -25,6 +25,7 @@ let island,
   toastTimer;
 
 $("camp-total").textContent = String(categories.length).padStart(2, "0");
+$("category-nav").innerHTML = `<button data-about style="--c:#23302d"><i></i>关于我</button>`;
 categories.forEach((c, i) => {
   const label = document.createElement("button");
   label.className = "camp-label";
@@ -143,7 +144,8 @@ document.addEventListener("click", (e) => {
     jump = e.target.closest("[data-camp-goto]"),
     anchor = e.target.closest("[data-goto]"),
     next = e.target.closest("[data-next]");
-  if (camp) navigate(Number(camp.dataset.camp));
+  if (e.target.closest("[data-about]")) showAbout();
+  else if (camp) navigate(Number(camp.dataset.camp));
   else if (jump) {
     const [id, at] = jump.dataset.campGoto.split(":");
     navigate(categories.findIndex((c) => c.id === id), at);
@@ -153,12 +155,15 @@ document.addEventListener("click", (e) => {
 scroller.addEventListener("scroll", markTab, { passive: true });
 $("explore").addEventListener("click", begin);
 $("close-work").addEventListener("click", closeWork);
-$("about").addEventListener("click", () => {
+function showAbout() {
   begin();
   island?.stop();
   closeWork();
   show("about");
-});
+  document
+    .querySelectorAll("#category-nav [data-about]")
+    .forEach((b) => b.classList.add("active"));
+}
 $("overview").addEventListener("click", () => {
   closeWork();
   island?.overview();

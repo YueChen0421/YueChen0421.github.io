@@ -1117,3 +1117,43 @@ dialog .primary-button { border-radius: 99px; font-size: 15px; letter-spacing: 0
 @media (min-width: 1101px) and (max-width: 1250px) {
   .panel-open .category-nav { display: grid; grid-template-columns: 1fr 1fr; }
 }
+
+/* Who she is, readable before anything else. */
+.creds { list-style: none; margin: var(--gap) 0 0; padding: 0; display: grid; gap: 6px; }
+.creds li { display: flex; align-items: baseline; gap: 10px; font-size: 14px; line-height: 1.5; color: #46655b; }
+.creds li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #c96f3c; transform: translateY(-2px); }
+.creds b { font-weight: 600; color: #1f3d37; }
+@media (max-height: 800px) and (min-width: 701px) {
+  .welcome-story { font-size: 14px; line-height: 1.7; }
+}
+@media (max-height: 660px) and (min-width: 701px) {
+  .creds { gap: 2px; }
+  .creds li { font-size: 13px; }
+}
+@media (min-width: 1200px) {
+  .welcome { width: 460px; }
+}
+@media (max-width: 700px) {
+  .creds { gap: 3px; }
+  .creds li { font-size: 13px; }
+}
+@media (max-height: 620px) and (min-width: 701px) {
+  .hello { display: none; }
+}
+@media (min-width: 701px) and (max-width: 1100px) and (max-height: 760px) {
+  .hello, .entries p { display: none; }
+  .welcome { padding: 18px 22px; }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .discovery { display: none; }
+}
+@media (max-height: 540px) and (min-width: 701px) {
+  .welcome-story { display: none; }
+}
+@media (max-height: 660px) and (min-width: 701px) {
+  .welcome { --gap: 12px; }
+  #entries button { height: 30px; }
+}
+@media (max-height: 600px) and (min-width: 701px) {
+  .welcome-story { display: none; }
+}
