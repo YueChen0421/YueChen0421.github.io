@@ -30,7 +30,7 @@ export const html = `
   <p class="kicker">下一段成长</p>
   <h3 class="big fields"><span>出海增长</span><span>策略运营</span><span>消费产品</span></h3>
   <p>我希望把已有的用户、实验与渠道能力放进全球业务，在真实市场中补充行业知识，也持续用 AI 改进工作方式。</p>
-  <a class="more" href="${profile.xhs}" target="_blank" rel="noopener noreferrer">个人小红书 · 三向箔 <span>↗</span></a>
+  <a class="more" href="${profile.xhs}" target="_blank" rel="noopener noreferrer">小红书主页 <span>↗</span></a>
 </section>`;
 
 export function mount() {}
