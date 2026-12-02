@@ -602,6 +602,7 @@ export function createIsland(
       .add(new T.Vector3(0, 0.8, 0));
     if (animate) {
       focused = -1;
+      air.visible = true;
       glide(targetPos, new T.Vector3(0, 0.8, 0), 1100);
     } else {
       camera.position.copy(targetPos);
@@ -628,6 +629,7 @@ export function createIsland(
       c = categories[i],
       target = new T.Vector3(c.position[0], groundHeight(...c.position) + (narrow ? 1.1 : 1.4), c.position[1]);
     focused = i;
+    air.visible = false;
     isOverview = false;
     controls.minDistance = 6;
     glide(
@@ -639,6 +641,7 @@ export function createIsland(
   function unfocus() {
     if (focused < 0) return;
     focused = -1;
+    air.visible = true;
     resetCamera(true);
   }
   function moveTo(destination) {
