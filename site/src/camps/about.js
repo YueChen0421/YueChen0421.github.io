@@ -24,7 +24,7 @@ export const html = `
   <p class="kicker">Where I Can Contribute</p>
   <h3 class="big">把已验证的能力，<br>带到新的业务里。</h3>
   <p class="lede">我能从用户问题出发，形成策略与验证方案，推进跨团队落地，再把执行经验沉淀成下一次可用的方法。</p>
-  <div class="transfers">${transfer.map((t, i) => `<article class="transfer" style="--c:${t.color}" data-reveal><div class="t-have"><b>0${i + 1}</b><h4>${t.name}</h4><p class="t-line">${t.line}</p><p>${t.done}</p><button class="more" data-camp-goto="${t.to}">看${t.from} <span>→</span></button></div><svg class="bridge" viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q30 -18 60 34" vector-effect="non-scaling-stroke"/></svg><div class="t-use"><p>${t.use}</p></div></article>`).join("")}</div>
+  <div class="transfers">${transfer.map((t, i) => `<article class="transfer" style="--c:${t.color}" data-reveal><div class="t-have"><b>0${i + 1}</b><p class="t-tag">可迁移的能力</p><h4>${t.name}</h4><p class="t-line">${t.line}</p><p class="t-tag">已有实践</p><p>${t.done}</p><button class="more" data-camp-goto="${t.to}">看${t.from} <span>→</span></button></div><svg class="bridge" viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q30 -18 60 34" vector-effect="non-scaling-stroke"/></svg><div class="t-use"><p class="t-tag">在新业务中的应用方向</p><p>${t.use}</p></div></article>`).join("")}</div>
 </section>
 <section class="sec sec-next" data-reveal>
   <p class="kicker">下一段成长</p>

@@ -53,8 +53,11 @@ export const steps = (items) =>
     .map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`)
     .join("")}</ol>`;
 
+// A small line that says what a number measures.
+export const note = (text) => `<p class="src-note">${text}</p>`;
+
 export const tags = (items) =>
-  `<p class="skills">${items.map((t) => `<span>${t}</span>`).join("<i>×</i>")}</p>`;
+  `<p class="skills"><b>能力沉淀</b>${items.map((t) => `<span>${t}</span>`).join("<i>×</i>")}</p>`;
 
 // Numbers count up once when they scroll into view.
 export const count = (to, decimals = 0) =>

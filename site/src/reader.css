@@ -187,6 +187,12 @@
 .skills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 22px; border-top: 1px solid var(--hair); }
 .skills span { padding: 6px 14px; border-radius: 99px; background: var(--c-tint); color: var(--c-deep); font-size: 13px; line-height: 1.5; }
 .skills i { font-style: normal; color: var(--c); font-size: 13px; }
+.skills b { font-size: 13px; font-weight: 600; color: var(--soft); margin-right: 4px; }
+.src-note { margin: 4px 0 18px; padding-left: 12px; border-left: 2px solid var(--c-tint); font-size: 13px !important; line-height: 1.7 !important; color: #7c8682 !important; max-width: 46em; }
+.verdict small { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: #8a6a1f; }
+.t-tag { font-size: 12px !important; line-height: 1.4 !important; letter-spacing: 0.04em; color: #8a948f !important; margin: 0 0 4px !important; }
+.t-have .t-tag + h4 { margin-top: 0; }
+.t-have .t-line + .t-tag { margin-top: 10px !important; }
 
 /* ---------- Covers ---------- */
 .cover { position: relative; overflow: hidden; padding: 104px clamp(22px, 6cqw, 56px) 44px; }
@@ -576,7 +582,7 @@
 .t-have > b { position: absolute; right: 20px; top: 16px; font: 700 26px/1 var(--serif); color: var(--c); opacity: 0.6; }
 .t-have h4 { font: 700 20px/1.4 var(--serif); padding-right: 40px; }
 .t-have p { font-size: 14px; }
-.t-have .t-line { color: var(--c); font-weight: 600; margin-bottom: 8px; line-height: 1.6; }
+.t-have .t-line { color: var(--c); font-weight: 600; line-height: 1.6; }
 .t-have .more { color: var(--c); }
 .bridge { width: 100%; height: 40px; }
 .bridge path { fill: none; stroke: var(--c); stroke-width: 2; stroke-dasharray: 4 7; }
@@ -669,3 +675,4 @@
   .race i, .versus i, .ctr i { transform: none; }
   .sub p span + span { display: none; }
 }
+.demo + .src-note { margin-top: 16px; }

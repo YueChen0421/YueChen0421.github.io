@@ -59,12 +59,13 @@ export const html = `
     <li class="human"><b>人工确认</b><p>依据订单与门店证据，决定是否申诉。</p><em>关键关口：事实核验</em></li>
   </ol>
   <div class="demo" data-reveal>
-    <div class="demo-in"><p class="demo-cap">INPUT</p><p class="quote">“到店后无法核销，需要重新下单。”</p><button class="run">让 skill 跑一遍 <span>▸</span></button></div>
-    <div class="demo-out"><p class="demo-cap">OUTPUT</p><dl>
+    <div class="demo-in"><p class="demo-cap">INPUT · 抽象示意</p><p class="quote">“到店后无法核销，需要重新下单。”</p><button class="run">让 skill 跑一遍 <span>▸</span></button></div>
+    <div class="demo-out"><p class="demo-cap">OUTPUT · 审核字段示意</p><dl>
       <div><dt>场景</dt><dd>券使用 / 核销体验</dd></div>
       <div><dt>待核对</dt><dd>券的适用门店、有效期、实际核销记录</dd></div>
       <div><dt>处理方式</dt><dd>核对证据后，保留申诉或转服务整改</dd></div></dl></div>
   </div>
+  <p class="src-note">原始材料：评价表、申诉文案导出及简历记录。示意隐藏门店、顾客与订单信息；人工核验为交付时保留的审核关口。</p>
   <div class="pair"><div><h4>我贡献的部分</h4><p>把业务经验转成规则和输入输出格式，让 AI 面对一批记录也能按一致标准处理。</p></div>
   <div><h4>质量判断</h4><p>生成理由只是草拟环节。核验评价涉及的事实、补齐证据，再决定哪些内容可以提交。</p></div></div>
 </section>
