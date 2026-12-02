@@ -401,9 +401,20 @@
 .flow-head .num small { display: block; font-size: 13px; margin-top: 8px; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 400; color: var(--soft); }
 .stations { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px !important; counter-reset: st; }
 .stations::before { content: ""; position: absolute; left: 12%; right: 12%; top: 26px; border-top: 2px dashed #8cc9b0; }
-.stations::after { content: ""; position: absolute; top: 18px; left: 10%; width: 24px; height: 18px; border-radius: 5px; background: #ffb48c; box-shadow: 0 4px 10px #0c2f2c33; animation: carry 7s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
-@keyframes carry { 0%, 8% { left: 10%; background: #ffb48c; } 28%, 36% { left: 35.5%; background: #ffd98a; } 56%, 64% { left: 60.5%; background: #a9e3c6; } 86%, 100% { left: 85.5%; background: #2fa37c; } }
-.stations li { counter-increment: st; padding-top: 64px; position: relative; text-align: center; }
+/* A solid line fills the dashed track; each station lights up as the line reaches it. */
+.stations::after { content: ""; position: absolute; left: 12.5%; width: 75%; top: 26px; height: 3px; margin-top: -1px; border-radius: 3px; background: #2fa37c; transform: scaleX(0); transform-origin: left; }
+.stations.in::after { animation: track 8s linear infinite; }
+@keyframes track { 0% { transform: scaleX(0); opacity: 1; } 70%, 90% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.stations li::before { transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+.stations.in li:nth-child(1)::before { animation: lit1 8s linear infinite; }
+.stations.in li:nth-child(2)::before { animation: lit2 8s linear infinite; }
+.stations.in li:nth-child(3)::before { animation: lit3 8s linear infinite; }
+.stations.in li:nth-child(4)::before { animation: lit4 8s linear infinite; }
+@keyframes lit1 { 0%, 90% { background: #2fa37c; color: #fff; box-shadow: 0 0 0 6px #2fa37c26; } 96%, 100% { background: #fff; color: #0e5f4b; box-shadow: 0 0 0 2px #cfe9dc; } }
+@keyframes lit2 { 0%, 22% { background: #fff; color: #0e5f4b; box-shadow: 0 0 0 2px #cfe9dc; } 24%, 90% { background: #2fa37c; color: #fff; box-shadow: 0 0 0 6px #2fa37c26; } 96%, 100% { background: #fff; color: #0e5f4b; box-shadow: 0 0 0 2px #cfe9dc; } }
+@keyframes lit3 { 0%, 45% { background: #fff; color: #0e5f4b; box-shadow: 0 0 0 2px #cfe9dc; } 47%, 90% { background: #2fa37c; color: #fff; box-shadow: 0 0 0 6px #2fa37c26; } 96%, 100% { background: #fff; color: #0e5f4b; box-shadow: 0 0 0 2px #cfe9dc; } }
+@keyframes lit4 { 0%, 68% { box-shadow: 0 0 0 2px #cfe9dc; } 70% { box-shadow: 0 0 0 0 #0e5f4b55; } 80% { box-shadow: 0 0 0 14px #0e5f4b00; } 90%, 100% { box-shadow: 0 0 0 6px #0e5f4b22; } }
+.stations li { counter-increment: st; padding-top: 64px; position: relative; z-index: 1; text-align: center; }
 .stations li::before { content: "0" counter(st); position: absolute; left: 50%; top: 0; width: 54px; height: 54px; margin-left: -27px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #cfe9dc; font: 700 20px var(--serif); color: var(--c-deep); }
 .stations .human::before { background: #0e5f4b; color: #fff; }
 .stations b { font-size: 16px; }
