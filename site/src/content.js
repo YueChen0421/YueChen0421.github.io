@@ -2,6 +2,7 @@ export const profile = {
   name: "陈越",
   latin: "Yue Chen",
   title: "Yue Chen 全画像",
+  // Her personal 小红书 account 三向箔, not the science channel 人类观察员.
   xhs: "https://www.rednote.com/user/profile/5f170c4e0000000001004b9e",
 };
 

@@ -77,10 +77,10 @@ export const html = `
   </div>
 </header>
 <section id="writing" class="sec">
-  <p class="kicker">Selected Writing</p>
+  <p class="kicker">Selected Writing · 个人小红书「三向箔」</p>
   <h3 class="big">三篇文章</h3>
   <div class="notes">${notes.map(([img, t, p, like]) => `<article class="note" data-reveal><figure><img src="/img/${img}.webp" alt="${t}封面" loading="lazy"></figure><div><em>${like}</em><h4>${t}</h4><p>${p}</p></div></article>`).join("")}</div>
-  <a class="more" href="${profile.xhs}" target="_blank" rel="noopener noreferrer">小红书 · 人类观察员 <span>↗</span></a>
+  <a class="more" href="${profile.xhs}" target="_blank" rel="noopener noreferrer">个人小红书 · 三向箔 <span>↗</span></a>
 </section>
 <section id="photography" class="sec sec-photo">
   <p class="kicker">Narrative Photography</p>
