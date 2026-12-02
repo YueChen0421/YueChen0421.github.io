@@ -49,9 +49,9 @@ import{C as oa,V as F,M as Nt,T as jt,Q as ks,S as Es,a as it,R as na,P as ra,b 
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-retest">
-        <div class="fruit f1"><svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="30" cy="36" r="22" fill="#ff9f7d"/><path d="M30 15q-8 18 0 43" stroke="#e8744f" stroke-width="2" fill="none"/><circle cx="56" cy="42" r="15" fill="#8c3b6b"/><path d="M30 15q6-12 18-9-4 10-18 9Z" fill="#7fae6a"/></svg><b>桃李</b><span>单杯券更优，形成假设</span></div>
-        <svg class="hop" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 32Q50 -18 98 32" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 6" vector-effect="non-scaling-stroke"/></svg>
-        <div class="fruit f2"><svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="40" cy="38" r="23" fill="#ffa63d"/><circle cx="40" cy="38" r="17" fill="#ffd08a"/><g stroke="#fff" stroke-width="2">${[0,60,120].map(t=>`<path d="M23 38H57" transform="rotate(${t} 40 38)"/>`).join("")}</g><path d="M40 15q4-11 16-9-2 10-16 9Z" fill="#6f9e54"/></svg><b>泰橘</b><span>跨商品、跨渠道再次验证</span></div>
+        <div class="fruit f1"><svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="30" cy="36" r="22" fill="#ff9f7d"/><path d="M30 15q-8 18 0 43" stroke="#e8744f" stroke-width="2" fill="none"/><circle cx="56" cy="42" r="15" fill="#8c3b6b"/><path d="M30 15q6-12 18-9-4 10-18 9Z" fill="#7fae6a"/></svg><b>桃李</b><span>单杯券更优<br>形成假设</span></div>
+        <p class="hop"><span>复验</span><i></i></p>
+        <div class="fruit f2"><svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="40" cy="38" r="23" fill="#ffa63d"/><circle cx="40" cy="38" r="17" fill="#ffd08a"/><g stroke="#fff" stroke-width="2">${[0,60,120].map(t=>`<path d="M23 38H57" transform="rotate(${t} 40 38)"/>`).join("")}</g><path d="M40 15q4-11 16-9-2 10-16 9Z" fill="#6f9e54"/></svg><b>泰橘</b><span>跨商品、跨渠道<br>再次验证</span></div>
         <div class="versus"><p><em>7.4%</em>单杯</p><i style="--w:100%"></i><i class="dim" style="--w:43.2%"></i><p><em>3.2%</em>第二杯半价</p></div>
         <small>泰橘订阅渠道核销率</small>
       </div>
