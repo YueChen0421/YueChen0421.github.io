@@ -493,12 +493,20 @@
 .line img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 @keyframes sway { from { transform: rotate(-3.4deg); } to { transform: rotate(3deg); } }
 .notes { display: grid; gap: 30px; margin-top: 26px; }
-.note { display: grid; grid-template-columns: 46% 1fr; gap: clamp(18px, 4cqw, 38px); align-items: center; }
+.note { display: grid; grid-template-columns: 46% 1fr; gap: clamp(18px, 4cqw, 38px); align-items: center; color: inherit; text-decoration: none; }
 .note:nth-child(even) { grid-template-columns: 1fr 46%; }
 .note:nth-child(even) figure { order: 2; }
-.note figure { border-radius: 18px; overflow: hidden; aspect-ratio: 5 / 4; }
+.note figure { position: relative; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 5 / 4; }
 .note img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.note:hover img { transform: scale(1.06); }
+.note:hover img, .note:focus-visible img { transform: scale(1.06); }
+.note:focus-visible { outline: 2px solid var(--c); outline-offset: 8px; border-radius: 18px; }
+.note figure i { position: absolute; right: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 19px; line-height: 1; color: #fff; background: var(--c); opacity: 0; transform: translate(-6px, 6px) scale(0.8); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.note:hover figure i, .note:focus-visible figure i { opacity: 1; transform: none; }
+@media (hover: none) { .note figure i { opacity: 1; transform: none; } }
+.note .open { display: inline-block; margin-top: 12px; font-size: 14px; color: var(--c); border-bottom: 1px solid transparent; transition: border-color 0.25s; }
+.note .open b { display: inline-block; font-weight: 400; transition: transform 0.25s; }
+.note:hover .open, .note:focus-visible .open { border-color: currentColor; }
+.note:hover .open b, .note:focus-visible .open b { transform: translate(3px, -3px); }
 .note em { font-style: normal; font-size: 13px; color: #fff; background: var(--c); padding: 4px 12px; border-radius: 99px; }
 .note h4 { font: 700 clamp(20px, 3.4cqw, 27px)/1.45 var(--serif); margin: 14px 0 8px; }
 .sec-photo { background: linear-gradient(#fdf8f6, #f5e7ee); }
