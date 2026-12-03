@@ -48,10 +48,17 @@ export const LEMON = {
 export const fold = (title, body) =>
   `<details class="fold"><summary><span>${title}</span><i></i></summary><div class="fold-body">${body}</div></details>`;
 
+// The four parts of a case, in her STAR order: context(S, T), steps(A), outcome(R).
+export const context = (s, t) =>
+  `<div class="ctx"><div><b>S</b><h4>背景</h4><p>${s}</p></div><div><b>T</b><h4>任务</h4><p>${t}</p></div></div>`;
+
 export const steps = (items) =>
-  `<ol class="steps">${items
+  `<p class="acts-cap"><b>A</b>行动</p><ol class="steps n${items.length}">${items
     .map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`)
     .join("")}</ol>`;
+
+export const outcome = (text) =>
+  `<div class="outcome"><b>R</b><div><h4>结果与沉淀</h4><p>${text}</p></div></div>`;
 
 // A small line that says what a number measures.
 export const note = (text) => `<p class="src-note">${text}</p>`;

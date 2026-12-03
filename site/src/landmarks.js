@@ -102,10 +102,12 @@ function teaStall() {
       x.textAlign = "center";
       x.font = '700 40px "YC Serif",serif';
       x.fillStyle = "#b9c9bf";
-      ["16.9", "15.9", "14.9"].forEach((t, i) => x.fillText(t, w / 2, 62 + i * 54));
+      x.fillText("15.9", w / 2, 58);
+      x.fillText("14.9", w / 2, 110);
+      x.fillText("12.9", w / 2, 296);
       x.fillStyle = "#ffd25e";
       x.font = '700 86px "YC Serif",serif';
-      x.fillText("13.9", w / 2, 272);
+      x.fillText("13.9", w / 2, 216);
     }),
     [0, 0.56, 0],
     0.82,

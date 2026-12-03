@@ -18,8 +18,6 @@ import {
   rod,
   torus,
   group,
-  makeHiker,
-  animateHiker,
   pine,
   roundTree,
   palm,
@@ -28,6 +26,7 @@ import {
   fish,
 } from "./models.js";
 import { landmarks, balloon, sailboat, cloud } from "./landmarks.js";
+import { makeCharacter, animateCharacter } from "./character.js";
 const TAU = Math.PI * 2,
   RADIUS = 13.8;
 export const POND = { x: -1.15, z: -0.65, r: 1.8 };
@@ -539,7 +538,7 @@ export function createIsland(
     }
     beacons.push({ root, ring, disk, motes });
   });
-  const player = makeHiker();
+  const player = makeCharacter();
   scene.add(player);
   let playerPosition = [...SPAWN];
   player.position.set(SPAWN[0], groundHeight(...SPAWN) + 0.06, SPAWN[1]);
@@ -931,7 +930,7 @@ export function createIsland(
         TAU,
       ) - Math.PI;
     player.rotation.y += diff * (1 - Math.exp(-dt * 10));
-    animateHiker(player, walkTime, moveSpeed, reduced.matches);
+    animateCharacter(player, walkTime, moveSpeed, t, reduced.matches);
     shadow.position.set(
       playerPosition[0],
       groundHeight(...playerPosition) + 0.025,

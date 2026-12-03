@@ -68,6 +68,26 @@ export const html = `
   <p class="src-note">原始材料：评价表、申诉文案导出及简历记录。示意隐藏门店、顾客与订单信息；人工核验为交付时保留的审核关口。</p>
   <div class="pair"><div><h4>我贡献的部分</h4><p>把业务经验转成规则和输入输出格式，让 AI 面对一批记录也能按一致标准处理。</p></div>
   <div><h4>质量判断</h4><p>生成理由只是草拟环节。核验评价涉及的事实、补齐证据，再决定哪些内容可以提交。</p></div></div>
+  <div class="watch" data-reveal>
+    <div class="watch-copy">
+      <p class="kicker">监控与反馈</p>
+      <h4>不只处理差评，还把它变成门店能用的反馈。</h4>
+      <p>在申诉 skill 之外，我建立了高频差评的监控与门店反馈机制：定期筛出近期差评，让 AI 归纳出现最多的问题、集中在哪些门类；我再汇总分析，结合自己的渠道经验，整理成门店端能看到的周报，统一反馈给门店。</p>
+      <ol class="loop">
+        <li><b>筛选</b>筛出近期的全部差评</li>
+        <li><b>归纳</b>AI 总结高频问题和集中的门类</li>
+        <li><b>分析</b>汇总分析，结合渠道经验给出判断</li>
+        <li><b>反馈</b>以周报形式发到门店端</li>
+      </ol>
+    </div>
+    <div class="report" aria-hidden="true">
+      <p class="report-cap"><b>门店差评周报</b><span>示意</span></p>
+      <div class="rbar" style="--w:92%"><span>高频问题 01</span><i></i></div>
+      <div class="rbar" style="--w:64%"><span>高频问题 02</span><i></i></div>
+      <div class="rbar" style="--w:41%"><span>高频问题 03</span><i></i></div>
+      <p class="report-tip"><b>给门店的提醒</b><i></i><i></i><i></i></p>
+    </div>
+  </div>
 </section>
 
 <section id="science" class="sec flow-sec film-sec">
