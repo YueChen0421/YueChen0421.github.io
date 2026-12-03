@@ -214,11 +214,17 @@ function photoCabin() {
     rod(g, "#f5dfc0", [-1.5 + (i / 12) * 3, sag(i / 12), -0.5], [-1.5 + ((i + 1) / 12) * 3, sag((i + 1) / 12), -0.5], 0.014);
   for (let i = 1; i < 10; i += 2)
     ball(g, mat("#fff0c0", { emissive: "#ffc75a", emissiveIntensity: 0.9 }), [-1.5 + i * 0.3, sag(i / 10) - 0.06, -0.5], [0.05, 0.06, 0.05]);
-  const photos = ["york", "edinburgh", "barbie"].map((n, i) => {
+  const photos = ["barbie", "summer", "edinburgh"].map((n, i) => {
     const u = 0.2 + i * 0.3,
       p = group(g, [-1.5 + u * 3, sag(u), -0.46]);
     block(p, "#fffaf1", [0, -0.5, 0], [0.74, 0.94, 0.02]);
-    const map = loader.load(`/img/${n}.webp`);
+    // Centre-crop each picture to the 8:9 print instead of stretching it.
+    const map = loader.load(`/img/${n}.webp`, (t) => {
+      const wide = (t.image.width / t.image.height) * (0.72 / 0.64);
+      if (wide > 1) t.repeat.x = 1 / wide;
+      else t.repeat.y = wide;
+      t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2);
+    });
     map.colorSpace = T.SRGBColorSpace;
     mesh(p, new T.PlaneGeometry(0.64, 0.72), new T.MeshStandardMaterial({ map, roughness: 0.9 }), [0, -0.44, 0.016]);
     block(p, "#ffb454", [0, -0.02, 0.02], [0.06, 0.16, 0.06]);

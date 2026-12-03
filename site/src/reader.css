@@ -493,6 +493,7 @@
 .line img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 @keyframes sway { from { transform: rotate(-3.4deg); } to { transform: rotate(3deg); } }
 .notes { display: grid; gap: 30px; margin-top: 26px; }
+.notes + .more { margin-top: 44px; }
 .note { display: grid; grid-template-columns: 46% 1fr; gap: clamp(18px, 4cqw, 38px); align-items: center; color: inherit; text-decoration: none; }
 .note:nth-child(even) { grid-template-columns: 1fr 46%; }
 .note:nth-child(even) figure { order: 2; }

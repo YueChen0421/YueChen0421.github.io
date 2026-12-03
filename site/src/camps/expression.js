@@ -75,7 +75,7 @@ export const html = `
   <p class="lede">观察细节，组织叙事，找到共鸣。</p>
   <div class="line" aria-hidden="true">
     <svg viewBox="0 0 800 60" preserveAspectRatio="none"><path d="M0 6Q400 74 800 6" fill="none" vector-effect="non-scaling-stroke"/></svg>
-    ${["york", "edinburgh", "barbie"].map((n, i) => `<figure style="--i:${i}"><b></b><img src="/img/${n}.webp" alt=""></figure>`).join("")}
+    ${notes.map(([n], i) => `<figure style="--i:${i}"><b></b><img src="/img/${n}.webp" alt=""></figure>`).join("")}
   </div>
 </header>
 <section id="writing" class="sec">
