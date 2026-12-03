@@ -319,9 +319,15 @@
 
 .case-ruby { --c: #c2265a; --c-deep: #a1113e; --c-tint: #fbe3e8; }
 .stage-ruby { display: grid; grid-template-columns: 40% 1fr; background: radial-gradient(120% 90% at 85% 10%, #d22a5c, #96103a 60%, #6d0a2a); }
-.ruby-photo { grid-row: span 2; position: relative; overflow: hidden; }
-.ruby-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 6s; }
-.in .ruby-photo img { transform: scale(1.06); }
+.ruby-art { grid-row: span 2; position: relative; margin: 0; min-height: 420px; overflow: hidden; background: linear-gradient(165deg, #fff0ee, #fbc3cd 62%, #f3a2b4); }
+.ruby-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 15%; background: #fff7f2; box-shadow: 0 -10px 24px #8e12381f; }
+.ruby-art em { position: absolute; left: 16px; top: 16px; z-index: 2; padding: 4px 11px; border-radius: 99px; background: #ffffffb8; color: #96103a; font-style: normal; font-size: 12px; line-height: 1.5; }
+.ruby-art .pom { position: absolute; left: 9%; top: 12%; width: 86%; filter: drop-shadow(0 14px 16px #8e123826); transform: rotate(-6deg) scale(0.9); transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s; }
+.in .ruby-art .pom { transform: none; }
+.ruby-art > i { position: absolute; width: 11px; height: 15px; border-radius: 60% 60% 55% 55% / 45% 45% 65% 65%; background: #d8305a; box-shadow: inset 2px 2px 0 #ffffff66; rotate: calc(var(--i) * 70deg); animation: pulp 4s ease-in-out calc(var(--i) * -0.8s) infinite alternate; }
+.ruby-cups { position: absolute; left: 0; right: 0; bottom: 7%; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: 5%; filter: drop-shadow(0 12px 10px #8e12382e); }
+.ruby-cups .tall { width: 43%; }
+.ruby-cups .short { width: 33%; }
 .ruby-goal { position: relative; padding: 28px 26px 10px; text-align: center; }
 .ruby-goal svg { width: min(250px, 78%); margin: 0 auto; display: block; }
 .ring { fill: none; stroke-linecap: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); transform: rotate(-90deg); transform-origin: 100px 100px; }
@@ -619,8 +625,12 @@
   .pour-num { padding-bottom: 12px; }
   .ctr { grid-column: 1 / -1; padding-bottom: 24px; border-top: 1px dashed #c96f3c45; padding-top: 14px; }
   .stage-ruby { grid-template-columns: 1fr; }
-  .ruby-photo { height: 240px; grid-row: auto; }
-  .ruby-photo img { object-position: 50% 62%; }
+  .ruby-art { height: 250px; min-height: 0; grid-row: auto; }
+  .ruby-art .pom { left: 4%; top: 18%; width: min(42%, 210px); }
+  .ruby-art > i { display: none; }
+  .ruby-cups { left: 46%; right: 3%; gap: 6px; }
+  .ruby-cups .tall { width: auto; height: 150px; }
+  .ruby-cups .short { width: auto; height: 116px; }
   .beats li { padding-left: 30px; font-size: 13px; }
   .beats li::before { left: 14px; }
   .stairs { height: 300px; }

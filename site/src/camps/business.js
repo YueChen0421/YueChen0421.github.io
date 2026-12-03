@@ -24,6 +24,21 @@ const lane = (who, gift, color, n) => `<div class="lane" style="--lane:${color}"
 const prices = ["15.9", "14.9", "13.9", "12.9"],
   best = 2;
 
+// A whole pomegranate with an opened half in front of it.
+const pomegranate = `<svg class="pom" viewBox="0 0 230 180" aria-hidden="true">
+  <path d="M96 30q-18 -22 -44 -12q10 22 44 12Z" fill="#6fae6a"/><path d="M52 18q22 2 44 12" fill="none" stroke="#4f8d52" stroke-width="2" stroke-linecap="round"/>
+  <path d="M78 34 74 12 86 22 94 8 102 22 114 12 110 34Z" fill="#a8123f" stroke="#a8123f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M94 28c-40 0 -66 28 -66 66s28 68 66 68s66 -30 66 -68s-26 -66 -66 -66Z" fill="#cf2452"/>
+  <path d="M146 60c12 26 10 66 -16 88c-12 10 -26 14 -36 14c38 0 66 -30 66 -68c0 -13 -5 -25 -14 -34Z" fill="#a8123f" opacity=".55"/>
+  <path d="M50 70q10 -24 34 -30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".45"/><circle cx="44" cy="88" r="5" fill="#fff" opacity=".45"/>
+  <g transform="rotate(-10 168 122)">
+    <circle cx="168" cy="122" r="50" fill="#cf2452"/><circle cx="168" cy="122" r="43" fill="#ffeee6"/>
+    <path d="M168 79V165M125 122H211" stroke="#ffd2c4" stroke-width="5" stroke-linecap="round"/>
+    ${[[148, 100], [160, 96], [152, 112], [141, 110], [178, 97], [190, 104], [182, 110], [194, 115], [146, 134], [157, 132], [150, 146], [162, 146], [180, 134], [192, 133], [184, 146], [173, 150]].map(([x, y], i) => `<path d="M${x} ${y - 7}q7 7 0 14q-7 -7 0 -14Z" transform="rotate(${(i * 47) % 360} ${x} ${y})" fill="${i % 3 ? "#d8305a" : "#b3163f"}"/><circle cx="${x - 1.5}" cy="${y - 2}" r="1.3" fill="#fff" opacity=".7"/>`).join("")}
+    <circle cx="168" cy="122" r="6" fill="#ffd2c4"/>
+  </g>
+</svg>`;
+
 export const tabs = [
   ["think", "怎么想"],
   ["peach", "桃桃"],
@@ -136,7 +151,12 @@ export const html = `
   </div>
   ${context("石榴系列在七夕节点上线，有主推和副推两款产品，叠加预售、节日活动、团购和外卖资源。各平台有自己的价格、补贴和流量机制，单个渠道成交高，不等于整款新品的目标完成。", "担任全渠道新品 PM，围绕首周店均出杯目标，协调各渠道的任务、价盘与推广方案，上线后追踪执行和经营表现。")}
   <div class="stage stage-ruby" data-reveal>
-    <figure class="ruby-photo"><img src="/img/pomegranate.webp" alt="石榴系列产品图" loading="lazy"></figure>
+    <figure class="ruby-art" role="img" aria-label="石榴系列产品示意图">
+      <em>产品示意</em>
+      ${pomegranate}
+      ${[[18, 46, 0], [80, 40, 1], [10, 62, 2], [88, 58, 3], [48, 50, 4]].map(([x, y, i]) => `<i style="left:${x}%;top:${y}%;--i:${i}"></i>`).join("")}
+      <div class="ruby-cups">${cup({ ...RUBY, cls: "tall" })}${cup({ ...RUBY, level: 0.8, cls: "short" })}</div>
+    </figure>
     <div class="ruby-goal">
       <svg viewBox="-14 -14 228 228" role="img" aria-label="新品整体目标达成率 124%">
         <circle cx="100" cy="100" r="90" fill="none" stroke="#ffffff2e" stroke-width="9"/>
