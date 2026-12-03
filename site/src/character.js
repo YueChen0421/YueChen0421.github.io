@@ -39,120 +39,166 @@ function plaid() {
 }
 
 const seeded = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const smooth = (a, b, x) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
 
-// Hair texture: dark roots to copper ends, hundreds of fine strands, and a hem cut
-// into separate pointed tips (through the alpha channel). `tips` is how many tips
-// run across the sheet, `depth` how far up the cuts between them reach, and
-// `ragged` how much the tips differ in length.
-function hairTexture(tips, depth, seed, ragged) {
-  const W = 512,
-    H = 512,
-    c = document.createElement("canvas"),
-    x = c.getContext("2d"),
-    rnd = seeded(seed);
-  c.width = W;
-  c.height = H;
-  const g = x.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#40201a");
-  g.addColorStop(0.3, "#633026");
-  g.addColorStop(0.7, "#874331");
-  g.addColorStop(1, "#b0603f");
-  x.fillStyle = g;
-  x.fillRect(0, 0, W, H);
-  for (let i = 0; i < 700; i++) {
-    const light = rnd() > 0.45,
-      x0 = rnd() * W,
-      y0 = rnd() * H * 0.7,
-      len = H * (0.25 + rnd() * 0.75),
-      drift = (rnd() - 0.5) * 16;
-    x.strokeStyle = light ? `rgba(222,140,96,${0.05 + rnd() * 0.17})` : `rgba(40,16,12,${0.08 + rnd() * 0.24})`;
-    x.lineWidth = 0.6 + rnd() * 2.4;
-    x.beginPath();
-    x.moveTo(x0, y0);
-    x.bezierCurveTo(x0 + drift, y0 + len * 0.33, x0 - drift, y0 + len * 0.66, x0 + drift * 0.5, y0 + len);
-    x.stroke();
-  }
-  const edges = [0];
-  for (let i = 1; i < tips; i++) edges.push(((i + (rnd() - 0.5) * 0.8) / tips) * W);
-  edges.push(W);
-  const reach = edges.map(() => 1 - ragged + rnd() * ragged),
-    image = x.getImageData(0, 0, W, H);
-  for (let px = 0, k = 0; px < W; px++) {
-    while (px >= edges[k + 1]) k++;
-    const t = (px - edges[k]) / (edges[k + 1] - edges[k]),
-      peak = Math.pow(1 - Math.abs(2 * t - 1), 0.6) * (0.9 + 0.1 * Math.sin(px * 0.9)),
-      cut = Math.round(H * (1 - depth) + H * depth * peak * reach[k]);
-    for (let py = cut; py < H; py++) image.data[(py * W + px) * 4 + 3] = 0;
-  }
-  x.putImageData(image, 0, 0);
-  const t = new T.CanvasTexture(c);
-  t.colorSpace = T.SRGBColorSpace;
-  t.wrapS = T.RepeatWrapping;
-  t.anisotropy = 8;
-  return t;
-}
+// ---------- Hair: solid, flattened locks that taper to a point ----------
+// The skull the hair lies on, in the head's own space (face towards +z).
+const SK = { cy: 0.1, cz: -0.04, rx: 0.538, ry: 0.508, rz: 0.488 };
+const onSkull = (d, lift = 0) => new T.Vector3(d.x * (SK.rx + lift), SK.cy + d.y * (SK.ry + lift), SK.cz + d.z * (SK.rz + lift));
+// Direction from the skull centre: `az` 0 is straight back, `polar` 0 is the top.
+const dirAt = (az, polar) => new T.Vector3(Math.sin(az) * Math.sin(polar), Math.cos(polar), -Math.cos(az) * Math.sin(polar));
+const slerp = (a, b, t) => {
+  const w = a.angleTo(b);
+  if (w < 1e-4) return a.clone();
+  return a.clone().multiplyScalar(Math.sin((1 - t) * w) / Math.sin(w)).add(b.clone().multiplyScalar(Math.sin(t * w) / Math.sin(w)));
+};
 
-function hairMaterial(tips, depth, seed, tint = "#ffffff", ragged = 0.7) {
-  const map = hairTexture(tips, depth, seed, ragged),
-    bump = map.clone();
-  bump.colorSpace = T.NoColorSpace;
-  return new T.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 2.2, color: tint, roughness: 0.42, alphaTest: 0.5, side: T.DoubleSide });
-}
+const hairMaterial = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.5 });
+const SHINE = new T.Color("#e7a274");
 
-// A smooth sheet of hair: `point(u, v)` gives the surface for u across and v from
-// root to tip; the texture runs the same way, so its strands follow the sheet.
-function sheet(parent, point, material, nu = 64, nv = 44) {
-  const pos = [],
+// One lock: a ribbon with a rounded section swept along `path(s)`, s in 0..1,
+// full for most of its length and pointed at the end. A band of light is baked
+// in around the crown so every lock shares the same highlight ring.
+function lock(parent, path, width, { flat = 0.3, tip = 0.62, rootColor = HAIR_DEEP, tipColor = HAIR_LIGHT, segments = 34, shine = 0.3, from = 0, rootWidth = 0.5 } = {}) {
+  const ring = 18,
+    pos = [],
+    col = [],
     uv = [],
-    idx = [];
-  for (let j = 0; j <= nv; j++)
-    for (let i = 0; i <= nu; i++) {
-      const p = point(i / nu, j / nv);
-      pos.push(p.x, p.y, p.z);
-      uv.push(i / nu, 1 - j / nv);
+    idx = [],
+    a = new T.Color(rootColor),
+    b = new T.Color(tipColor),
+    c = new T.Color(),
+    P = new T.Vector3(),
+    tangent = new T.Vector3(),
+    out = new T.Vector3(),
+    side = new T.Vector3(),
+    up = new T.Vector3();
+  for (let i = 0; i <= segments; i++) {
+    const s = from + (1 - from) * (i / segments),
+      k = i / segments;
+    P.copy(path(s));
+    tangent.copy(path(Math.min(1, s + 0.01))).sub(path(Math.max(0, s - 0.01))).normalize();
+    out.set(P.x, Math.max(0, P.y - SK.cy), P.z - SK.cz).normalize();
+    side.crossVectors(tangent, out).normalize();
+    up.crossVectors(side, tangent).normalize();
+    const w = Math.max(0.004, width * (rootWidth + (1 - rootWidth) * smooth(0, 0.12, k)) * Math.pow(1 - smooth(tip, 1, k), 0.6)),
+      band = Math.exp(-Math.pow((P.y - 0.4) / 0.065, 2)) * shine;
+    for (let j = 0; j < ring; j++) {
+      const t = (j / ring) * Math.PI * 2,
+        cx = Math.sign(Math.cos(t)) * Math.pow(Math.abs(Math.cos(t)), 0.8) * w,
+        cy = (Math.sign(Math.sin(t)) * Math.pow(Math.abs(Math.sin(t)), 0.8) + 0.55) * w * flat;
+      pos.push(P.x + side.x * cx + up.x * cy, P.y + side.y * cx + up.y * cy, P.z + side.z * cx + up.z * cy);
+      c.copy(a).lerp(b, Math.pow(s, 1.25)).lerp(SHINE, band * (Math.sin(t) > -0.2 ? 1 : 0.2));
+      col.push(c.r, c.g, c.b);
+      uv.push(j / ring, s);
     }
-  for (let j = 0; j < nv; j++)
-    for (let i = 0; i < nu; i++) {
-      const a = j * (nu + 1) + i;
-      idx.push(a, a + nu + 1, a + 1, a + 1, a + nu + 1, a + nu + 2);
+  }
+  for (let i = 0; i < segments; i++)
+    for (let j = 0; j < ring; j++) {
+      const p0 = i * ring + j,
+        p1 = i * ring + ((j + 1) % ring);
+      idx.push(p0, p0 + ring, p1, p1, p0 + ring, p1 + ring);
     }
   const g = new T.BufferGeometry();
   g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+  g.setAttribute("color", new T.Float32BufferAttribute(col, 3));
   g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
-  const m = new T.Mesh(g, material);
+  const m = new T.Mesh(g, hairMaterial);
+  m.castShadow = true;
   parent.add(m);
   return m;
 }
 
-// Where a hair sits: it leaves the crown, follows the skull down to ear level at
-// angle `th` (0 = straight back), then falls. On the way down the strands swing
-// from side to side and the sheet swells in and out, which reads as loose waves.
-function along(th, s, { length: full, reach = 0, phase = 0 }) {
-  const length = full * (1 - 0.16 * Math.pow(Math.abs(th) / 2.3, 2)),
-    R = 0.545 + reach,
-    arc = 0.76,
-    crown = arc / (arc + length);
+// ---------- The hairstyle: long loose waves ----------
+// Built the way sculptors block out stylised hair: one smooth mass gives the
+// silhouette, then a few clumps of clearly different sizes lie on top of it.
+// Mass and clumps share one surface, so the waves line up instead of clashing.
+const PART = 0.07; // the parting sits a little to her left
+const SPAN = 2.36; // how far round the head the hair reaches, each side
+
+// A point on the hair `s` of the way from the parting to the tip, at angle `th`
+// round the head (0 = straight back). `lift` raises it off the surface.
+function drape(th, s, { length, lift = 0, curl = 0 }) {
+  const arc = 0.8,
+    crown = arc / (arc + length),
+    q = 0.5 - 0.47 * Math.abs(th);
   if (s < crown) {
-    const polar = 0.012 + 1.488 * (s / crown),
-      r = R * Math.sin(polar);
-    return new T.Vector3(Math.sin(th) * r, 0.1 + 0.52 * Math.cos(polar), -Math.cos(th) * r * 0.9 - 0.04);
+    const root = new T.Vector3(PART, Math.cos(q), -Math.sin(q)).normalize();
+    return onSkull(slerp(root, dirAt(th, 1.46), s / crown), 0.012 + lift * smooth(0, 0.45, s / crown));
   }
-  const k = (s - crown) / (1 - crown),
-    grow = Math.min(1, k * 2.2),
-    a = th + 0.13 * Math.sin(k * 9.5 + phase + th * 1.3) * grow,
-    r = R * Math.sin(1.5) + 0.07 * Math.sin(Math.min(1, k * 1.8) * Math.PI * 0.5) - 0.1 * k * k + 0.045 * Math.sin(th * 2.6 + k * 8 + phase) * grow;
-  return new T.Vector3(Math.sin(a) * r, 0.137 - length * k, -Math.cos(a) * r * 0.9 - 0.04);
+  const d = (length * (s - crown)) / (1 - crown), // how far below the ears
+    grow = smooth(0, 0.4, d),
+    swing = d * 5 + th * 1.15 + 0.6,
+    r = (SK.rx + 0.012 + lift) * Math.sin(1.46) + 0.025 * Math.sin(Math.min(1, d / 0.55) * Math.PI * 0.5) - 0.12 * Math.pow(d / 1.4, 2) + 0.06 * grow * Math.sin(swing) + curl * smooth(length * 0.72, length, d),
+    a = th + 0.12 * grow * Math.cos(swing);
+  return new T.Vector3(Math.sin(a) * r, SK.cy + (SK.ry + 0.012 + lift) * Math.cos(1.46) - d, SK.cz - Math.cos(a) * r * (SK.rz / SK.rx));
 }
 
-// A single fine strand lying on the hair, for flyaways.
-function strand(parent, th, options, width, color) {
-  const points = [];
-  for (let i = 0; i <= 26; i++) points.push(along(th, 0.42 + (0.58 * i) / 26, options));
-  const m = mesh(parent, new T.TubeGeometry(new T.CatmullRomCurve3(points), 60, width, 5, false), mat(color, { roughness: 0.4 }));
-  m.castShadow = false;
+// The mass: a smooth sheet over the whole drape, with a softly scalloped hem.
+function hairMass(parent) {
+  const nu = 72,
+    nv = 54,
+    pos = [],
+    col = [],
+    idx = [],
+    a = new T.Color(HAIR_DEEP),
+    b = new T.Color(HAIR),
+    c = new T.Color();
+  for (let j = 0; j <= nv; j++)
+    for (let i = 0; i <= nu; i++) {
+      const th = (i / nu - 0.5) * 2 * SPAN,
+        length = 0.8 * (1 - 0.3 * Math.pow(th / SPAN, 2)) + 0.06 * Math.abs(Math.sin(th * 3.4 + 0.5)),
+        P = drape(th, j / nv, { length });
+      pos.push(P.x, P.y, P.z);
+      c.copy(a).lerp(b, Math.pow(j / nv, 1.2)).lerp(SHINE, Math.exp(-Math.pow((P.y - 0.4) / 0.065, 2)) * 0.26);
+      col.push(c.r, c.g, c.b);
+    }
+  for (let j = 0; j < nv; j++)
+    for (let i = 0; i < nu; i++) {
+      const p0 = j * (nu + 1) + i;
+      idx.push(p0, p0 + nu + 1, p0 + 1, p0 + 1, p0 + nu + 1, p0 + nu + 2);
+    }
+  const g = new T.BufferGeometry();
+  g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+  g.setAttribute("color", new T.Float32BufferAttribute(col, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  const m = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: T.DoubleSide }));
+  m.castShadow = true;
+  parent.add(m);
   return m;
+}
+
+function longWaves(head) {
+  const rnd = seeded(21),
+    sway = [[hairMass(head), 0.5]],
+    clump = (th, width, length, lift, curl, options) =>
+      sway.push([lock(head, (s) => drape(th, s, { length: length * (1 - 0.34 * Math.pow(th / SPAN, 2)), lift, curl }), width, { segments: 52, rootWidth: 0.22, ...options }), 1]);
+  // Primary clumps: few, wide, and never two the same.
+  for (let i = 0; i < 9; i++)
+    clump(((i + 0.5) / 9 - 0.5) * 2 * 2.26 + (rnd() - 0.5) * 0.16, 0.165 + rnd() * 0.05, 1.08 + rnd() * 0.2, 0.012 + (i % 2) * 0.02, (i % 2 ? 1 : -1) * 0.035, { flat: 0.36, tip: 0.68 });
+  // Secondary clumps in the gaps, narrower and of mixed lengths.
+  for (let i = 0; i < 6; i++)
+    clump(((i + 0.5) / 6 - 0.5) * 2 * 2.0 + (rnd() - 0.5) * 0.3, 0.09 + rnd() * 0.035, 0.86 + rnd() * 0.34, 0.044, (rnd() - 0.5) * 0.08, { flat: 0.36, tip: 0.64, rootColor: HAIR });
+  // A few thin accents on top.
+  for (const th of [-1.6, 0.75, 1.9]) clump(th, 0.055, 0.9 + rnd() * 0.25, 0.058, 0.05, { flat: 0.45, tip: 0.55, rootColor: HAIR, shine: 0.15 });
+  // The fringe: two long pieces swept to the cheeks, three shorter ones between.
+  const root = (u) => new T.Vector3(PART + u * 0.2, Math.cos(0.42), Math.sin(0.42)).normalize(),
+    piece = (u, phi, end, width, bulge) => {
+      const b = new T.Vector3(Math.sin(phi) * Math.sin(end), Math.cos(end), Math.cos(phi) * Math.sin(end));
+      lock(head, (s) => onSkull(slerp(root(u), b, s), 0.008 + 0.034 * smooth(0, 0.3, s) + bulge * Math.sin(Math.PI * Math.min(1, s * 1.1)) - 0.03 * smooth(0.6, 1, s)), width, { flat: 0.4, tip: 0.66, rootWidth: 0.2, rootColor: HAIR_DEEP, tipColor: HAIR, segments: 34, shine: 0.22 });
+    };
+  piece(-0.5, -1.02, 1.62, 0.115, 0.04);
+  piece(0.5, 1.06, 1.66, 0.12, 0.04);
+  piece(-0.3, -0.5, 1.42, 0.085, 0.028);
+  piece(-0.02, -0.08, 1.38, 0.07, 0.024);
+  piece(0.28, 0.42, 1.44, 0.09, 0.028);
+  return sway;
 }
 
 export function makeCharacter() {
@@ -213,17 +259,10 @@ export function makeCharacter() {
 
   const head = group(body, [0, 1.02, 0.02]);
   ball(head, SKIN, [0, 0, 0], [0.5, 0.5, 0.44]);
-  // Hair, crown first: a dark scalp under everything, then a wispy fringe that
-  // leaves the crown and stops just above the eyes.
-  ball(head, "#40201a", [0, 0.1, -0.1], [0.515, 0.47, 0.44]);
-  const fringe = (lift, drop) => (u, v) => {
-    const a = (u - 0.5) * 2.15,
-      polar = 0.012 + drop * v,
-      r = (0.55 + lift + 0.025 * v * v) * Math.sin(polar);
-    return new T.Vector3(Math.sin(a) * r, 0.1 + 0.52 * Math.cos(polar), Math.cos(a) * r * 0.9 - 0.035);
-  };
-  sheet(head, fringe(0, 1.66), hairMaterial(22, 0.2, 11, "#e6dcd6", 0.35), 48, 30);
-  sheet(head, fringe(0.014, 1.7), hairMaterial(17, 0.34, 23, "#ffffff", 0.55), 48, 30);
+  // The head keeps its round shape; only its size is reduced.
+  head.scale.setScalar(0.9);
+  // A dark scalp under the hair; the locks themselves come last.
+  ball(head, HAIR, [0, 0.08, -0.09], [0.495, 0.43, 0.435]);
   // Face.
   for (const side of [-1, 1]) {
     ball(head, "#fffaf2", [side * 0.19, 0.0, 0.385], [0.1, 0.12, 0.03]);
@@ -238,17 +277,9 @@ export function makeCharacter() {
     new T.Vector3(0.075, -0.235, 0.385),
   ]);
   mesh(head, new T.TubeGeometry(lips, 10, 0.02, 6, false), "#b4493d");
-  // The lengths, in three layers from longest (underneath) to shortest (on top),
-  // so the hem is stepped like a layered cut. They wrap from one cheek to the other.
-  const cape = group(head, [0, 0, 0]),
-    locks = [cape];
-  [
-    [{ length: 1.36, reach: 0, phase: 0.4 }, 2.2, hairMaterial(17, 0.34, 3, "#d2c8c3")],
-    [{ length: 1.24, reach: 0.028, phase: 2.3 }, 2.3, hairMaterial(15, 0.42, 5, "#ebe3de")],
-    [{ length: 1.1, reach: 0.054, phase: 4.1 }, 2.36, hairMaterial(13, 0.52, 8)],
-  ].forEach(([shape, span, material]) => sheet(cape, (u, v) => along((u - 0.5) * 2 * span, v, shape), material, 96, 56));
-  // A few loose strands that leave the surface below the ears.
-  [-1.7, 0.3, 1.5].forEach((th, i) => strand(cape, th, { length: 1.12 + i * 0.07, reach: 0.068, phase: i * 1.9 + 1 }, 0.006, "#9a5239"));
+  const locks = longWaves(head);
+  // Where the parting ends at the crown, a small patch closes the whorl.
+  ball(head, HAIR_DEEP, onSkull(new T.Vector3(PART, Math.cos(0.5), -Math.sin(0.5)).normalize(), 0.012).toArray(), [0.06, 0.03, 0.06]);
   root.userData = { body, head, legs, arms, locks, pom };
   return root;
 }
@@ -266,9 +297,10 @@ export function animateCharacter(root, walkTime, speed, clock, reduced = false) 
   // Standing still, she looks around a little.
   head.rotation.y = Math.sin(clock * 0.5) * 0.22 * idle;
   head.rotation.z = Math.sin(clock * 0.8) * 0.03 * idle;
-  locks.forEach((l, i) => {
-    l.rotation.z = Math.sin(phase + i) * 0.05 * walk + Math.sin(clock * 1.1 + i) * 0.02 * idle;
-    l.rotation.x = (i ? 0.1 : 0.05) * Math.abs(Math.sin(phase)) * walk;
+  // Each lock swings a little behind the one before it.
+  locks.forEach(([lock, amount], i) => {
+    lock.rotation.z = (Math.sin(phase - i * 0.45) * 0.035 * walk + Math.sin(clock * 1.1 + i * 0.7) * 0.012 * idle) * amount;
+    lock.rotation.x = Math.max(0, Math.sin(phase * 2 - i * 0.3)) * 0.03 * walk * amount;
   });
   pom.rotation.z = Math.sin(phase * 1 + 1) * 0.5 * walk;
 }
