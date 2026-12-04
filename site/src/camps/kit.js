@@ -1,4 +1,9 @@
 // Shared drawing helpers for the reading panels.
+import { en } from "../lang.js";
+
+const L = en
+  ? { s: "Situation", t: "Task", a: "Action", r: "Result & takeaway", skills: "Skills built" }
+  : { s: "背景", t: "任务", a: "行动", r: "结果与沉淀", skills: "能力沉淀" };
 let uid = 0;
 
 // A fruit-tea cup with moving liquid. `level` is 0..1 of the cup body.
@@ -50,21 +55,21 @@ export const fold = (title, body) =>
 
 // The four parts of a case, in her STAR order: context(S, T), steps(A), outcome(R).
 export const context = (s, t) =>
-  `<div class="ctx"><div><b>S</b><h4>背景</h4><p>${s}</p></div><div><b>T</b><h4>任务</h4><p>${t}</p></div></div>`;
+  `<div class="ctx"><div><b>S</b><h4>${L.s}</h4><p>${s}</p></div><div><b>T</b><h4>${L.t}</h4><p>${t}</p></div></div>`;
 
 export const steps = (items) =>
-  `<p class="acts-cap"><b>A</b>行动</p><ol class="steps n${items.length}">${items
+  `<p class="acts-cap"><b>A</b>${L.a}</p><ol class="steps n${items.length}">${items
     .map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`)
     .join("")}</ol>`;
 
 export const outcome = (text) =>
-  `<div class="outcome"><b>R</b><div><h4>结果与沉淀</h4><p>${text}</p></div></div>`;
+  `<div class="outcome"><b>R</b><div><h4>${L.r}</h4><p>${text}</p></div></div>`;
 
 // A small line that says what a number measures.
 export const note = (text) => `<p class="src-note">${text}</p>`;
 
 export const tags = (items) =>
-  `<p class="skills"><b>能力沉淀</b>${items.map((t) => `<span>${t}</span>`).join("<i>×</i>")}</p>`;
+  `<p class="skills"><b>${L.skills}</b>${items.map((t) => `<span>${t}</span>`).join("<i>×</i>")}</p>`;
 
 // Numbers count up once when they scroll into view.
 export const count = (to, decimals = 0) =>

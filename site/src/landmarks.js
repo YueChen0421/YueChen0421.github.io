@@ -1,6 +1,7 @@
 import * as T from "three";
 import { mat, mesh, ball, block, cyl, rod, torus, group, capsule, book, lantern } from "./models.js";
 import { LAND } from "./land-dots.js";
+import { en } from "./lang.js";
 
 const TAU = Math.PI * 2;
 
@@ -79,7 +80,7 @@ function teaStall() {
     const lip = cyl(strip, color, [0, -0.04, 1.05], [0.175, 0.06, 0.175]);
     lip.rotation.x = Math.PI / 2;
   }
-  board(g, sign("茶饮铺", "#8f3d1d", "#ffeeda"), [0, 2.98, 0.52], 1.7, 0.43).rotation.x = -0.12;
+  board(g, sign(en ? "Tea Stall" : "茶饮铺", "#8f3d1d", "#ffeeda", en ? 84 : 92), [0, 2.98, 0.52], 1.7, 0.43).rotation.x = -0.12;
   for (const x of [-0.7, 0.7]) rod(g, dark, [x, 2.5, 0.45], [x, 2.86, 0.5], 0.03);
   const cups = [
     teaCup(g, [-0.78, 1.2, 0.62], "#ffa27c", 1.12),
@@ -285,7 +286,7 @@ function lookout() {
   // Signpost.
   const post = group(g, [-1.45, 0, 0.75]);
   rod(post, "#8c6a45", [0, 0, 0], [0, 2.35, 0], 0.06);
-  [["爱丁堡", "#2f6fc4", 2.05, 0.18], ["El Bierzo", "#e07b39", 1.62, -0.2], ["下一站", "#2fa37c", 1.19, 0.1]].forEach(([text, c, y, ry], i) => {
+  [[en ? "Edinburgh" : "爱丁堡", "#2f6fc4", 2.05, 0.18], ["El Bierzo", "#e07b39", 1.62, -0.2], [en ? "Next Stop" : "下一站", "#2fa37c", 1.19, 0.1]].forEach(([text, c, y, ry], i) => {
     const arm = group(post, [0, y, 0]);
     arm.rotation.y = ry + 0.35;
     block(arm, c, [i % 2 ? -0.28 : 0.28, 0, 0.05], [1.0, 0.3, 0.06]);

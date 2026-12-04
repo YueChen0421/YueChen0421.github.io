@@ -1,6 +1,6 @@
 # Yue Chen
 
-**Website: https://yuechen0421.github.io**
+**Website: https://yuechen0421.github.io** · English: https://yuechen0421.github.io/en/
 
 Yue Chen's portfolio: a small 3D island with four camps. Walk around it, or pick a camp from the bar at the bottom.
 
@@ -15,10 +15,12 @@ Yue Chen's portfolio: a small 3D island with four camps. Walk around it, or pick
 
 GitHub Pages serves the root of `main`.
 
-- `site/src/camps/`: the text and drawings of each page
+- `site/src/camps/`: the text and drawings of each page (Chinese)
+- `site/src/camps/en/`: the English text of each page; drawings and behavior come from the Chinese files
+- `site/en/index.html`: the English page shell; `site/src/lang.js` tells the scripts which language is loaded
 - `site/src/landmarks.js`: the four camps on the island
 - `site/public/img/`: photos
-- `index.html`, `assets/`, `img/`: build output, do not edit by hand
+- `index.html`, `en/`, `assets/`, `img/`: build output, do not edit by hand
 
 ```bash
 cd site

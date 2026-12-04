@@ -1,8 +1,10 @@
 import { LAND } from "../land-dots.js";
+import { en } from "../lang.js";
 
 // Q-sort grid: the forced quasi-normal layout used in Q methodology.
 const qColumns = [2, 3, 4, 5, 4, 3, 2];
-const qsort = qColumns
+// Shared with the English page (en/global.js).
+export const qsort = qColumns
   .map((n, c) => `<div>${Array.from({ length: n }, (_, k) => `<i style="--k:${k};--c:${c}"></i>`).join("")}<span>${c - 3 > 0 ? "+" : ""}${c - 3}</span></div>`)
   .join("");
 
@@ -36,9 +38,9 @@ export const html = `
 </section>`;
 
 const places = [
-  ["爱丁堡", -3.19, 55.95],
+  [en ? "Edinburgh" : "爱丁堡", -3.19, 55.95],
   ["El Bierzo", -6.6, 42.55],
-  ["中国", 114.3, 30.6],
+  [en ? "China" : "中国", 114.3, 30.6],
 ];
 const rad = Math.PI / 180;
 

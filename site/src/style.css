@@ -82,6 +82,41 @@ button {
 .topbar .theme-picker {
   pointer-events: auto;
 }
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.lang {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: #ffffefb5;
+  border: 1px solid #ffffffbd;
+  border-radius: 22px;
+  pointer-events: auto;
+}
+.lang a {
+  min-width: 34px;
+  padding: 6px 10px;
+  border-radius: 18px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: 0.5px;
+  color: #69877d;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+.lang a[aria-current="page"] {
+  color: var(--accent);
+  background: #fffdf6;
+  box-shadow: 0 2px 8px #285c4310;
+}
+.lang a:not([aria-current]):hover {
+  color: var(--accent);
+}
 .brand {
   display: flex;
   gap: 11px;
@@ -681,6 +716,16 @@ body[data-theme="ocean"] .primary-button {
   }
 }
 @media (max-width: 700px) {
+  .top-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .lang a {
+    min-width: 30px;
+    padding: 5px 8px;
+    font-size: 11px;
+  }
   .topbar {
     top: 19px;
     left: 19px;
@@ -991,6 +1036,7 @@ dialog h2 { font: 700 26px var(--serif); letter-spacing: 0; }
   .camp-label > span:first-child { width: auto; height: auto; }
   body:not(.exploring) .camp-label { opacity: 0; }
   .category-nav button { font-size: 12px; padding: 9px 8px; gap: 6px; flex: 1; align-items: center; }
+  :lang(en) .category-nav button { min-width: 0; padding-inline: 4px; white-space: normal; text-align: center; line-height: 1.2; }
   .category-nav button.active { border-radius: 9px; }
   .walk-status { font-size: 12px; }
   .overview-button { font-size: 12px; }

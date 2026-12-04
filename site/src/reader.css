@@ -87,6 +87,8 @@
 }
 .reader-tabs button:hover { color: var(--c-deep); }
 .reader-tabs button[aria-current="true"] { background: var(--c-deep); color: #fff; }
+/* English labels run longer; tighter padding keeps five tabs on one bar at tablet widths. */
+:lang(en) .reader-tabs button { padding-inline: 9px; }
 .reader-close {
   width: 42px;
   height: 42px;
@@ -175,6 +177,8 @@
 .steps { counter-reset: s; }
 .steps li::before { content: counter(s); position: absolute; right: 0; top: 12px; font: 700 26px/1 var(--serif); color: var(--c); opacity: 0.55; }
 .steps b { display: block; font-size: 16px; margin-bottom: 7px; }
+/* Longer English step titles stay clear of the step number. */
+:lang(en) .steps b { padding-right: 24px; }
 .steps span { font-size: 14px; line-height: 1.75; color: var(--soft); }
 .fold { border-top: 1px solid var(--hair); }
 .fold summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 17px 2px; cursor: pointer; list-style: none; font-size: 15px; font-weight: 600; }

@@ -1,6 +1,7 @@
 import { cup, PEACH, RUBY, LEMON, fold, steps, tags, note, count, context, outcome } from "./kit.js";
 
-const seeds = () => {
+// Drawings shared with the English page (en/business.js).
+export const seeds = () => {
   let out = "";
   for (let c = 0; c < 6; c++) {
     const a0 = (c * Math.PI) / 3 + 0.12;
@@ -13,19 +14,19 @@ const seeds = () => {
   }
   return out;
 };
-const ringLength = 2 * Math.PI * 90,
+export const ringLength = 2 * Math.PI * 90,
   outerLength = 2 * Math.PI * 104;
 
-const lane = (who, gift, color, n) => `<div class="lane" style="--lane:${color}">
+export const lane = (who, gift, color, n) => `<div class="lane" style="--lane:${color}">
   <p class="lane-who">${who}</p>
   <div class="lane-track">${Array.from({ length: n }, (_, i) => `<i style="--d:${((i * 2.9) / n).toFixed(2)}s;--y:${((i * 37) % 13) - 6}px"></i>`).join("")}</div>
   <p class="ticket"><span>${gift}</span></p></div>`;
 
-const prices = ["15.9", "14.9", "13.9", "12.9"],
+export const prices = ["15.9", "14.9", "13.9", "12.9"],
   best = 2;
 
 // A whole pomegranate with an opened half in front of it.
-const pomegranate = `<svg class="pom" viewBox="0 0 230 180" aria-hidden="true">
+export const pomegranate = `<svg class="pom" viewBox="0 0 230 180" aria-hidden="true">
   <path d="M96 30q-18 -22 -44 -12q10 22 44 12Z" fill="#6fae6a"/><path d="M52 18q22 2 44 12" fill="none" stroke="#4f8d52" stroke-width="2" stroke-linecap="round"/>
   <path d="M78 34 74 12 86 22 94 8 102 22 114 12 110 34Z" fill="#a8123f" stroke="#a8123f" stroke-width="4" stroke-linejoin="round"/>
   <path d="M94 28c-40 0 -66 28 -66 66s28 68 66 68s66 -30 66 -68s-26 -66 -66 -66Z" fill="#cf2452"/>
@@ -38,6 +39,15 @@ const pomegranate = `<svg class="pom" viewBox="0 0 230 180" aria-hidden="true">
     <circle cx="168" cy="122" r="6" fill="#ffd2c4"/>
   </g>
 </svg>`;
+
+export const peachPlum = `<svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="30" cy="36" r="22" fill="#ff9f7d"/><path d="M30 15q-8 18 0 43" stroke="#e8744f" stroke-width="2" fill="none"/><circle cx="56" cy="42" r="15" fill="#8c3b6b"/><path d="M30 15q6-12 18-9-4 10-18 9Z" fill="#7fae6a"/></svg>`;
+export const tangerine = `<svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="40" cy="38" r="23" fill="#ffa63d"/><circle cx="40" cy="38" r="17" fill="#ffd08a"/><g stroke="#fff" stroke-width="2">${[0, 60, 120].map((a) => `<path d="M23 38H57" transform="rotate(${a} 40 38)"/>`).join("")}</g><path d="M40 15q4-11 16-9-2 10-16 9Z" fill="#6f9e54"/></svg>`;
+export const grapes = `<svg viewBox="0 0 300 130" aria-hidden="true">
+          <path class="flow" d="M50 58C56 4 150 4 150 44M150 88C150 124 236 130 250 104" fill="none" stroke="#f07a4b" stroke-width="2.5" stroke-dasharray="4 7"/>
+          <g fill="#8d5bb0">${[0, 1, 2, 3, 4, 5].map((i) => `<circle class="grape" style="--i:${i}" cx="${26 + (i % 3) * 19 + (i > 2 ? 9 : 0)}" cy="${74 + Math.floor(i / 3) * 17}" r="10.4"/>`).join("")}</g>
+          <g fill="#6aa66b">${[0, 1, 2, 3, 4, 5].map((i) => `<circle class="grape" style="--i:${i + 6}" cx="${226 + (i % 3) * 19 + (i > 2 ? 9 : 0)}" cy="${72 + Math.floor(i / 3) * 17}" r="10.4"/>`).join("")}</g>
+          <rect x="126" y="50" width="48" height="34" rx="6" fill="#fff" stroke="#e5cfbb"/><path d="M134 60h32M134 67h24M134 74h28" stroke="#d9b79a" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`;
 
 export const tabs = [
   ["think", "怎么想"],
@@ -77,9 +87,9 @@ export const html = `
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-retest">
-        <div class="fruit f1"><svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="30" cy="36" r="22" fill="#ff9f7d"/><path d="M30 15q-8 18 0 43" stroke="#e8744f" stroke-width="2" fill="none"/><circle cx="56" cy="42" r="15" fill="#8c3b6b"/><path d="M30 15q6-12 18-9-4 10-18 9Z" fill="#7fae6a"/></svg><b>桃李</b><span>单杯券更优<br>形成假设</span></div>
+        <div class="fruit f1">${peachPlum}<b>桃李</b><span>单杯券更优<br>形成假设</span></div>
         <p class="hop"><span>复验</span><i></i></p>
-        <div class="fruit f2"><svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="40" cy="38" r="23" fill="#ffa63d"/><circle cx="40" cy="38" r="17" fill="#ffd08a"/><g stroke="#fff" stroke-width="2">${[0, 60, 120].map((a) => `<path d="M23 38H57" transform="rotate(${a} 40 38)"/>`).join("")}</g><path d="M40 15q4-11 16-9-2 10-16 9Z" fill="#6f9e54"/></svg><b>泰橘</b><span>跨商品、跨渠道<br>再次验证</span></div>
+        <div class="fruit f2">${tangerine}<b>泰橘</b><span>跨商品、跨渠道<br>再次验证</span></div>
         <div class="versus"><p><em>7.4%</em>单杯</p><i style="--w:100%"></i><i class="dim" style="--w:43.2%"></i><p><em>3.2%</em>第二杯半价</p></div>
         <small>泰橘订阅渠道核销率</small>
       </div>
@@ -100,12 +110,7 @@ export const html = `
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-wave">
-        <svg viewBox="0 0 300 130" aria-hidden="true">
-          <path class="flow" d="M50 58C56 4 150 4 150 44M150 88C150 124 236 130 250 104" fill="none" stroke="#f07a4b" stroke-width="2.5" stroke-dasharray="4 7"/>
-          <g fill="#8d5bb0">${[0, 1, 2, 3, 4, 5].map((i) => `<circle class="grape" style="--i:${i}" cx="${26 + (i % 3) * 19 + (i > 2 ? 9 : 0)}" cy="${74 + Math.floor(i / 3) * 17}" r="10.4"/>`).join("")}</g>
-          <g fill="#6aa66b">${[0, 1, 2, 3, 4, 5].map((i) => `<circle class="grape" style="--i:${i + 6}" cx="${226 + (i % 3) * 19 + (i > 2 ? 9 : 0)}" cy="${72 + Math.floor(i / 3) * 17}" r="10.4"/>`).join("")}</g>
-          <rect x="126" y="50" width="48" height="34" rx="6" fill="#fff" stroke="#e5cfbb"/><path d="M134 60h32M134 67h24M134 74h28" stroke="#d9b79a" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
+        ${grapes}
         <div class="wave-cap"><p><b>复盘问题</b>供给节奏与卖点</p><p><b>改生产方式</b>分批发布、迭代 Brief</p></div>
       </div>
       <h4><b>04</b>让复盘改变下一次生产。</h4>

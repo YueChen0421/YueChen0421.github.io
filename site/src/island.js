@@ -2,6 +2,7 @@ import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { categories, themes } from "./content.js";
+import { en } from "./lang.js";
 import {
   WALK_RADIUS,
   SPAWN,
@@ -119,7 +120,7 @@ export function createIsland(
   container.appendChild(renderer.domElement);
   renderer.domElement.setAttribute(
     "aria-label",
-    "可拖动环顾的三维岛屿，点击地面行走",
+    en ? "3D island: drag to look around, click the ground to walk" : "可拖动环顾的三维岛屿，点击地面行走",
   );
   renderer.domElement.tabIndex = 0;
   const scene = new T.Scene();
@@ -646,7 +647,7 @@ export function createIsland(
   function moveTo(destination) {
     const route = findRoute(playerPosition, destination, obstacles);
     if (!route.length) {
-      onBoundary?.("这里暂时走不过去，试试旁边的空地。");
+      onBoundary?.(en ? "Can't get through here. Try the open ground nearby." : "这里暂时走不过去，试试旁边的空地。");
       return false;
     }
     path = route;
@@ -712,7 +713,7 @@ export function createIsland(
     }
     const hit = raycaster.intersectObject(land)[0];
     if (hit) moveTo([hit.point.x, hit.point.z]);
-    else onBoundary?.("小岛之外是海，沿岸探索就好。");
+    else onBoundary?.(en ? "Beyond the island is the sea. Explore along the shore." : "小岛之外是海，沿岸探索就好。");
   });
   canvas.addEventListener("pointercancel", () => {
     pointerDown = null;
@@ -817,6 +818,11 @@ export function createIsland(
     lastViewKey = "";
   const api = {
     travelTo,
+    // Puts the walker at a camp's door; the next frame opens it.
+    placeAt: (index) => {
+      path = [];
+      playerPosition = [...categories[index].arrival];
+    },
     focus,
     unfocus,
     setTheme,

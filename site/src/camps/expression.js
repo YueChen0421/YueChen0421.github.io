@@ -1,17 +1,17 @@
 import { profile } from "../content.js";
 
 // Photo series: [file prefix, name, English name, number of photos].
-const reels = [
+export const reels = [
   ["uk", "英国", "United Kingdom", 4],
   ["seville", "塞维利亚", "Seville", 5],
   ["cairo", "开罗", "Cairo", 6],
   ["mountain", "山海", "Mountains & Sea", 10],
 ];
-const two = (n) => String(n).padStart(2, "0");
+export const two = (n) => String(n).padStart(2, "0");
 
 const note = (id, token) => `https://www.xiaohongshu.com/explore/${id}?xsec_token=${token}&xsec_source=pc_search`;
 // The Barbie note has two parts; the count adds both (4,001 + 3,733) and the link opens the second.
-const notes = [
+export const notes = [
   ["barbie", "《芭比》细节与隐喻大盘点", "把文化内容中的细节，组织成读者愿意继续看的解释线索。", "7,734 赞", note("64be9423000000001700ce97", "ABX8RXCB4UxSMIdkh_5BrSdAij6iDR4yZ_sLGQ0c2KN1k=")],
   ["summer", "“夏天再也不会变成暑假来救我”", "从夏天不再是暑假写起，把毕业后的工作节奏写成同龄人的共鸣。", "6,322 赞", note("689cbd9b000000001c01128f", "ABLOAQPlKIYmnGzPdDydRZgEXnZAAt8YhvqSfLA5eX0hQ=")],
   ["edinburgh", "故地重游确实只是刻舟求剑吧", "从个人感受切入，让地点、记忆与情绪形成可感知的叙事。", "660 赞", note("6ab5de1f000000001b01d5ee", "AB5Lx6xnOoauOcWnNRJ3sxjTueJgwfmytV7S-483laDsU=")],

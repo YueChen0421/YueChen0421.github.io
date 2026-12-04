@@ -25,6 +25,18 @@ const frames = [
   ["数据复盘", "按流失位置找问题，回写规则。", `<path d="M22 14v62h118"/><path class="alt draw" d="M24 22q22 4 34 16t26 8 22 18 30 6"/><circle cx="84" cy="46" r="6"/>`],
 ];
 
+// Drawings shared with the English page (en/ai.js).
+export const belt = `<svg class="belt" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    ${[0, 1, 2, 3].map(bubble).join("")}${[0, 1, 2, 3].map(doc).join("")}
+    <rect x="-40" y="176" width="880" height="12" rx="6" class="band"/><path class="band-dash" d="M-40 182H840"/>
+    ${Array.from({ length: 15 }, (_, i) => `<circle cx="${20 + i * 56}" cy="200" r="9" class="roller"/>`).join("")}
+    <rect x="318" y="46" width="164" height="132" rx="26" class="box"/><rect x="342" y="68" width="116" height="54" rx="12" class="screen"/>
+    <path class="face" d="M376 92v8M424 92v8M388 106q12 9 24 0"/>
+    <path d="M400 46V22" class="wire"/><circle cx="400" cy="16" r="8" class="lamp"/>
+    ${gear(370, 150, 13, 8, "gear")}${gear(402, 152, 10, 7, "gear rev")}${gear(432, 149, 13, 8, "gear")}
+  </svg>`;
+export const frameArt = frames.map((f) => f[2]);
+
 export const tabs = [
   ["appeals", "差评申诉"],
   ["science", "人类观察员"],
@@ -35,15 +47,7 @@ export const html = `
   <p class="kicker">My Toolkit</p>
   <h2>把 AI 放进流程，<br>让经验变得可复用。</h2>
   <p class="lede">我的重点是任务拆解、规则结构化、文件交接与质量检查，让产出能够稳定进入下一步。</p>
-  <svg class="belt" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    ${[0, 1, 2, 3].map(bubble).join("")}${[0, 1, 2, 3].map(doc).join("")}
-    <rect x="-40" y="176" width="880" height="12" rx="6" class="band"/><path class="band-dash" d="M-40 182H840"/>
-    ${Array.from({ length: 15 }, (_, i) => `<circle cx="${20 + i * 56}" cy="200" r="9" class="roller"/>`).join("")}
-    <rect x="318" y="46" width="164" height="132" rx="26" class="box"/><rect x="342" y="68" width="116" height="54" rx="12" class="screen"/>
-    <path class="face" d="M376 92v8M424 92v8M388 106q12 9 24 0"/>
-    <path d="M400 46V22" class="wire"/><circle cx="400" cy="16" r="8" class="lamp"/>
-    ${gear(370, 150, 13, 8, "gear")}${gear(402, 152, 10, 7, "gear rev")}${gear(432, 149, 13, 8, "gear")}
-  </svg>
+  ${belt}
 </header>
 
 <section id="appeals" class="sec flow-sec">

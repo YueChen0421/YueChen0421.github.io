@@ -4,13 +4,42 @@ import { categories, themes } from "./content.js";
 import { createIsland } from "./island.js";
 import { ForestAudio } from "./audio.js";
 import { reveal } from "./camps/kit.js";
+import { en } from "./lang.js";
 import * as business from "./camps/business.js";
 import * as ai from "./camps/ai.js";
 import * as expression from "./camps/expression.js";
 import * as global from "./camps/global.js";
 import * as about from "./camps/about.js";
+import * as businessEn from "./camps/en/business.js";
+import * as aiEn from "./camps/en/ai.js";
+import * as expressionEn from "./camps/en/expression.js";
+import * as globalEn from "./camps/en/global.js";
+import * as aboutEn from "./camps/en/about.js";
 
-const pages = { business, ai, expression, global, about };
+const pages = en
+  ? { business: businessEn, ai: aiEn, expression: expressionEn, global: globalEn, about: aboutEn }
+  : { business, ai, expression, global, about };
+const say = en
+  ? {
+      about: "About",
+      map: "Map: ",
+      roam: "Click to walk · drag to look around · step into a ring to read",
+      arrived: "Arrived · ",
+      going: "Heading to · ",
+      next: "Next",
+      soundOn: "Turn on ambient sound",
+      soundOff: "Turn off ambient sound",
+    }
+  : {
+      about: "关于我",
+      map: "地图：",
+      roam: "点击地面行走 · 拖动环顾 · 走进光圈看内容",
+      arrived: "已抵达 · ",
+      going: "正在走向 · ",
+      next: "下一站",
+      soundOn: "开启环境音",
+      soundOff: "关闭环境音",
+    };
 const $ = (id) => document.getElementById(id),
   visited = new Set(),
   audio = new ForestAudio(),
@@ -25,7 +54,7 @@ let island,
   toastTimer;
 
 $("camp-total").textContent = String(categories.length).padStart(2, "0");
-$("category-nav").innerHTML = `<button data-about style="--c:#23302d"><i></i>关于我</button>`;
+$("category-nav").innerHTML = `<button data-about style="--c:#23302d"><i></i>${say.about}</button>`;
 categories.forEach((c, i) => {
   const label = document.createElement("button");
   label.className = "camp-label";
@@ -44,11 +73,11 @@ categories.forEach((c, i) => {
   dot.style.left = `${50 + (c.arrival[0] / 28) * 100}%`;
   dot.style.top = `${50 + (c.arrival[1] / 28) * 100}%`;
   dot.style.setProperty("--c", c.color);
-  dot.setAttribute("aria-label", `地图：${c.name}`);
+  dot.setAttribute("aria-label", `${say.map}${c.name}`);
   $("map-sites").append(dot);
 });
-$("entries").innerHTML = about.transfer
-  .map((t) => `<button data-camp-goto="${t.to}" style="--c:${t.color}"><i></i>${t.name}</button>`)
+$("entries").innerHTML = pages.about.transfer
+  .map((t) => `<button data-camp-goto="${t.to}" style="--c:${t.color}"><i></i>${t.entry}</button>`)
   .join("");
 
 function toast(text) {
@@ -60,7 +89,7 @@ function toast(text) {
 function begin() {
   document.body.classList.add("exploring");
   $("welcome").setAttribute("inert", "");
-  $("walk-status").textContent = "点击地面行走 · 拖动环顾 · 走进光圈看内容";
+  $("walk-status").textContent = say.roam;
 }
 function scrollToAnchor(id, smooth) {
   const top =
@@ -82,6 +111,7 @@ function closeWork() {
   unmount?.();
   observer.disconnect();
   scroller.replaceChildren();
+  history.replaceState(null, "", location.pathname);
   work.hidden = true;
   document.body.classList.remove("panel-open");
   document
@@ -100,7 +130,8 @@ function show(id) {
   tabs.innerHTML = page.tabs
     .map(([anchor, name]) => `<button data-goto="${anchor}">${name}</button>`)
     .join("");
-  scroller.innerHTML = `${page.html}<button class="next-camp" style="--nc:${next.color}" data-next="${next.id}"><span>下一站<b>${next.name}</b></span><span>→</span></button>`;
+  scroller.innerHTML = `${page.html}<button class="next-camp" style="--nc:${next.color}" data-next="${next.id}"><span>${say.next}<b>${next.name}</b></span><span>→</span></button>`;
+  history.replaceState(null, "", `#${id}`);
   work.hidden = false;
   document.body.classList.add("panel-open");
   unmount = page.mount(scroller);
@@ -122,7 +153,7 @@ function openCamp(i) {
     b.classList.toggle("visited", visited.has(idx));
     b.classList.toggle("active", idx === i);
   });
-  $("walk-status").textContent = `已抵达 · ${categories[i].short}`;
+  $("walk-status").textContent = say.arrived + categories[i].short;
 }
 function navigate(i, anchor = null) {
   begin();
@@ -136,7 +167,7 @@ function navigate(i, anchor = null) {
     openCamp(i);
     return;
   }
-  $("walk-status").textContent = `正在走向 · ${categories[i].short}`;
+  $("walk-status").textContent = say.going + categories[i].short;
   island.travelTo(i);
 }
 document.addEventListener("click", (e) => {
@@ -202,7 +233,7 @@ document.querySelectorAll(".theme-picker button").forEach((b) =>
 $("sound").addEventListener("click", async () => {
   const enabled = await audio.toggle();
   $("sound").setAttribute("aria-pressed", String(enabled));
-  $("sound").setAttribute("aria-label", enabled ? "关闭环境音" : "开启环境音");
+  $("sound").setAttribute("aria-label", enabled ? say.soundOff : say.soundOn);
   $("sound-waves").setAttribute(
     "d",
     enabled ? "M15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14" : "m16 9 5 6m0-6-5 6",
@@ -246,4 +277,20 @@ try {
   $("loading").hidden = true;
   $("fallback").hidden = false;
   $("camp-labels").hidden = true;
+}
+
+// The language switch keeps the open camp: /#business <-> /en/#business.
+document.querySelectorAll(".lang a").forEach((a) =>
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (a.getAttribute("aria-current") !== "page") location.href = a.getAttribute("href") + location.hash;
+  }),
+);
+const start = location.hash.slice(1);
+if (start === "about") showAbout();
+else if (categories.some((c) => c.id === start)) {
+  const i = categories.findIndex((c) => c.id === start);
+  begin();
+  if (island) island.placeAt(i);
+  else openCamp(i);
 }

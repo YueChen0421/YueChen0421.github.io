@@ -14,7 +14,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 site = Path(__file__).resolve().parents[1]
 sources = [f for f in glob.glob(str(site / "src/**/*.js"), recursive=True) if "land-dots" not in f]
 text = "".join(Path(f).read_text(encoding="utf-8") for f in sources + [str(site / "index.html")])
-chars = {c for c in text if ord(c) > 0x2000} | {chr(i) for i in range(32, 127)}
+chars = {c for c in text if ord(c) > 126} | {chr(i) for i in range(32, 127)}
 
 font = instantiateVariableFont(TTFont(sys.argv[1]), {"wght": 700})
 options = subset.Options()
