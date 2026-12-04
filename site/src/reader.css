@@ -244,6 +244,8 @@
 .race.b i { width: 100%; background: linear-gradient(90deg, #ff9a62, #e8552a); transition-delay: 0.45s; }
 .in .race i { transform: none; }
 .vis-retest { display: grid; grid-template-columns: 1fr 70px 1fr; align-items: start; align-content: center; gap: 0 4px; padding: 16px 18px; }
+/* English fruit names are longer: a shorter arrow keeps each name on one line. */
+:lang(en) .vis-retest { grid-template-columns: 1fr 48px 1fr; }
 .fruit { text-align: center; font-size: 12px; line-height: 1.5; color: #8a5f47; }
 .fruit svg { display: block; height: 58px; margin: 0 auto 2px; transition: transform 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s; transform: scale(0.4); }
 .in .fruit svg { transform: none; }

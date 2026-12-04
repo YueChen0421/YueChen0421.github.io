@@ -404,7 +404,7 @@ ${js(Do,{kicker:"成片一览",lede:"每期约 3 分钟，没有旁白，文字�
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-retest">
-        <div class="fruit f1">${Ls}<b>Peach &amp; Plum</b><span>Single cup wins<br>hypothesis formed</span></div>
+        <div class="fruit f1">${Ls}<b>Peach &amp; Plum</b><span>Hypothesis:<br>single cup wins</span></div>
         <p class="hop"><span>Re-test</span><i></i></p>
         <div class="fruit f2">${Ds}<b>Thai Tangerine</b><span>Re-tested on<br>new channels</span></div>
         <div class="versus"><p><em>7.4%</em>Single cup</p><i style="--w:100%"></i><i class="dim" style="--w:43.2%"></i><p><em>3.2%</em>Half-price 2nd cup</p></div>
