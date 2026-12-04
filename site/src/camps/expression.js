@@ -14,8 +14,12 @@ const note = (id, token) => `https://www.xiaohongshu.com/explore/${id}?xsec_toke
 export const notes = [
   ["barbie", "《芭比》细节与隐喻大盘点", "把文化内容中的细节，组织成读者愿意继续看的解释线索。", "7,734 赞", note("64be9423000000001700ce97", "ABX8RXCB4UxSMIdkh_5BrSdAij6iDR4yZ_sLGQ0c2KN1k=")],
   ["summer", "“夏天再也不会变成暑假来救我”", "从夏天不再是暑假写起，把毕业后的工作节奏写成同龄人的共鸣。", "6,322 赞", note("689cbd9b000000001c01128f", "ABLOAQPlKIYmnGzPdDydRZgEXnZAAt8YhvqSfLA5eX0hQ=")],
+  ["gallery", "被策展人的小巧思可爱到", "从一幅画着这间展厅的油画写起，把同一地点的此刻与彼时连在一起。", "2,624 赞", "https://www.xiaohongshu.com/explore/68606e220000000022033d4c?xsec_token=ABEhThkP-8WcAsAs_z1_zFbD0tftXM8wpqgwleiv3eYzc=&xsec_source=pc_followed"],
   ["edinburgh", "故地重游确实只是刻舟求剑吧", "从个人感受切入，让地点、记忆与情绪形成可感知的叙事。", "660 赞", note("6ab5de1f000000001b01d5ee", "AB5Lx6xnOoauOcWnNRJ3sxjTueJgwfmytV7S-483laDsU=")],
 ];
+
+// The three covers hung in the header, the same three as the photo cabin on the island.
+export const hung = ["barbie", "summer", "edinburgh"];
 
 export const tabs = [
   ["writing", "写作"],
@@ -29,12 +33,12 @@ export const html = `
   <p class="lede">观察细节，组织叙事，找到共鸣。</p>
   <div class="line" aria-hidden="true">
     <svg viewBox="0 0 800 60" preserveAspectRatio="none"><path d="M0 6Q400 74 800 6" fill="none" vector-effect="non-scaling-stroke"/></svg>
-    ${notes.map(([n], i) => `<figure style="--i:${i}"><b></b><img src="/img/${n}.webp" alt=""></figure>`).join("")}
+    ${hung.map((n, i) => `<figure style="--i:${i}"><b></b><img src="/img/${n}.webp" alt=""></figure>`).join("")}
   </div>
 </header>
 <section id="writing" class="sec">
   <p class="kicker">Selected Writing</p>
-  <h3 class="big">三篇文章</h3>
+  <h3 class="big">四篇笔记</h3>
   <div class="notes">${notes.map(([img, t, p, like, url]) => `<a class="note" data-reveal href="${url.replace(/&/g, "&amp;")}" target="_blank" rel="noopener noreferrer"><figure><img src="/img/${img}.webp" alt="${t}封面" loading="lazy"><i aria-hidden="true">↗</i></figure><div><em>${like}</em><h4>${t}</h4><p>${p}</p><span class="open">在小红书阅读 <b>↗</b></span></div></a>`).join("")}</div>
   <a class="more" href="${profile.xhs}" target="_blank" rel="noopener noreferrer">小红书 · 三向箔 <span>↗</span></a>
 </section>
