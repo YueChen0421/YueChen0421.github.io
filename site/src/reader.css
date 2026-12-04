@@ -600,7 +600,7 @@
 /* ---------- About ---------- */
 .cover-about { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(22px, 5cqw, 44px); align-items: center; padding-top: 80px; background: linear-gradient(160deg, #fff1df, #f9dcc0); }
 .cover-about figure { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 22px 50px #7a3d1533; }
-.cover-about img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 36% 30%; }
+.cover-about img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .cover-about figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 18px 16px; font-size: 13px; line-height: 1.7; color: #fff; background: linear-gradient(#0000, #1c120bb3); }
 .cover-about h2 small { display: block; font-size: 0.42em; color: var(--c-deep); margin-top: 6px; }
 .who-two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
@@ -678,7 +678,7 @@
   .stop-art { min-height: 210px; }
   .cover-about { grid-template-columns: 1fr; }
   .cover-about figure { aspect-ratio: 1 / 1; }
-  .cover-about img { object-position: 36% 24%; }
+  .cover-about img { object-position: 50% 22%; }
   .transfer { grid-template-columns: 1fr; }
   .bridge { height: 34px; width: 34px; justify-self: center; transform: rotate(90deg); }
 }

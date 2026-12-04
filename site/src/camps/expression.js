@@ -18,8 +18,8 @@ export const notes = [
   ["edinburgh", "故地重游确实只是刻舟求剑吧", "从个人感受切入，让地点、记忆与情绪形成可感知的叙事。", "660 赞", note("6ab5de1f000000001b01d5ee", "AB5Lx6xnOoauOcWnNRJ3sxjTueJgwfmytV7S-483laDsU=")],
 ];
 
-// The three covers hung in the header, the same three as the photo cabin on the island.
-export const hung = ["barbie", "summer", "edinburgh"];
+// The three covers hung in the header and in the photo cabin on the island.
+export const hung = ["barbie", "summer", "gallery"];
 
 export const tabs = [
   ["writing", "写作"],

@@ -11,7 +11,7 @@ export const tabs = [];
 
 export const html = `
 <header class="cover cover-about">
-  <figure><img src="/img/profile.webp" alt="陈越在爱丁堡街头"><figcaption>观察，也是工作的起点。</figcaption></figure>
+  <figure><img src="/img/profile.webp" alt="陈越的个人照"><figcaption>观察，也是工作的起点。</figcaption></figure>
   <div><p class="kicker">Who I Am</p>
   <h2>陈越<small>Yue Chen</small></h2>
   <p class="lede">我做过新品增长、全渠道经营和价格实验，也在用 AI 搭建内容与运营工作流。习惯从用户的一个选择出发，追到背后的业务机制。</p></div>

@@ -13,7 +13,7 @@ export const tabs = [];
 
 export const html = `
 <header class="cover cover-about">
-  <figure><img src="/img/profile.webp" alt="Yue Chen on a street in Edinburgh"><figcaption>Observation is where the work begins.</figcaption></figure>
+  <figure><img src="/img/profile.webp" alt="Portrait of Yue Chen"><figcaption>Observation is where the work begins.</figcaption></figure>
   <div><p class="kicker">Who I Am</p>
   <h2>Yue Chen<small>陈越</small></h2>
   <p class="lede">I've worked on new-product growth, omnichannel launches and pricing experiments, and I build AI workflows for content and operations. I like to start from a single user choice and trace it back to the business mechanism behind it.</p></div>
