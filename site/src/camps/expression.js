@@ -55,7 +55,8 @@ export const html = `
   <p class="thread"><span>时间</span><span>行走</span><span>情绪</span></p>
 </section>`;
 
-export function mount(root) {
+// Arrows, counter and mouse drag for every .reel strip under root; the AI camp reuses it for film frames.
+export function mountReels(root) {
   root.querySelectorAll(".reel").forEach((reel) => {
     const strip = reel.querySelector(".strip"),
       shots = [...strip.children],
@@ -99,3 +100,5 @@ export function mount(root) {
     strip.addEventListener("pointercancel", drop);
   });
 }
+
+export { mountReels as mount };

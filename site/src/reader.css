@@ -537,6 +537,16 @@
 .strip.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .strip figure { flex: 0 0 min(78%, (100vh - 250px) * 1.5); margin: 0; aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden; scroll-snap-align: start; background: #e9d9e3; box-shadow: 0 12px 24px -8px #3b123a3d; }
 .strip img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+/* AI camp: frames from the finished episodes. */
+.films { margin-top: 36px; }
+.films-lede { margin-top: 8px !important; color: var(--soft); }
+.films .reels { margin-top: 26px; gap: clamp(30px, 5cqw, 44px); }
+/* Episode and concept on the first line beside the arrows, the title on its own line below. */
+.film-reel header { grid-template-columns: 1fr auto; align-items: center; gap: 8px 16px; }
+.film-reel .ep { margin: 0 !important; display: flex; align-items: baseline; gap: 10px; font-size: 13px !important; letter-spacing: 0.08em; color: var(--c-deep); }
+.film-reel .ep b { font: 700 15px/1 var(--serif); color: var(--c); letter-spacing: 0.04em; }
+.film-reel h4 { grid-column: 1 / -1; font-size: clamp(19px, 3.2cqw, 24px); }
+.film-reel .strip figure { flex-basis: min(78%, (100vh - 250px) * 16 / 9); aspect-ratio: 16 / 9; background: #111; box-shadow: 0 12px 24px -8px #0f1f1c4d; }
 .thread { position: relative; display: flex; justify-content: space-between; margin-top: 46px !important; padding: 20px 8% 0; border-top: 2px dashed #c99cc0; }
 .thread span { position: relative; font-size: 14px; color: var(--c-deep); }
 .thread span::before { content: ""; position: absolute; left: 50%; top: -27px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #ffb454; box-shadow: 0 0 0 5px #fff2e0; }
@@ -659,6 +669,7 @@
   .note:nth-child(even) figure { order: 0; }
   .reel header { gap: 12px; }
   .strip figure { flex-basis: min(86%, (100vh - 230px) * 1.5); }
+  .film-reel .strip figure { flex-basis: min(86%, (100vh - 230px) * 16 / 9); }
   .reel h4 small { display: block; margin: 6px 0 0; }
   .thread { margin-top: 18px !important; }
   .cover-globe { min-height: 610px; }

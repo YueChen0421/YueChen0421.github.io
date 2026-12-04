@@ -1,7 +1,13 @@
 import { count } from "../kit.js";
-import { belt, frameArt } from "../ai.js";
+import { belt, frameArt, filmReels } from "../ai.js";
 
 export { mount } from "../ai.js";
+
+// The English page shows the two episodes that have an English cut.
+const films = [
+  ["EP02", "ep02-en", "Learned Helplessness", "You're Not Lazy. You Just Think Trying Won't Work", 6],
+  ["EP01", "ep01-en", "Breakup Withdrawal", "Why Do You Still Miss Your Ex?", 6],
+];
 
 const frames = [
   ["Topic and evidence", "Start from what viewers find confusing; check the research sources."],
@@ -75,6 +81,7 @@ export const html = `
     <h3 class="big">Why You Feel<br>人类观察员</h3></div>
     <p class="num">2<small>languages, one set of visuals</small></p></div>
   <p>Each episode starts from an everyday puzzle and runs through research, script, subtitles, visuals and review. I make it with Claude; the Chinese and English versions share the visuals and are adapted for RedNote and YouTube.</p>
+${filmReels(films, { kicker: "The Finished Films", lede: "Each episode runs about three minutes with no voiceover; the text moves with the picture. A few frames from the English cuts of two episodes.", prev: "Previous frame", next: "Next frame", strip: ": frames, scroll sideways", frame: ", frame" })}
   <div class="film" data-reveal>
     ${frames.map(([t, p], i) => `<figure style="--i:${i}"><svg viewBox="0 0 160 92" aria-hidden="true">${frameArt[i]}</svg><figcaption><b>${t}</b>${p}</figcaption></figure>`).join("")}
   </div>

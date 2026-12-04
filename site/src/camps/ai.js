@@ -1,4 +1,28 @@
 import { count } from "./kit.js";
+import { two, mountReels } from "./expression.js";
+
+// Two finished episodes of the Chinese cut, newest first: [episode, frame file prefix, concept, title, frames].
+const films = [
+  ["EP04", "ep04", "邻近效应", "我想离你近一点，我们一起扛过飓风吧", 6],
+  ["EP03", "ep03", "间歇强化", "只是没挨骂，你为什么像中了奖", 6],
+];
+
+// Frame strips for either language: the English page passes its own episodes and words.
+export const filmReels = (films, t) => `
+  <div class="films">
+    <p class="kicker">${t.kicker}</p>
+    <p class="films-lede">${t.lede}</p>
+    <div class="reels">${films.map(([ep, file, concept, title, n]) => `
+      <article class="reel film-reel" data-reveal>
+        <header>
+          <p class="ep"><b>${ep}</b>${concept}</p>
+          <p class="reel-nav"><button class="prev" aria-label="${t.prev}" disabled>←</button><span><i>01</i> / ${two(n)}</span><button class="next" aria-label="${t.next}">→</button></p>
+          <h4>${title}</h4>
+        </header>
+        <div class="strip" tabindex="0" aria-label="${title}${t.strip}">${Array.from({ length: n }, (_, i) => `<figure><img src="/img/films/${file}-${i + 1}.webp" width="1440" height="810" alt="${title}${t.frame} ${i + 1}" loading="lazy" decoding="async" draggable="false"></figure>`).join("")}</div>
+      </article>`).join("")}
+    </div>
+  </div>`;
 
 const gear = (cx, cy, r, n, cls) => {
   let d = "";
@@ -100,6 +124,7 @@ export const html = `
     <h3 class="big">人类观察员<br>Why You Feel</h3></div>
     <p class="num">2<small>个语言版本，一套画面</small></p></div>
   <p>围绕一个日常困惑，组织研究、脚本、字幕、画面与复盘。用 Claude 协作生产，中英文版本共用画面，分别适配小红书与 YouTube。</p>
+${filmReels(films, { kicker: "成片一览", lede: "每期约 3 分钟，没有旁白，文字随画面推进。以下是两期成片里的几个画面。", prev: "上一帧", next: "下一帧", strip: "，截帧可左右滑动", frame: "，画面" })}
   <div class="film" data-reveal>
     ${frames.map(([t, p, art], i) => `<figure style="--i:${i}"><svg viewBox="0 0 160 92" aria-hidden="true">${art}</svg><figcaption><b>${t}</b>${p}</figcaption></figure>`).join("")}
   </div>
@@ -116,6 +141,7 @@ export const html = `
 </section>`;
 
 export function mount(root) {
+  mountReels(root);
   const demo = root.querySelector(".demo");
   const run = () => {
     demo.classList.remove("ran");
