@@ -237,53 +237,54 @@
 .think > blockquote { margin-top: auto; padding: 16px 0 24px; font-size: 14px; line-height: 1.7; color: var(--c-deep); font-weight: 600; }
 .vis { position: relative; height: 206px; background: var(--c-tint); padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; }
 .vis small { font-size: 12px; color: #9a6a4c; margin-top: 12px; }
-.vis-race p { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--ink); line-height: 1.5; }
-.vis-race em { font: 700 23px/1.1 var(--serif); }
-.race { height: 22px; margin: 5px 0 12px; border-radius: 99px; background: #ffffffb0; overflow: hidden; }
-.race i { display: block; height: 100%; border-radius: 99px; width: 80.2%; background: #d8b79f; transform-origin: left; transform: scaleX(0); transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s; }
-.race.b i { width: 100%; background: linear-gradient(90deg, #ff9a62, #e8552a); transition-delay: 0.45s; }
-.in .race i { transform: none; }
+/* Card 01: the click-rate leader and the order-rate leader swap places. */
+.vis-flip { display: grid; grid-template-columns: auto 1fr 1fr; align-items: end; align-content: center; gap: 12px 18px; }
+.vis-flip .tag { font-size: 12px; color: #9a6a4c; }
+.vis-flip > span:not(.tag) { font-size: 14px; color: var(--ink); }
+.vis-flip p em { display: block; font: 700 20px/1.2 var(--serif); color: #b4917a; }
+.vis-flip p.win em { color: var(--ink); }
+.vis-flip p i { display: block; width: var(--w); height: 10px; margin-top: 5px; border-radius: 99px; background: #dcbfa8; transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s; }
+.vis-flip p.win i { background: linear-gradient(90deg, #ff9a62, #e8552a); }
+.in .vis-flip p i { transform: none; }
+.vis-flip small { grid-column: 1 / -1; margin-top: 2px; }
 .vis-retest { display: grid; grid-template-columns: 1fr 70px 1fr; align-items: start; align-content: center; gap: 0 4px; padding: 16px 18px; }
 /* English fruit names are longer: a shorter arrow keeps each name on one line. */
 :lang(en) .vis-retest { grid-template-columns: 1fr 48px 1fr; }
-.fruit { text-align: center; font-size: 12px; line-height: 1.5; color: #8a5f47; }
+.fruit { text-align: center; font-size: 12px; line-height: 1.5; color: #8a5f47; text-wrap: balance; }
 .fruit svg { display: block; height: 58px; margin: 0 auto 2px; transition: transform 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s; transform: scale(0.4); }
 .in .fruit svg { transform: none; }
 .in .f2 svg { transition-delay: 0.8s; }
 .fruit b { display: block; font-size: 15px; color: var(--ink); }
-/* Arrow from 桃李 to 泰橘, level with the two fruit icons. */
-.hop { position: relative; height: 58px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-.hop span { font-size: 12px; line-height: 1; color: var(--c-deep); font-weight: 600; margin-bottom: 7px; }
+/* Arrow from 桃李 to 泰橘 level with the fruit icons, its label below it. */
+.hop { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 29px; }
+.hop span { font-size: 12px; line-height: 1.35; text-align: center; color: var(--c-deep); font-weight: 600; margin-top: 8px; }
 .hop i { position: relative; display: block; width: 100%; height: 2px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform 0.6s ease-out 0.55s; }
 .hop i::after { content: ""; position: absolute; right: -1px; top: -4px; border-left: 8px solid var(--c); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
 .in .hop i { transform: none; }
 .flow, .bridge path { animation: dash 1.4s linear infinite; }
 @keyframes dash { to { stroke-dashoffset: -22; } }
-.versus { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; align-items: center; margin-top: 10px; }
-.versus p { font-size: 12px; line-height: 1.3; color: var(--ink); white-space: nowrap; }
-.versus em { font: 700 16px var(--serif); margin-right: 5px; }
-.versus p:last-of-type { grid-row: 2; grid-column: 1; }
-.versus i { height: 11px; border-radius: 9px; width: var(--w); background: #f2913a; grid-column: 2; transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s; }
-.versus i.dim { background: #dcbfa8; grid-row: 2; }
-.in .versus i { transform: none; }
-.vis-retest small { grid-column: 1 / -1; margin-top: 7px; }
+.fruit strong { color: var(--ink); }
 .pipe { display: flex; align-items: center; height: 96px; }
 .pipe button { position: relative; flex: 1; height: var(--h); background: #f6c7a5; color: #7a3a1a; font-size: 14px; transition: background 0.3s, color 0.3s; clip-path: polygon(0 0, 100% 11%, 100% 89%, 0 100%); }
 .pipe button:nth-child(1) { --h: 96px; border-radius: 14px 0 0 14px; }
 .pipe button:nth-child(2) { --h: 74px; background: #f2b088; }
 .pipe button:nth-child(3) { --h: 56px; background: #ec9a6c; border-radius: 0 12px 12px 0; }
 .vis-leak[data-leak="0"] .pipe button:nth-child(1), .vis-leak[data-leak="1"] .pipe button:nth-child(2), .vis-leak[data-leak="2"] .pipe button:nth-child(3) { background: #d9481f; color: #fff; }
-.leak-out { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 12px; }
+.leak-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
 .leak-out p { text-align: center; font-size: 13px; line-height: 1.5; color: var(--ink); opacity: 0.35; transition: opacity 0.3s, transform 0.3s; }
-.leak-out span { display: block; font-weight: 700; font-size: 15px; color: var(--c-deep); }
+/* Each label breaks only at its <wbr>, between the metric and 下降. */
+.leak-out span { display: block; font-weight: 700; font-size: 15px; color: var(--c-deep); word-break: keep-all; }
+/* The English checks wrap to three lines inside the fixed-height chart box. */
+:lang(en) .leak-out { gap: 0; margin-top: 10px; }
+:lang(en) .leak-out p { line-height: 1.4; }
 .vis-leak[data-leak="0"] .leak-out p:nth-child(1), .vis-leak[data-leak="1"] .leak-out p:nth-child(2), .vis-leak[data-leak="2"] .leak-out p:nth-child(3) { opacity: 1; transform: translateY(-3px); }
-.vis-wave svg { width: 100%; height: 124px; }
+.vis-wave svg { flex: none; width: 100%; height: 56px; }
 .grape { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 0.5s cubic-bezier(0.3, 1.7, 0.5, 1) calc(var(--i) * 0.11s + 0.2s); }
 .in .grape { transform: none; }
-.wave-cap { display: flex; justify-content: space-between; }
-.wave-cap p { font-size: 12px; line-height: 1.5; color: #8a5f47; }
-.wave-cap p + p { text-align: right; }
-.wave-cap b { display: block; font-size: 15px; color: var(--ink); }
+.rounds-cap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+.rounds-cap p { text-align: center; font-size: 12px; line-height: 1.5; color: #8a5f47; }
+.rounds-cap small { display: block; font-size: 12px; color: var(--c-deep); }
+.rounds-cap b { display: block; font-size: 14px; color: var(--ink); }
 
 /* ---------- Business: cases ---------- */
 .role { display: inline-block; padding: 5px 14px; border-radius: 99px; background: var(--c-tint); color: var(--c-deep) !important; font-size: 13px !important; line-height: 1.6 !important; margin-bottom: 14px !important; }
@@ -505,21 +506,14 @@
 .line img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 @keyframes sway { from { transform: rotate(-3.4deg); } to { transform: rotate(3deg); } }
 .notes { display: grid; gap: 30px; margin-top: 26px; }
-.notes + .more { margin-top: 44px; }
-.note { display: grid; grid-template-columns: 46% 1fr; gap: clamp(18px, 4cqw, 38px); align-items: center; color: inherit; text-decoration: none; }
+.note { display: grid; grid-template-columns: 46% 1fr; gap: clamp(18px, 4cqw, 38px); align-items: center; }
 .note:nth-child(even) { grid-template-columns: 1fr 46%; }
 .note:nth-child(even) figure { order: 2; }
 .note figure { position: relative; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 5 / 4; }
-.note img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.note:hover img, .note:focus-visible img { transform: scale(1.06); }
-.note:focus-visible { outline: 2px solid var(--c); outline-offset: 8px; border-radius: 18px; }
-.note figure i { position: absolute; right: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 19px; line-height: 1; color: #fff; background: var(--c); opacity: 0; transform: translate(-6px, 6px) scale(0.8); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.note:hover figure i, .note:focus-visible figure i { opacity: 1; transform: none; }
-@media (hover: none) { .note figure i { opacity: 1; transform: none; } }
-.note .open { display: inline-block; margin-top: 12px; font-size: 14px; color: var(--c); border-bottom: 1px solid transparent; transition: border-color 0.25s; }
-.note .open b { display: inline-block; font-weight: 400; transition: transform 0.25s; }
-.note:hover .open, .note:focus-visible .open { border-color: currentColor; }
-.note:hover .open b, .note:focus-visible .open b { transform: translate(3px, -3px); }
+.note img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* What the note does, in the place where the outbound link used to be. */
+.note .did { margin-top: 14px; padding: 12px 16px; border-left: 3px solid var(--c); border-radius: 0 10px 10px 0; background: var(--c-tint); font-size: 14px; line-height: 1.75; }
+.note .did b { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.08em; color: var(--c-deep); }
 .note em { font-style: normal; font-size: 13px; color: #fff; background: var(--c); padding: 4px 12px; border-radius: 99px; }
 .note h4 { font: 700 clamp(20px, 3.4cqw, 27px)/1.45 var(--serif); margin: 14px 0 8px; }
 .sec-photo { background: linear-gradient(#fdf8f6, #f5e7ee); }
@@ -604,7 +598,9 @@
 .cover-about figure { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 22px 50px #7a3d1533; }
 .cover-about img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .cover-about figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 18px 16px; font-size: 13px; line-height: 1.7; color: #fff; background: linear-gradient(#0000, #1c120bb3); }
-.cover-about h2 small { display: block; font-size: 0.42em; color: var(--c-deep); margin-top: 6px; }
+.cover-about h2 small { display: block; font-size: 0.36em; color: var(--c-deep); margin-top: 6px; }
+/* Role line under the name. */
+.cover-about .who-role { margin-top: 12px; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
 .who-two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 .who-two h4 { font: 700 20px/1.4 var(--serif); margin-bottom: 8px; }
 .transfers { display: grid; gap: 18px; margin-top: 32px; }
@@ -626,7 +622,6 @@
 .fields span { position: relative; }
 .fields span + span::before { content: ""; position: absolute; left: -19px; top: 0.66em; width: 5px; height: 5px; border-radius: 50%; background: #ffc98a; }
 .sec-next p { color: #bfd0c8; }
-.sec-next .more { color: #ffc98a; }
 
 /* ---------- Narrow reader ---------- */
 @container reader (max-width: 620px) {
@@ -709,7 +704,7 @@
 @media (prefers-reduced-motion: reduce) {
   [data-reveal], .ask span, .qsort i, .grape, .fruit svg { opacity: 1; transform: none; }
   .demo-out dd { clip-path: none; }
-  .race i, .versus i, .ctr i { transform: none; }
+  .vis-flip i, .ctr i { transform: none; }
   .sub p span + span { display: none; }
 }
 .demo + .src-note { margin-top: 16px; }

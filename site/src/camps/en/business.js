@@ -1,5 +1,5 @@
 import { cup, PEACH, RUBY, LEMON, fold, steps, tags, note, count, context, outcome } from "../kit.js";
-import { seeds, ringLength, outerLength, lane, prices, best, pomegranate, peachPlum, tangerine, grapes } from "../business.js";
+import { seeds, ringLength, outerLength, lane, prices, best, pomegranate, peachPlum, tangerine, rounds } from "../business.js";
 
 export { mount } from "../business.js";
 
@@ -15,61 +15,60 @@ export const html = `
 <header class="cover cover-tea">
   <div class="awning" aria-hidden="true">${"<i></i>".repeat(11)}</div>
   <p class="kicker">What I've Delivered</p>
-  <h2>Three projects,<br>three business skills.</h2>
-  <p class="lede">From user growth at Goodme Technology, a freshly made tea-drink chain in China: one user's choice of offer, the channel mix behind a whole launch, and what each extra yuan of discount is worth.</p>
+  <h2>From single-channel growth to omnichannel operations,<br>with experiments steering business decisions.</h2>
+  <p class="lede">At Goodme Technology, a freshly made tea-drink chain in China, I independently owned Mini Program user growth for new products and served as omnichannel new-product PM. I set strategy around user segmentation, offer pricing and channel resources, drove delivery across teams, and refined decisions through experiments and business reviews.</p>
   <div class="counter">
-    <button data-goto="peach">${cup(PEACH)}<span><b>Taotao</b>User conversion</span></button>
-    <button data-goto="pomegranate">${cup(RUBY)}<span><b>Pomegranate</b>Omnichannel launch</span></button>
-    <button data-goto="pricing">${cup({ ...LEMON, label: "13.9" })}<span><b>Price test</b>Commercial judgment</span></button>
+    <button data-goto="peach">${cup(PEACH)}<span><b>Taotao</b>Segmentation &amp; offer strategy</span></button>
+    <button data-goto="pomegranate">${cup(RUBY)}<span><b>Pomegranate</b>Launch &amp; channel planning</span></button>
+    <button data-goto="pricing">${cup({ ...LEMON, label: "13.9" })}<span><b>Price test</b>Price response &amp; spend decisions</span></button>
   </div>
 </header>
 
 <section id="think" class="sec sec-think">
   <p class="kicker">How I Think</p>
-  <h3 class="big">Form a view first,<br>then let the business test it.</h3>
-  <p class="lede">A single result gives a clue. Re-testing across projects tells me what is worth keeping and what needs testing again under new conditions.</p>
+  <h3 class="big">Break down the business problem,<br>test the strategy, keep the method.</h3>
+  <p class="lede">I follow the user's conversion path to locate the problem, compare strategies on consistent metrics, then re-test across products and channels to judge which lessons are worth reusing and under what conditions they hold.</p>
   <div class="thinks">
     <article class="think" data-reveal>
-      <div class="vis vis-race">
-        <p><span>20% off</span><em>2.47%</em></p><div class="race a"><i></i></div>
-        <p><span>¥10.9</span><em>3.08%</em></p><div class="race b"><i></i></div>
-        <small>Same round · orders / users reached</small>
+      <div class="vis vis-flip">
+        <span class="tag">Same round</span><span class="tag">Pop-up click rate</span><span class="tag">Order rate</span>
+        <span>20% off</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>2.47%</em><i style="--w:80.2%"></i></p>
+        <span>¥10.9</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>3.08%</em><i style="--w:100%"></i></p>
+        <small>Order rate = featured-drink buyers / users reached</small>
       </div>
-      <h4><b>01</b>Follow the funnel to the goal that matters.</h4>
-      <p>In the Guava test, the ¥10.9 coupon had a lower click rate but more purchases. I set one measure for comparing offers: orders of the featured drink per user successfully reached.</p>
-      <blockquote>Mid-funnel metrics help diagnose; final purchases decide the strategy.</blockquote>
+      <h4><b>01</b>Follow the conversion path to judge whether a strategy works.</h4>
+      <p>In the Guava project, the 20%-off coupon had the higher click rate, but the ¥10.9 offer converted better after the click. I compared both on one measure, how many users successfully reached went on to buy the featured drink, and the ¥10.9 offer had the higher order rate. Judging a strategy means looking at reach, clicks and purchases together, to see whether an early lead carries through to the sale.</p>
+      <blockquote>Clicks help locate the problem; the full path decides the strategy.</blockquote>
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-retest">
-        <div class="fruit f1">${peachPlum}<b>Peach &amp; Plum</b><span>Hypothesis:<br>single cup wins</span></div>
-        <p class="hop"><span>Re-test</span><i></i></p>
-        <div class="fruit f2">${tangerine}<b>Thai Tangerine</b><span>Re-tested on<br>new channels</span></div>
-        <div class="versus"><p><em>7.4%</em>Single cup</p><i style="--w:100%"></i><i class="dim" style="--w:43.2%"></i><p><em>3.2%</em>Half-price 2nd cup</p></div>
-        <small>Redemption rate, subscription channel</small>
+        <div class="fruit f1">${peachPlum}<b>Peach &amp; Plum</b><span>Single cup redeemed better:<br><strong>4.4×</strong> the half-price 2nd cup</span></div>
+        <p class="hop"><i></i><span>New<br>drink,<br>new<br>channel</span></p>
+        <div class="fruit f2">${tangerine}<b>Thai Tangerine</b><span>Both channels back single cup<br>Subscription: <strong>7.4% vs. 3.2%</strong></span></div>
       </div>
-      <h4><b>02</b>Re-test what works in a new setting.</h4>
-      <p>For Peach &amp; Plum, the single-cup coupon was redeemed more. For Thai Tangerine, I compared a single-cup coupon with a half-price second cup again on WeCom and subscription messages, and both channels pointed the same way.</p>
-      <blockquote>The rule I kept: test single-cup offers first for drinks people try alone, and remember when it applies.</blockquote>
+      <h4><b>02</b>Re-test across projects so experience becomes a basis for strategy.</h4>
+      <p>In the Peach &amp; Plum project, the single-cup 20%-off coupon was redeemed at about 4.4 times the rate of the half-price second cup. From this I proposed that lowering the bar of buying two cups at once may suit new-drink trials better. For Thai Tangerine, I compared the two offers again on WeCom and subscription messages, and both backed the single cup. This raised the priority of single-cup offers in similar settings, and I keep testing when the drink, audience or offer terms change.</p>
+      <blockquote>Reuse first in similar settings; re-test when conditions change.</blockquote>
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-leak" data-leak="0">
         <div class="pipe" role="tablist" aria-label="Where sales are lost">
           <button role="tab" data-l="0"><b>Views</b></button><button role="tab" data-l="1"><b>Clicks</b></button><button role="tab" data-l="2"><b>Orders</b></button>
         </div>
-        <div class="leak-out"><p><span>Few views</span>Add more content</p><p><span>Low clicks</span>Rework hook and selling point</p><p><span>Few orders</span>Check price and checkout</p></div>
+        <div class="leak-out"><p><span>Views down</span>Check volume and placement</p><p><span>Click rate down</span>Check hook, visuals, selling points</p><p><span>Conversion down</span>Check price, product, purchase path</p></div>
       </div>
-      <h4><b>03</b>Locate the loss before choosing the fix.</h4>
-      <p>The Grape project taught me to break down a "sales drop": fewer content views, weaker clicks, or clicks that don't turn into purchases? Each stage calls for a different fix.</p>
-      <blockquote>Data narrows the problem, so each change has a clear target.</blockquote>
+      <h4><b>03</b>Find out why sales fell before deciding what to change.</h4>
+      <p>When Grape sales dropped, I checked step by step along views, clicks and orders to see whether the problem was reach, how appealing the content was, or purchase conversion. The review found that content went out in one burst with little follow-up, so publishing rhythm and ongoing content supply became the focus for the next round.</p>
+      <blockquote>First find the step where the problem happens, then choose the matching fix.</blockquote>
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-wave">
-        ${grapes}
-        <div class="wave-cap"><p><b>Review finding</b>Content timing and selling points</p><p><b>New way of working</b>Two waves, revised brief</p></div>
+        ${rounds}
+        <div class="rounds-cap"><p><small>Grape</small><b>Diagnose</b>One burst, thin follow-up</p><p><small>Fruit &amp; Veg</small><b>Iterate</b>Feedback refines each brief</p><p><small>Coconut latte</small><b>Compare</b>Run both, boost the winner</p></div>
       </div>
-      <h4><b>04</b>Let the review change the next round.</h4>
-      <p>The Grape review found that posting all creator content at once left too little later on. For the next fruit-and-vegetable drink launch, I split creators into two waves: the first tested selling points, and the second wave's brief took in that feedback.</p>
-      <blockquote>Leave a new rule people can act on, so experience carries over.</blockquote>
+      <h4><b>04</b>Over three launches, building a two-brief testing method.</h4>
+      <p>Grape revealed a publishing-rhythm problem. For the fruit-and-vegetable drink, I used two waves of creators and two versions of the brief, refining the second from the first wave's feedback. For the Coconut Ice Cream Latte, I ran both briefs at the same time to remove timing differences, then boosted whichever performed better. Each review became a concrete testing and placement plan for the next round.</p>
+      <blockquote>From finding the problem to waves to side-by-side tests, each launch moved the method forward.</blockquote>
     </article>
   </div>
 </section>

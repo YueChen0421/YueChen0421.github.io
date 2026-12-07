@@ -1,14 +1,12 @@
-import { profile } from "../../content.js";
 import { reels, two, notes, hung } from "../expression.js";
 
 export { mount } from "../expression.js";
 
-// English titles and lines for the four notes, in the same order; like counts and links come from the Chinese page.
+// English kind, line, likes and breakdown for the three notes, in the same order as the Chinese page.
 const english = [
-  ["Barbie: A Close Reading of Its Details and Metaphors", "Turning the details of a film into a trail of explanations readers want to follow.", "7,734 likes"],
-  ["“Summer Will Never Turn Into a Holiday to Rescue Me Again”", "Starting from summers that are no longer holidays, it turns the pace of working life after graduation into something peers recognize.", "6,322 likes"],
-  ["Charmed by a Curator's Little Touch", "Starting from a painting of the very gallery it hangs in, it joins one place's then and now.", "2,624 likes"],
-  ["Going Back Is Like Searching the River for a Sword Long Gone", "Starting from a personal feeling, it lets place, memory and emotion form a story readers can feel.", "660 likes"],
+  ["Film & TV analysis", "Turning the details and metaphors of a film into a trail of explanations readers want to follow.", "7,734 likes", "Across two parts, ten points run from the opening nod to 2001: A Space Odyssey, the male gaze and patriarchal hierarchy to beauty labor and self-acceptance. Each starts from a specific shot or scene, then explains the real-world gender issue behind it."],
+  ["Emotional resonance", "Tracing how \"summer\" changes meaning between school years and working life, in vivid, finely observed writing that strikes a chord.", "6,322 likes", "Two runs of parallel images set two summers side by side: cicadas, unfinished holiday homework, hikes and sunsets at school; anxiety, projects, meetings and Q3 in the OKRs at work. A closing question hands the feeling back to the reader."],
+  ["Everyday observation", "Starting from a painting of the very gallery it hangs in, it joins one place's then and now.", "2,624 likes", "In a quiet corner of the Scottish National Gallery hangs an oil painting of that very room. The cover sets the painting beside the room itself; the text is a few lines ending on \"now I'm in the painting too.\""],
 ];
 
 export const tabs = [
@@ -19,7 +17,7 @@ export const tabs = [
 export const html = `
 <header class="cover cover-photo">
   <p class="kicker">Writing & Photography</p>
-  <h2>Writing and photography<br>are how I express myself too.</h2>
+  <h2>Writing and photography<br>are how I express myself&nbsp;too.</h2>
   <p class="lede">Notice the details, shape the story, find what resonates.</p>
   <div class="line" aria-hidden="true">
     <svg viewBox="0 0 800 60" preserveAspectRatio="none"><path d="M0 6Q400 74 800 6" fill="none" vector-effect="non-scaling-stroke"/></svg>
@@ -28,10 +26,9 @@ export const html = `
 </header>
 <section id="writing" class="sec">
   <p class="kicker">Selected Writing</p>
-  <h3 class="big">Four posts</h3>
+  <h3 class="big">Selected popular posts</h3>
   <p class="lede">Published in Chinese on my personal RedNote account.</p>
-  <div class="notes">${notes.map(([img, , , , url], i) => { const [t, p, like] = english[i]; return `<a class="note" data-reveal href="${url.replace(/&/g, "&amp;")}" target="_blank" rel="noopener noreferrer"><figure><img src="/img/${img}.webp" alt="Cover of “${t.replace(/[“”]/g, "")}”" loading="lazy"><i aria-hidden="true">↗</i></figure><div><em>${like}</em><h4>${t}</h4><p>${p}</p><span class="open">Read on RedNote (in Chinese) <b>↗</b></span></div></a>`; }).join("")}</div>
-  <a class="more" href="${profile.xhs}" target="_blank" rel="noopener noreferrer">RedNote · 三向箔 <span>↗</span></a>
+  <div class="notes">${notes.map(([img], i) => { const [t, p, like, did] = english[i]; return `<article class="note" data-reveal><figure><img src="/img/${img}.webp" alt="Cover of a post: ${t}" loading="lazy"></figure><div><em>${like}</em><h4>${t}</h4><p>${p}</p><p class="did"><b>Breakdown</b>${did}</p></div></article>`; }).join("")}</div>
 </section>
 <section id="photography" class="sec sec-photo">
   <p class="kicker">Photography</p>

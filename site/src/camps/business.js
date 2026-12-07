@@ -42,11 +42,21 @@ export const pomegranate = `<svg class="pom" viewBox="0 0 230 180" aria-hidden="
 
 export const peachPlum = `<svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="30" cy="36" r="22" fill="#ff9f7d"/><path d="M30 15q-8 18 0 43" stroke="#e8744f" stroke-width="2" fill="none"/><circle cx="56" cy="42" r="15" fill="#8c3b6b"/><path d="M30 15q6-12 18-9-4 10-18 9Z" fill="#7fae6a"/></svg>`;
 export const tangerine = `<svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="40" cy="38" r="23" fill="#ffa63d"/><circle cx="40" cy="38" r="17" fill="#ffd08a"/><g stroke="#fff" stroke-width="2">${[0, 60, 120].map((a) => `<path d="M23 38H57" transform="rotate(${a} 40 38)"/>`).join("")}</g><path d="M40 15q4-11 16-9-2 10-16 9Z" fill="#6f9e54"/></svg>`;
-export const grapes = `<svg viewBox="0 0 300 130" aria-hidden="true">
-          <path class="flow" d="M50 58C56 4 150 4 150 44M150 88C150 124 236 130 250 104" fill="none" stroke="#f07a4b" stroke-width="2.5" stroke-dasharray="4 7"/>
-          <g fill="#8d5bb0">${[0, 1, 2, 3, 4, 5].map((i) => `<circle class="grape" style="--i:${i}" cx="${26 + (i % 3) * 19 + (i > 2 ? 9 : 0)}" cy="${74 + Math.floor(i / 3) * 17}" r="10.4"/>`).join("")}</g>
-          <g fill="#6aa66b">${[0, 1, 2, 3, 4, 5].map((i) => `<circle class="grape" style="--i:${i + 6}" cx="${226 + (i % 3) * 19 + (i > 2 ? 9 : 0)}" cy="${72 + Math.floor(i / 3) * 17}" r="10.4"/>`).join("")}</g>
-          <rect x="126" y="50" width="48" height="34" rx="6" fill="#fff" stroke="#e5cfbb"/><path d="M134 60h32M134 67h24M134 74h28" stroke="#d9b79a" stroke-width="2.4" stroke-linecap="round"/>
+// Card 04: three launches in a row (grape, fruit and vegetable, coconut ice-cream latte), joined by dashed arrows.
+const bunch = (cx, fill, i0) =>
+  [[-16, 13], [0, 13], [16, 13], [-8, 27], [8, 27], [0, 41]]
+    .map(([dx, y], i) => `<circle class="grape" style="--i:${i0 + i}" cx="${cx + dx}" cy="${y}" r="8.5"/>`)
+    .join("");
+const heap = (cx, i0) =>
+  [[-16, 20], [0, 20], [16, 20], [-8, 35], [8, 35], [24, 35]]
+    .map(([dx, y], i) => `<circle class="grape" style="--i:${i0 + i}" cx="${cx - 4 + dx}" cy="${y}" r="8.5" fill="${i % 2 ? "#6aa66b" : "#e7a23c"}"/>`)
+    .join("");
+export const rounds = `<svg viewBox="0 0 300 56" aria-hidden="true">
+          <path class="flow" d="M82 28H114M186 28H218" fill="none" stroke="#f07a4b" stroke-width="2.5" stroke-dasharray="4 7"/>
+          <path d="M112 23l7 5-7 5M216 23l7 5-7 5" fill="none" stroke="#f07a4b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#8d5bb0">${bunch(50, "#8d5bb0", 0)}</g>
+          ${heap(150, 6)}
+          <g class="grape" style="--i:12"><path d="M238 22h24l-3 31h-18Z" fill="#c99b6d"/><path d="M238 22h24l-1 9h-22Z" fill="#f4e6d2"/><circle cx="250" cy="17" r="10" fill="#fffaf0" stroke="#ead9c2"/></g>
         </svg>`;
 
 export const tabs = [
@@ -61,61 +71,60 @@ export const html = `
 <header class="cover cover-tea">
   <div class="awning" aria-hidden="true">${"<i></i>".repeat(11)}</div>
   <p class="kicker">What I've Delivered</p>
-  <h2>三个项目，<br>三种业务能力。</h2>
-  <p class="lede">从一位用户的优惠选择，到整款新品的渠道组合，再到每一元让利的价值。</p>
+  <h2>从单渠道增长到全渠道经营，<br>用实验迭代业务决策。</h2>
+  <p class="lede">在古茗科技，我独立负责新品小程序用户增长，并担任全渠道新品 PM，围绕用户分层、权益定价与渠道资源制定策略，推进跨团队落地，再通过实验与经营复盘优化决策。</p>
   <div class="counter">
-    <button data-goto="peach">${cup(PEACH)}<span><b>桃桃</b>用户转化</span></button>
-    <button data-goto="pomegranate">${cup(RUBY)}<span><b>石榴</b>全渠道经营</span></button>
-    <button data-goto="pricing">${cup({ ...LEMON, label: "13.9" })}<span><b>价格实验</b>商业判断</span></button>
+    <button data-goto="peach">${cup(PEACH)}<span><b>桃桃</b>用户分层与权益策略</span></button>
+    <button data-goto="pomegranate">${cup(RUBY)}<span><b>石榴</b>新品经营与渠道统筹</span></button>
+    <button data-goto="pricing">${cup({ ...LEMON, label: "13.9" })}<span><b>价格实验</b>价格响应与投入判断</span></button>
   </div>
 </header>
 
 <section id="think" class="sec sec-think">
   <p class="kicker">How I Think</p>
-  <h3 class="big">先提出判断，<br>再让业务检验。</h3>
-  <p class="lede">单次结果提供线索，跨项目复验帮助我判断：什么值得保留，什么需要换条件再测。</p>
+  <h3 class="big">拆解业务问题，<br>验证策略，沉淀方法。</h3>
+  <p class="lede">我会沿着用户转化链路定位问题，用一致的指标比较策略效果，再通过跨商品、跨渠道复验，判断哪些经验值得复用，以及它们在什么条件下有效。</p>
   <div class="thinks">
     <article class="think" data-reveal>
-      <div class="vis vis-race">
-        <p><span>8 折券</span><em>2.47%</em></p><div class="race a"><i></i></div>
-        <p><span>10.9 元</span><em>3.08%</em></p><div class="race b"><i></i></div>
-        <small>同轮对照 · 下单人数 / 成功触达人数</small>
+      <div class="vis vis-flip">
+        <span class="tag">同轮对照</span><span class="tag">弹窗点击率</span><span class="tag">下单率</span>
+        <span>8 折券</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>2.47%</em><i style="--w:80.2%"></i></p>
+        <span>10.9 元</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>3.08%</em><i style="--w:100%"></i></p>
+        <small>下单率 = 指定品下单人数 / 成功触达人数</small>
       </div>
-      <h4><b>01</b>顺着漏斗，找到真正的目标。</h4>
-      <p>芭乐测试中，10.9 元方案的点击率更低，最终购买却更好。我把比较口径统一到“每次成功触达带来的指定品下单”。</p>
-      <blockquote>中间指标帮助诊断，最终购买决定策略选择。</blockquote>
+      <h4><b>01</b>沿着转化链路，判断策略是否有效。</h4>
+      <p>芭乐项目中，8 折券的点击率更高，但 10.9 元方案在点击后的购买转化更好。我将两种方案统一到“成功触达后，有多少人购买指定新品”来比较，发现 10.9 元方案的下单率更高。因此，策略评价需要同时看触达、点击与购买，判断优势最终能否传递到成交。</p>
+      <blockquote>点击帮助定位问题，完整链路支持策略选择。</blockquote>
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-retest">
-        <div class="fruit f1">${peachPlum}<b>桃李</b><span>单杯券更优<br>形成假设</span></div>
-        <p class="hop"><span>复验</span><i></i></p>
-        <div class="fruit f2">${tangerine}<b>泰橘</b><span>跨商品、跨渠道<br>再次验证</span></div>
-        <div class="versus"><p><em>7.4%</em>单杯</p><i style="--w:100%"></i><i class="dim" style="--w:43.2%"></i><p><em>3.2%</em>第二杯半价</p></div>
-        <small>泰橘订阅渠道核销率</small>
+        <div class="fruit f1">${peachPlum}<b>桃李</b><span>发现：单杯券核销更好<br>约为第二杯半价的 <strong>4.4 倍</strong></span></div>
+        <p class="hop"><i></i><span>换商品、<br>换渠道<br>再验证</span></p>
+        <div class="fruit f2">${tangerine}<b>泰橘</b><span>企微、订阅均支持单杯方案<br>订阅渠道：<strong>7.4% vs. 3.2%</strong></span></div>
       </div>
-      <h4><b>02</b>把有效结论，放到新场景复验。</h4>
-      <p>桃李的单杯券核销更好；到了泰橘，我继续在企微与订阅渠道比较单杯和第二杯半价，两条渠道方向一致。</p>
-      <blockquote>沉淀“独饮尝鲜优先测单杯”，同时记住适用条件。</blockquote>
+      <h4><b>02</b>跨项目复验，让经验成为策略依据。</h4>
+      <p>桃李项目中，单杯 8 折券的核销率约为第二杯半价的 4.4 倍。我由此提出：降低一次购买两杯的门槛，可能更适合新品尝鲜。到泰橘项目，我在企微与订阅渠道再次比较两种权益，结果均支持单杯方案。这让我提高了相似场景下单杯权益的使用优先级，并在商品、人群或优惠条件变化后继续验证。</p>
+      <blockquote>相似场景优先复用，条件变化重新验证。</blockquote>
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-leak" data-leak="0">
         <div class="pipe" role="tablist" aria-label="损失环节">
           <button role="tab" data-l="0"><b>曝光</b></button><button role="tab" data-l="1"><b>点击</b></button><button role="tab" data-l="2"><b>下单</b></button>
         </div>
-        <div class="leak-out"><p><span>曝光少</span>补内容供给</p><p><span>点击低</span>改开头与卖点</p><p><span>下单低</span>查价格与承接</p></div>
+        <div class="leak-out"><p><span>曝光<wbr>下降</span>查发布量与投放情况</p><p><span>点击率<wbr>下降</span>查开头、画面与卖点</p><p><span>下单转化率<wbr>下降</span>查价格、商品与购买路径</p></div>
       </div>
-      <h4><b>03</b>先定位损失，再选择动作。</h4>
-      <p>葡萄项目让我把“销量下降”拆开看：是内容曝光减少、点击变差，还是点击后不买？不同环节，对应不同动作。</p>
-      <blockquote>用数据缩小问题范围，让调整有明确的落点。</blockquote>
+      <h4><b>03</b>先查清销量下降的原因，再决定调整什么。</h4>
+      <p>葡萄项目销量回落后，我沿“曝光—点击—下单”逐层排查，判断问题出在触达规模、内容吸引力，还是购买转化。复盘发现，内容集中发布后缺少持续补充，因此将发布节奏与后续内容供给列为下一轮的改进重点。</p>
+      <blockquote>先确定问题发生在哪一步，再选择对应的调整动作。</blockquote>
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-wave">
-        ${grapes}
-        <div class="wave-cap"><p><b>复盘问题</b>供给节奏与卖点</p><p><b>改生产方式</b>分批发布、迭代 Brief</p></div>
+        ${rounds}
+        <div class="rounds-cap"><p><small>葡萄</small><b>发现问题</b>内容集中发布，后续补充不足</p><p><small>果蔬</small><b>分批迭代</b>前批收集反馈，后批优化 Brief</p><p><small>椰椰冰淇淋拿铁</small><b>同期验证</b>两版同期投放，比较效果后择优加推</p></div>
       </div>
-      <h4><b>04</b>让复盘改变下一次生产。</h4>
-      <p>葡萄复盘发现内容集中发布后供给不足。果蔬上新时，我把达人分为两批，前批验证卖点，后批 Brief 吸收反馈。</p>
-      <blockquote>留下可执行的新规则，让项目经验能够复用。</blockquote>
+      <h4><b>04</b>跨三轮上新，逐步完善双 Brief 测试机制。</h4>
+      <p>从葡萄项目发现发布节奏问题，到果蔬项目采用两批达人、两版 Brief，根据前批反馈优化后批内容；再到椰椰冰淇淋拿铁，将两版 Brief 同期投放，减少发布时间差异的干扰，并依据效果择优加推。我将每轮复盘落实为下一轮具体的测试与投放安排。</p>
+      <blockquote>从发现问题、分批改进到同期对照，让每轮项目都推进方法升级。</blockquote>
     </article>
   </div>
 </section>

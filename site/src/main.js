@@ -27,6 +27,7 @@ const say = en
       arrived: "Arrived · ",
       going: "Heading to · ",
       next: "Next",
+      explore: "Explore the island",
       soundOn: "Turn on ambient sound",
       soundOff: "Turn off ambient sound",
     }
@@ -37,6 +38,7 @@ const say = en
       arrived: "已抵达 · ",
       going: "正在走向 · ",
       next: "下一站",
+      explore: "逛逛小岛",
       soundOn: "开启环境音",
       soundOff: "关闭环境音",
     };
@@ -130,7 +132,12 @@ function show(id) {
   tabs.innerHTML = page.tabs
     .map(([anchor, name]) => `<button data-goto="${anchor}">${name}</button>`)
     .join("");
-  scroller.innerHTML = `${page.html}<button class="next-camp" style="--nc:${next.color}" data-next="${next.id}"><span>${say.next}<b>${next.name}</b></span><span>→</span></button>`;
+  // About ends by sending the visitor out to the island; each camp ends at the next camp.
+  const tail =
+    id === "about"
+      ? `<button class="next-camp" style="--nc:#345e50" data-roam><span>${say.next}<b>${say.explore}</b></span><span>→</span></button>`
+      : `<button class="next-camp" style="--nc:${next.color}" data-next="${next.id}"><span>${say.next}<b>${next.name}</b></span><span>→</span></button>`;
+  scroller.innerHTML = page.html + tail;
   history.replaceState(null, "", `#${id}`);
   work.hidden = false;
   document.body.classList.add("panel-open");
@@ -176,7 +183,10 @@ document.addEventListener("click", (e) => {
     anchor = e.target.closest("[data-goto]"),
     next = e.target.closest("[data-next]");
   if (e.target.closest("[data-about]")) showAbout();
-  else if (camp) navigate(Number(camp.dataset.camp));
+  else if (e.target.closest("[data-roam]")) {
+    closeWork();
+    island?.overview();
+  } else if (camp) navigate(Number(camp.dataset.camp));
   else if (jump) {
     const [id, at] = jump.dataset.campGoto.split(":");
     navigate(categories.findIndex((c) => c.id === id), at);

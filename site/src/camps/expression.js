@@ -1,5 +1,3 @@
-import { profile } from "../content.js";
-
 // Photo series: [file prefix, name, English name, number of photos].
 export const reels = [
   ["uk", "英国", "United Kingdom", 4],
@@ -9,13 +7,12 @@ export const reels = [
 ];
 export const two = (n) => String(n).padStart(2, "0");
 
-const note = (id, token) => `https://www.xiaohongshu.com/explore/${id}?xsec_token=${token}&xsec_source=pc_search`;
-// The Barbie note has two parts; the count adds both (4,001 + 3,733) and the link opens the second.
+// Cards name the kind of note, not its title, and carry no link: the account stays private.
+// [cover, kind, line, likes, what the note does]. The Barbie count adds both parts (4,001 + 3,733).
 export const notes = [
-  ["barbie", "《芭比》细节与隐喻大盘点", "把文化内容中的细节，组织成读者愿意继续看的解释线索。", "7,734 赞", note("64be9423000000001700ce97", "ABX8RXCB4UxSMIdkh_5BrSdAij6iDR4yZ_sLGQ0c2KN1k=")],
-  ["summer", "“夏天再也不会变成暑假来救我”", "从夏天不再是暑假写起，把毕业后的工作节奏写成同龄人的共鸣。", "6,322 赞", note("689cbd9b000000001c01128f", "ABLOAQPlKIYmnGzPdDydRZgEXnZAAt8YhvqSfLA5eX0hQ=")],
-  ["gallery", "被策展人的小巧思可爱到", "从一幅画着这间展厅的油画写起，把同一地点的此刻与彼时连在一起。", "2,624 赞", "https://www.xiaohongshu.com/explore/68606e220000000022033d4c?xsec_token=ABEhThkP-8WcAsAs_z1_zFbD0tftXM8wpqgwleiv3eYzc=&xsec_source=pc_followed"],
-  ["edinburgh", "故地重游确实只是刻舟求剑吧", "从个人感受切入，让地点、记忆与情绪形成可感知的叙事。", "660 赞", note("6ab5de1f000000001b01d5ee", "AB5Lx6xnOoauOcWnNRJ3sxjTueJgwfmytV7S-483laDsU=")],
+  ["barbie", "影视作品解读类", "把文化内容中的细节和隐喻，组织成读者愿意继续看的解释线索。", "7,734 赞", "上下两篇共 10 个要点，从开场致敬《2001 太空漫游》、男性凝视、父权等级，一直讲到服美役与自我和解。每条先指出一个具体镜头或桥段，再解释它对应的现实性别议题。"],
+  ["summer", "情绪共鸣类", "着眼于学生时代与走上社会后的“夏天”含义的变化，用形象而细腻的笔触引发人们的共鸣。", "6,322 赞", "用两组并列意象对照两种夏天：学生时代是蝉鸣、没写完的假期作业、徒步与晚霞；工作后是焦虑、项目、会议和 OKR 里的 Q3。结尾留一句反问，把感受交还给读者。"],
+  ["gallery", "生活观察类", "从一幅画着这间展厅的油画写起，把同一地点的此刻与彼时连在一起。", "2,624 赞", "在苏格兰国家画廊一个不起眼的角落，发现了一幅画着这间展厅的油画。封面把画作和眼前的展厅并排放在一起，正文只有几句，以“我也是画中人了”收尾。"],
 ];
 
 // The three covers hung in the header and in the photo cabin on the island.
@@ -38,9 +35,8 @@ export const html = `
 </header>
 <section id="writing" class="sec">
   <p class="kicker">Selected Writing</p>
-  <h3 class="big">四篇笔记</h3>
-  <div class="notes">${notes.map(([img, t, p, like, url]) => `<a class="note" data-reveal href="${url.replace(/&/g, "&amp;")}" target="_blank" rel="noopener noreferrer"><figure><img src="/img/${img}.webp" alt="${t}封面" loading="lazy"><i aria-hidden="true">↗</i></figure><div><em>${like}</em><h4>${t}</h4><p>${p}</p><span class="open">在小红书阅读 <b>↗</b></span></div></a>`).join("")}</div>
-  <a class="more" href="${profile.xhs}" target="_blank" rel="noopener noreferrer">小红书 · 三向箔 <span>↗</span></a>
+  <h3 class="big">精选高赞笔记</h3>
+  <div class="notes">${notes.map(([img, t, p, like, did]) => `<article class="note" data-reveal><figure><img src="/img/${img}.webp" alt="${t}笔记封面" loading="lazy"></figure><div><em>${like}</em><h4>${t}</h4><p>${p}</p><p class="did"><b>笔记拆解</b>${did}</p></div></article>`).join("")}</div>
 </section>
 <section id="photography" class="sec sec-photo">
   <p class="kicker">Narrative Photography</p>
