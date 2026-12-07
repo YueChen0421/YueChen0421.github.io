@@ -5,20 +5,23 @@ import { createIsland } from "./island.js";
 import { ForestAudio } from "./audio.js";
 import { reveal } from "./camps/kit.js";
 import { en } from "./lang.js";
+import { typeset } from "./typeset.js";
 import * as business from "./camps/business.js";
 import * as ai from "./camps/ai.js";
 import * as expression from "./camps/expression.js";
 import * as global from "./camps/global.js";
+import * as practice from "./camps/practice.js";
 import * as about from "./camps/about.js";
 import * as businessEn from "./camps/en/business.js";
 import * as aiEn from "./camps/en/ai.js";
 import * as expressionEn from "./camps/en/expression.js";
 import * as globalEn from "./camps/en/global.js";
+import * as practiceEn from "./camps/en/practice.js";
 import * as aboutEn from "./camps/en/about.js";
 
 const pages = en
-  ? { business: businessEn, ai: aiEn, expression: expressionEn, global: globalEn, about: aboutEn }
-  : { business, ai, expression, global, about };
+  ? { business: businessEn, ai: aiEn, expression: expressionEn, global: globalEn, practice: practiceEn, about: aboutEn }
+  : { business, ai, expression, global, practice, about };
 const say = en
   ? {
       about: "About",
@@ -138,6 +141,7 @@ function show(id) {
       ? `<button class="next-camp" style="--nc:#345e50" data-roam><span>${say.next}<b>${say.explore}</b></span><span>→</span></button>`
       : `<button class="next-camp" style="--nc:${next.color}" data-next="${next.id}"><span>${say.next}<b>${next.name}</b></span><span>→</span></button>`;
   scroller.innerHTML = page.html + tail;
+  typeset(scroller);
   history.replaceState(null, "", `#${id}`);
   work.hidden = false;
   document.body.classList.add("panel-open");

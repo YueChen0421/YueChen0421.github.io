@@ -71,7 +71,7 @@ export const html = `
 <header class="cover cover-tea">
   <div class="awning" aria-hidden="true">${"<i></i>".repeat(11)}</div>
   <p class="kicker">What I've Delivered</p>
-  <h2>从单渠道增长到全渠道经营，<br>用实验迭代业务决策。</h2>
+  <h2>从单渠道增长到全渠道经营，用实验迭代业务决策。</h2>
   <p class="lede">在古茗科技，我独立负责新品小程序用户增长，并担任全渠道新品 PM，围绕用户分层、权益定价与渠道资源制定策略，推进跨团队落地，再通过实验与经营复盘优化决策。</p>
   <div class="counter">
     <button data-goto="peach">${cup(PEACH)}<span><b>桃桃</b>用户分层与权益策略</span></button>
@@ -82,7 +82,7 @@ export const html = `
 
 <section id="think" class="sec sec-think">
   <p class="kicker">How I Think</p>
-  <h3 class="big">拆解业务问题，<br>验证策略，沉淀方法。</h3>
+  <h3 class="big">拆解业务问题，验证策略，沉淀方法。</h3>
   <p class="lede">我会沿着用户转化链路定位问题，用一致的指标比较策略效果，再通过跨商品、跨渠道复验，判断哪些经验值得复用，以及它们在什么条件下有效。</p>
   <div class="thinks">
     <article class="think" data-reveal>
@@ -98,9 +98,9 @@ export const html = `
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-retest">
-        <div class="fruit f1">${peachPlum}<b>桃李</b><span>发现：单杯券核销更好<br>约为第二杯半价的 <strong>4.4 倍</strong></span></div>
-        <p class="hop"><i></i><span>换商品、<br>换渠道<br>再验证</span></p>
-        <div class="fruit f2">${tangerine}<b>泰橘</b><span>企微、订阅均支持单杯方案<br>订阅渠道：<strong>7.4% vs. 3.2%</strong></span></div>
+        <div class="fruit f1">${peachPlum}<b>桃李</b><span>单杯券核销更好<br>约为第二杯半价的<br><strong>4.4 倍</strong></span></div>
+        <p class="hop"><i></i><span>换商品<br>换渠道<br>再验证</span></p>
+        <div class="fruit f2">${tangerine}<b>泰橘</b><span>企微、订阅渠道<br>均支持单杯方案<br>订阅渠道<br><strong>7.4% vs. 3.2%</strong></span></div>
       </div>
       <h4><b>02</b>跨项目复验，让经验成为策略依据。</h4>
       <p>桃李项目中，单杯 8 折券的核销率约为第二杯半价的 4.4 倍。我由此提出：降低一次购买两杯的门槛，可能更适合新品尝鲜。到泰橘项目，我在企微与订阅渠道再次比较两种权益，结果均支持单杯方案。这让我提高了相似场景下单杯权益的使用优先级，并在商品、人群或优惠条件变化后继续验证。</p>
@@ -111,7 +111,7 @@ export const html = `
         <div class="pipe" role="tablist" aria-label="损失环节">
           <button role="tab" data-l="0"><b>曝光</b></button><button role="tab" data-l="1"><b>点击</b></button><button role="tab" data-l="2"><b>下单</b></button>
         </div>
-        <div class="leak-out"><p><span>曝光<wbr>下降</span>查发布量与投放情况</p><p><span>点击率<wbr>下降</span>查开头、画面与卖点</p><p><span>下单转化率<wbr>下降</span>查价格、商品与购买路径</p></div>
+        <div class="leak-out"><p><span>曝光下降</span>查发布量<br>与投放情况</p><p><span>点击率下降</span>查开头、画面<br>与卖点</p><p><span>下单转化率下降</span>查价格、商品<br>与购买路径</p></div>
       </div>
       <h4><b>03</b>先查清销量下降的原因，再决定调整什么。</h4>
       <p>葡萄项目销量回落后，我沿“曝光—点击—下单”逐层排查，判断问题出在触达规模、内容吸引力，还是购买转化。复盘发现，内容集中发布后缺少持续补充，因此将发布节奏与后续内容供给列为下一轮的改进重点。</p>
@@ -120,9 +120,9 @@ export const html = `
     <article class="think" data-reveal>
       <div class="vis vis-wave">
         ${rounds}
-        <div class="rounds-cap"><p><small>葡萄</small><b>发现问题</b>内容集中发布，后续补充不足</p><p><small>果蔬</small><b>分批迭代</b>前批收集反馈，后批优化 Brief</p><p><small>椰椰冰淇淋拿铁</small><b>同期验证</b>两版同期投放，比较效果后择优加推</p></div>
+        <div class="rounds-cap"><p><small>葡萄</small><b>发现问题</b>内容集中发布<br>后续补充不足</p><p><small>果蔬</small><b>分批迭代</b>前批收集反馈<br>后批优化 Brief</p><p><small>椰椰冰淇淋拿铁</small><b>同期验证</b>两版同期投放<br>比较效果后<br>择优加推</p></div>
       </div>
-      <h4><b>04</b>跨三轮上新，逐步完善双 Brief 测试机制。</h4>
+      <h4><b>04</b>跨三轮上新，逐步完善双&nbsp;Brief 测试机制。</h4>
       <p>从葡萄项目发现发布节奏问题，到果蔬项目采用两批达人、两版 Brief，根据前批反馈优化后批内容；再到椰椰冰淇淋拿铁，将两版 Brief 同期投放，减少发布时间差异的干扰，并依据效果择优加推。我将每轮复盘落实为下一轮具体的测试与投放安排。</p>
       <blockquote>从发现问题、分批改进到同期对照，让每轮项目都推进方法升级。</blockquote>
     </article>
@@ -132,7 +132,7 @@ export const html = `
 <section id="peach" class="sec case case-peach">
   <div class="case-head">
     <p class="kicker">Case 01 / User Growth</p>
-    <h3 class="big">桃桃：把合适的权益，<br>交给合适的用户。</h3>
+    <h3 class="big">桃桃：把合适的权益，交给合适的用户。</h3>
     <p class="role">我的角色：小程序新品活动负责人</p>
     <p>我负责季节性新品的小程序增长。把口味偏好、活跃状态和已有权益结合起来，设计分层发券与游戏化承接，让“看到新品”顺畅地走向“愿意尝鲜”。</p>
   </div>
@@ -159,7 +159,7 @@ export const html = `
 <section id="pomegranate" class="sec case case-ruby">
   <div class="case-head">
     <p class="kicker">Case 02 / Go to Market</p>
-    <h3 class="big">石榴：让不同渠道，<br>围绕同一个新品目标。</h3>
+    <h3 class="big">石榴：让不同渠道，围绕同一个新品目标。</h3>
     <p class="role">我的角色：全渠道新品 PM / 统筹负责人</p>
     <p>七夕上新叠加预售、平台券与节日活动。我担任全渠道新品 PM，把商品判断、阶段价盘、渠道资源和上线节奏整合成一套经营计划。</p>
   </div>
@@ -184,9 +184,9 @@ export const html = `
       <p class="num">${count(124)}<small>%</small></p><p class="num-cap">新品整体目标达成率</p>
     </div>
     <ul class="channels">
-      <li><b>抖音 · 团购</b>预售蓄水、套餐与核销承接</li>
-      <li><b>小程序</b>七夕互动、用户触达与新品券</li>
-      <li><b>外卖平台</b>平台资源、补贴与门店承接</li>
+      <li><b>抖音 · 团购</b><span>预售蓄水、套餐与核销承接</span></li>
+      <li><b>小程序</b><span>七夕互动、用户触达与新品券</span></li>
+      <li><b>外卖平台</b><span>平台资源、补贴与门店承接</span></li>
     </ul>
     <ol class="beats"><li>预售</li><li>七夕活动</li><li>正式期</li></ol>
   </div>
@@ -200,7 +200,7 @@ export const html = `
 <section id="pricing" class="sec case case-price">
   <div class="case-head">
     <p class="kicker">Case 03 / Pricing Experiment</p>
-    <h3 class="big">价格实验：<br>多让利一元，值不值？</h3>
+    <h3 class="big">价格实验：多让利一元，值不值？</h3>
     <p class="role">我的角色：实验方案设计与结果沉淀</p>
     <p>我将常见的“两档价格选一个”推进为等步长四价方案，用成熟老品降低新品热度干扰，为促销价盘建立更连续的比较依据。</p>
   </div>
@@ -225,7 +225,7 @@ export const html = `
 
 <section id="collab" class="sec sec-work">
   <p class="kicker">How I Work</p>
-  <h3 class="big">把判断写清楚，<br>把协作往前推。</h3>
+  <h3 class="big">把判断写清楚，把协作往前推。</h3>
   <p class="lede">让策略成为可执行的规则，让反馈能够转化为下一步动作。</p>
   <div class="works">
     <button class="workrow" data-goto="peach" data-reveal><b>01</b><span><strong>先让方案可执行</strong>写清楚人群条件、权益优先级、页面去向与库存兜底，让设计、配置与数据围绕同一套规则工作。<em>桃桃：从分层策略到上线承接</em></span></button>

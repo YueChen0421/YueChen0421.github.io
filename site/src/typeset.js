@@ -1,0 +1,59 @@
+// Typographic clean-up for rendered text, so line breaks hold at every width:
+// a number stays with its unit, and no block ends on a line of one or two characters.
+import { en } from "./lang.js";
+
+// The block an element's text is laid out in: the nearest ancestor that is not inline.
+function blockOf(el, root) {
+  while (el !== root && getComputedStyle(el).display === "inline") el = el.parentElement;
+  return el;
+}
+
+// The last text node laid out in this block itself, not in a nested block.
+function lastText(el) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let last = null;
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.data.trim() && blockOf(node.parentElement, el) === el) last = node;
+  }
+  return last;
+}
+
+// Chinese: the last four characters and the closing mark share a line. English: the last two words do.
+function glueTail(el) {
+  const node = lastText(el);
+  if (!node || node.parentElement.closest("svg, .nw")) return;
+  if (en) {
+    node.data = node.data.replace(/ (\S{1,12})\s*$/, " $1");
+    return;
+  }
+  const text = node.data.trimEnd();
+  let cut = text.length - 5;
+  while (cut > 0 && /[A-Za-z0-9.%⁠ ]/.test(text[cut - 1]) && /[A-Za-z0-9.%⁠ ]/.test(text[cut])) cut--;
+  if (cut <= 0) return;
+  const tail = node.splitText(cut),
+    span = document.createElement("span");
+  span.className = "nw";
+  tail.replaceWith(span);
+  span.append(tail);
+}
+
+export function typeset(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    if (node.parentElement.closest("svg")) continue;
+    node.data = node.data
+      .replace(/(\d%?) (?=[㐀-鿿])/g, "$1 ") // 10.9 元
+      .replace(/(\d)(?=[㐀-鿿])/g, "$1⁠") // 8折
+      .replace(/ vs\. /g, " vs. ");
+  }
+  // Every block that holds running text; headings are balanced in CSS instead.
+  const blocks = new Set();
+  for (const el of root.querySelectorAll("*")) {
+    if (el.closest("svg") || ![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) continue;
+    blocks.add(blockOf(el, root));
+  }
+  for (const block of blocks) if (!/^H[1-4]$/.test(block.tagName) && block.textContent.trim().length >= 10) glueTail(block);
+}

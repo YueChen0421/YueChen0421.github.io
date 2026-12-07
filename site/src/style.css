@@ -1037,8 +1037,10 @@ dialog h2 { font: 700 26px var(--serif); letter-spacing: 0; }
   .camp-label b { font-size: 13px; }
   .camp-label > span:first-child { width: auto; height: auto; }
   body:not(.exploring) .camp-label { opacity: 0; }
-  .category-nav button { font-size: 12px; padding: 9px 8px; gap: 6px; flex: 1; align-items: center; }
-  :lang(en) .category-nav button { min-width: 0; padding-inline: 4px; white-space: normal; text-align: center; line-height: 1.2; }
+  /* Six entries share the phone bar: tight padding, and English buttons size to their longest word. */
+  .category-nav { gap: 1px; }
+  .category-nav button { font-size: 11px; padding: 9px 2px; gap: 6px; flex: 1; align-items: center; }
+  :lang(en) .category-nav button { flex: 1 1 auto; padding-inline: 2px; white-space: normal; text-align: center; line-height: 1.2; }
   .category-nav button.active { border-radius: 9px; }
   .walk-status { font-size: 12px; }
   .overview-button { font-size: 12px; }
@@ -1054,7 +1056,7 @@ dialog h2 { font: 700 26px var(--serif); letter-spacing: 0; }
   left: 5%;
   top: 92px;
   bottom: 104px;
-  width: 420px;
+  width: 460px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1063,16 +1065,30 @@ dialog h2 { font: 700 26px var(--serif); letter-spacing: 0; }
   transition: opacity 0.4s, transform 0.4s;
 }
 .exploring .welcome { opacity: 0; transform: translateY(10px); pointer-events: none; }
-.hello { margin: 0 0 calc(var(--gap) * 0.5); font-size: 16px; line-height: 1.5; color: #4d7165; }
+.hello { margin: 0 0 calc(var(--gap) * 0.5); font-size: 17px; line-height: 1.5; letter-spacing: 0.04em; color: #3f6458; }
+/* Three parallel lines without end punctuation; the key word of each line takes the accent. */
 .welcome h1 {
   margin: 0 0 var(--gap);
-  font: 700 clamp(36px, min(3.9vw, 6.6vh), 52px)/1.24 var(--serif);
+  font: 700 clamp(30px, min(2.6vw, 4.4vh), 36px)/1.36 var(--serif);
+  letter-spacing: 0.03em;
   white-space: nowrap;
   color: #1f3d37;
 }
+/* The English headline lines run about 13.5 em wide: size them to the welcome column. */
+:lang(en) .welcome h1 { font-size: min(6.8cqi, 30px); }
+.welcome h1 em { font-style: normal; color: #b95a2a; }
+.welcome h1 em.latin { margin: 0 0.12em; letter-spacing: 0; }
+/* Running text is justified in Chinese; the emphasised phrase stays on one line. */
 .welcome-story { margin: 0; font-size: 15px; line-height: 1.8; color: #46655b; }
+:lang(zh) .welcome-story { text-align: justify; }
+.welcome-story strong { white-space: nowrap; }
+/* Who she is, readable before anything else. */
+.creds { list-style: none; margin: var(--gap) 0 0; padding: 0; display: grid; gap: 6px; }
+.creds li { display: flex; align-items: baseline; gap: 10px; font-size: 14px; line-height: 1.5; color: #46655b; }
+.creds li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #c96f3c; transform: translateY(-2px); }
+.creds b { font-weight: 600; color: #1f3d37; }
 .welcome-actions { display: flex; align-items: center; gap: 12px; margin-top: var(--gap); }
-.welcome-actions button { display: flex; align-items: center; width: auto; margin: 0; padding: 0 24px; height: 48px; border-radius: 99px; font-size: 15px; letter-spacing: 0; }
+.welcome-actions button { display: flex; align-items: center; width: auto; margin: 0; padding: 0 24px; height: 48px; border-radius: 99px; font-size: 15px; letter-spacing: 0; white-space: nowrap; }
 .welcome-actions .primary-button { gap: 20px; }
 .ghost-button { background: #fffef6c4; color: #27493f; }
 .ghost-button:hover { background: #fffef6; }
@@ -1090,52 +1106,95 @@ dialog .primary-button { border-radius: 99px; font-size: 15px; letter-spacing: 0
   border-radius: 99px;
   background: #fffef6b8;
   font-size: 14px;
+  white-space: nowrap;
   color: #27493f;
   transition: background 0.2s, transform 0.2s;
 }
 #entries button:hover { background: #fffef6; transform: translateY(-2px); }
-#entries i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+#entries i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
 
+/* Shorter windows keep every part as long as they can. The parts step down in size, never in line height,
+   and the headline takes what the height leaves, so the block keeps a margin to both bars.
+   Order of leaving: greeting (800px), story (600px), tags (540px). */
 @media (max-height: 800px) and (min-width: 701px) {
-  /* The headline runs three lines: on shorter windows it scales with the height. */
-  .welcome { --gap: clamp(8px, 2vh, 20px); }
-  .welcome h1 { font-size: clamp(28px, min(3.1vw, 5.2vh), 44px); line-height: 1.18; }
+  .welcome { --gap: clamp(12px, 2.4vh, 20px); }
+  .hello { display: none; }
+  .welcome h1 { font-size: clamp(28px, min(2.6vw, 7.6vh - 26.8px), 34px); }
+  :lang(en) .welcome h1 { font-size: min(6.8cqi, clamp(25px, 4vh - 3.8px, 28px)); }
+  .welcome-story { font-size: 14px; line-height: 1.7; }
   .world-caption { display: none; }
   .category-nav { margin: 0 auto; }
   .discovery { position: absolute; right: 0; bottom: 8px; }
 }
-@media (max-height: 660px) and (min-width: 701px) {
-  .welcome { top: 86px; bottom: 94px; }
-  .welcome-story { font-size: 14px; line-height: 1.7; }
+/* Up to 720px high: story, credentials and tags share 13px, where the English story holds three lines. */
+@media (max-height: 720px) and (min-width: 701px) {
+  .welcome { top: 86px; bottom: 94px; --gap: clamp(14px, 6vh - 23.7px, 20px); }
+  .welcome h1 { font-size: clamp(20px, 6.5vh - 19px, 28px); }
+  :lang(en) .welcome h1 { font-size: min(6.8cqi, clamp(20px, 6.5vh - 19px, 28px)); }
+  .welcome-story { font-size: 13px; }
+  .creds { gap: clamp(2px, 7vh - 40px, 6px); }
+  .creds li { font-size: 13px; }
   .welcome-actions button { height: 44px; }
-  #entries button { height: 32px; font-size: 13px; }
-  .entries p { margin-bottom: 7px; }
+  .entries p { margin-bottom: 8px; }
+  #entries button { height: 30px; font-size: 13px; }
+}
+@media (max-height: 600px) and (min-width: 701px) {
+  .welcome { --gap: clamp(14px, 5vh - 13px, 16px); }
+  .welcome-story { display: none; }
+  .welcome h1 { font-size: clamp(22px, 4vh, 24px); }
+  :lang(en) .welcome h1 { font-size: min(6.8cqi, clamp(22px, 4vh, 24px)); }
 }
 @media (max-height: 540px) and (min-width: 701px) {
   .topbar { top: 14px; }
   .bottom-bar { bottom: 12px; }
   .category-nav button { padding: 8px 14px; }
-  .welcome { top: 66px; bottom: 66px; }
-  .hello, .entries { display: none; }
-  .welcome h1 { font-size: 30px; }
+  .welcome { top: 66px; bottom: 66px; --gap: 10px; }
+  .entries { display: none; }
+  .welcome h1, :lang(en) .welcome h1 { font-size: 22px; }
   .island-tools, .walk-status { display: none; }
 }
+/* Tablet widths: the block is a card, centred between the bars. */
 @media (min-width: 701px) and (max-width: 1100px) {
   .welcome { left: 24px; width: 400px; top: 50%; bottom: auto; padding: 24px; border-radius: 22px; background: #fffdf2d9; border: 1px solid #fff9; transform: translateY(calc(-50% - 10px)); }
   .exploring .welcome { transform: translateY(-50%); }
-  .welcome h1 { font-size: 34px; }
+  .welcome h1 { font-size: clamp(24px, 12vh - 72px, 30px); }
+  /* English: a wider card, so the tags pair up two to a row at 13px. */
+  :lang(en) .welcome { width: 420px; }
+  :lang(en) #entries button { font-size: 13px; }
 }
-@media (max-width: 1100px) and (max-height: 660px) and (min-width: 701px) {
+@media (min-width: 701px) and (max-width: 1100px) and (max-height: 900px) {
+  :lang(en) .welcome-story { font-size: 14px; line-height: 1.7; }
+}
+@media (min-width: 701px) and (max-width: 1100px) and (max-height: 800px) {
+  .welcome h1 { font-size: 26px; }
+}
+@media (min-width: 701px) and (max-width: 1100px) and (max-height: 760px) {
+  .entries p { display: none; }
+  :lang(en) .welcome-story { display: none; }
   .welcome { padding: 18px 22px; }
-  .welcome h1 { font-size: 30px; }
+}
+@media (min-width: 701px) and (max-width: 1100px) and (max-height: 720px) {
+  .welcome h1 { font-size: clamp(19px, 6.5vh - 20px, 26px); }
+}
+@media (min-width: 701px) and (max-width: 1100px) and (max-height: 600px) {
+  .welcome h1 { font-size: clamp(22px, 4vh, 24px); }
+}
+/* Phones held sideways: the bars sit 14px and 12px from the edges, and the card centres between them. */
+@media (min-width: 701px) and (max-width: 1100px) and (max-height: 540px) {
+  .welcome { transform: translateY(calc(-50% - 2px)); }
+  .welcome h1, :lang(en) .welcome h1 { font-size: clamp(18px, 8vh - 12px, 22px); }
+  .welcome-actions button { height: 40px; }
 }
 @media (max-width: 700px) {
   .welcome { left: 14px; right: 14px; width: auto; top: auto; bottom: 100px; padding: 20px; border-radius: 22px; background: #fffdf2ee; border: 1px solid #fff; box-shadow: 0 10px 40px #315a4d12; --gap: 14px; }
   .hello { font-size: 14px; margin-bottom: 4px; }
-  .welcome h1 { font-size: 28px; line-height: 1.3; margin-bottom: 10px; }
+  .welcome h1 { font-size: 26px; line-height: 1.36; margin-bottom: 12px; }
   .welcome-story { font-size: 14px; line-height: 1.7; }
+  .creds { gap: 3px; }
+  .creds li { font-size: 13px; }
   .welcome-actions { gap: 8px; }
   .welcome-actions button { height: 44px; padding: 0 18px; font-size: 14px; }
+  :lang(en) .welcome-actions button { padding: 0 15px; }
   .welcome-actions .primary-button { gap: 12px; }
   .ghost-button { background: #e9efe0; }
   #entries { gap: 6px; max-width: none; }
@@ -1143,20 +1202,18 @@ dialog .primary-button { border-radius: 99px; font-size: 15px; letter-spacing: 0
   #entries button { height: 32px; gap: 6px; padding: 0 9px 0 8px; font-size: 12px; background: #eef2e5; }
 }
 @media (max-width: 700px) and (max-height: 740px) {
-  .welcome { bottom: 92px; padding: 14px 16px; --gap: 9px; }
+  .welcome { bottom: 92px; padding: 14px 16px; --gap: 11px; }
+  :lang(en) .welcome { bottom: 96px; }
   .hello { display: none; }
-  .welcome h1 { font-size: 22px; margin-bottom: 7px; }
+  .welcome h1 { font-size: 20px; margin-bottom: 7px; }
   :lang(en) .welcome-story { display: none; }
   .welcome-story { font-size: 13px; line-height: 1.6; }
   .welcome-actions button { height: 40px; }
   .entries p { display: none; }
+  #entries button { height: 30px; }
 }
-/* The English headline lines run about 13 em wide: size them to the welcome column. */
-:lang(en) .welcome h1 { font-size: min(7.5cqi, 32px); }
-@media (max-height: 800px) and (min-width: 701px) {
-  :lang(en) .welcome h1 { font-size: min(7.5cqi, clamp(24px, 4.5vh, 32px)); }
-}
-.camp-label { padding: 6px 13px 6px 11px; border-radius: 14px; font-size: 11px; }
+
+.camp-label { padding: 6px 13px 6px 11px; border-radius: 14px; font-size: 11px; transition: opacity 0.2s, background 0.2s, translate 0.3s; }
 .camp-label b { font-size: 14px; }
 @media (max-width: 1100px) {
   body:not(.exploring) .camp-label { opacity: 0; pointer-events: none; }
@@ -1167,56 +1224,45 @@ dialog .primary-button { border-radius: 99px; font-size: 15px; letter-spacing: 0
   .camp-label > i { width: 7px; height: 7px; box-shadow: none; }
   .theme-picker { display: none; }
 }
+/* On the start view the first camp's label is centred at 65.5vw - 30.3vh (the island grows with the window height),
+   which in a window tall for its width lands on the welcome text. Its left edge stays 24px clear of the column. */
 @media (min-width: 1101px) {
-  .panel-open .category-nav { flex-wrap: nowrap; gap: 2px; padding: 6px; }
+  body:not(.exploring) .camp-label[data-camp="0"] { translate: max(0px, 50% + 484px - 60.5vw + 30.3vh) 0; }
+}
+/* English: the six entries run about 880px. Up to 1240px they tighten, so the visited counter keeps clear of them. */
+@media (min-width: 941px) and (max-width: 1240px) {
+  :lang(en) body:not(.panel-open) .category-nav button { font-size: 13px; padding: 12px 9px; gap: 7px; }
+}
+@media (min-width: 941px) and (max-width: 1100px) {
+  :lang(en) .discovery { position: static; }
+}
+/* English: the scenery caption wraps in two lines beside the entries instead of being squeezed to a word a line. */
+@media (min-width: 1101px) and (max-width: 1500px) {
+  :lang(en) .world-caption { flex: none; max-width: 11em; }
+  :lang(en) .world-caption p { text-wrap: balance; }
+}
+/* Six entries beside the open panel: a grid until one row fits. */
+@media (min-width: 1101px) {
+  .panel-open .category-nav { display: grid; grid-template-columns: repeat(3, auto); gap: 2px; padding: 6px; }
+  .panel-open:lang(en) .category-nav { grid-template-columns: repeat(2, auto); }
   .panel-open .category-nav button { padding: 11px 11px; gap: 7px; }
 }
 @media (min-width: 1101px) and (max-width: 1250px) {
-  .panel-open .category-nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .panel-open .category-nav { grid-template-columns: 1fr 1fr; }
 }
-
-/* Who she is, readable before anything else. */
-.creds { list-style: none; margin: var(--gap) 0 0; padding: 0; display: grid; gap: 6px; }
-.creds li { display: flex; align-items: baseline; gap: 10px; font-size: 14px; line-height: 1.5; color: #46655b; }
-.creds li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #c96f3c; transform: translateY(-2px); }
-.creds b { font-weight: 600; color: #1f3d37; }
-@media (max-height: 800px) and (min-width: 701px) {
-  .welcome-story { font-size: 14px; line-height: 1.7; }
+@media (min-width: 1700px) {
+  .panel-open .category-nav { display: flex; flex-wrap: nowrap; }
 }
-@media (max-height: 660px) and (min-width: 701px) {
-  .creds { gap: 2px; }
-  .creds li { font-size: 13px; }
+/* English labels wrap on narrow tablets so the six entries stay on screen. */
+@media (min-width: 701px) and (max-width: 940px) {
+  :lang(en) .category-nav button { white-space: normal; text-align: left; line-height: 1.2; max-width: 9em; }
+  .category-nav i { flex: none; }
 }
-@media (min-width: 1200px) {
-  .welcome { width: 460px; }
-}
-@media (max-width: 700px) {
-  .creds { gap: 3px; }
-  .creds li { font-size: 13px; }
-}
-@media (max-height: 700px) and (min-width: 701px) {
-  .hello { display: none; }
-}
-@media (min-width: 701px) and (max-width: 1100px) and (max-height: 760px) {
-  .hello, .entries p { display: none; }
-  :lang(en) .welcome-story { display: none; }
-  .welcome { padding: 18px 22px; }
+/* Phones held sideways: the six English entries stay on one line, so the bar is no taller than in Chinese. */
+@media (min-width: 701px) and (max-width: 940px) and (max-height: 540px) {
+  :lang(en) .category-nav { gap: 2px; }
+  :lang(en) .category-nav button { font-size: 12px; padding: 8px 6px; gap: 6px; max-width: none; white-space: nowrap; }
 }
 @media (min-width: 701px) and (max-width: 900px) {
   .discovery { display: none; }
-}
-@media (max-height: 540px) and (min-width: 701px) {
-  .welcome-story { display: none; }
-}
-@media (max-height: 660px) and (min-width: 701px) {
-  .welcome { --gap: 12px; }
-  .welcome-story { line-height: 1.6; }
-  #entries button { height: 30px; }
-}
-@media (max-height: 540px) and (min-width: 701px) {
-  .welcome { --gap: 10px; }
-  .welcome h1, :lang(en) .welcome h1 { font-size: 22px; }
-}
-@media (max-height: 600px) and (min-width: 701px) {
-  .welcome-story { display: none; }
 }

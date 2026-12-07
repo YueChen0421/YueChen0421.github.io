@@ -426,13 +426,14 @@ export function createIsland(
     }
     root.visible = id === "forest";
   }
-  // The four camps stay the same in every landscape.
+  // The spawn and the five camps form a regular hexagon (radius 7.9), camps in order.
+  // The camps stay the same in every landscape.
   const props = new T.Group();
   scene.add(props);
   categories.forEach((c, i) => {
     const prop = landmarks[i]();
     prop.position.set(c.position[0], groundHeight(...c.position) - 0.04, c.position[1]);
-    prop.rotation.y = [0.12, 0.34, 0.36, 0.16][i];
+    prop.rotation.y = [0.12, 0.34, 0.36, 0, 0.45][i];
     prop.scale.setScalar(1.1);
     prop.traverse((o) => {
       if (o.isMesh) o.userData.category = i;
@@ -452,12 +453,14 @@ export function createIsland(
       stone.rotation.y = i;
     }
   };
-  const [A, B, C, D] = categories.map((c) => c.arrival);
+  const [A, B, C, D, E] = categories.map((c) => c.arrival);
   trail([SPAWN, [-2.4, 6.7], A]);
   trail([SPAWN, [2.4, 6.6], B]);
-  trail([B, [5.4, 0.4], C]);
-  trail([A, [-5.2, 0.6], D]);
-  trail([D, [0, -5.2], C]);
+  // One loop through the camps in their order.
+  trail([B, [5.9, 1.6], C]);
+  trail([C, [3, -4.8], D]);
+  trail([D, [-3, -4.8], E]);
+  trail([E, [-5.9, 1.6], A]);
   mergeScenery(stones);
   scene.add(stones);
   // Life around the island.

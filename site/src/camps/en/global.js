@@ -11,7 +11,7 @@ export const html = `
 <header class="cover cover-globe">
   <canvas class="globe" aria-hidden="true"></canvas>
   <p class="kicker">Global Perspective</p>
-  <h2>Step into local life,<br>understand other people's&nbsp;choices.</h2>
+  <h2>Step into local life, understand other people's&nbsp;choices.</h2>
   <p class="lede">In El Bierzo, Spain, I joined a cross-cultural team in mining communities, using interviews, observation and filming to understand the different positions in an industrial transition. It taught me to start from how local people live and to re-examine my own judgments.</p>
 </header>
 <section id="bierzo" class="sec sec-ask" data-reveal>
@@ -21,7 +21,7 @@ export const html = `
 </section>
 <section class="sec sec-field">
   <p class="kicker">Fieldwork</p>
-  <h3 class="big">One field study, three&nbsp;skills</h3>
+  <h3 class="big">One field study, three skills</h3>
   <div class="frows">
     <article class="frow" data-reveal>
       <figure><img src="/img/photos/bierzo-team.webp" width="1440" height="960" alt="A group photo in a vineyard during the fieldwork" loading="lazy" decoding="async"></figure>
@@ -32,7 +32,7 @@ export const html = `
       <div><b class="num">02</b><h4>Understanding local&nbsp;context</h4><p>Around the transition away from mining, I took part in interviews with residents, retired miners and local business owners, listening to how each described their situation and what they&nbsp;wanted.</p></div>
     </article>
     <article class="frow" data-reveal>
-      <figure class="fmap-art">${fieldMap({ aria: "Sketch of the story map and the social network map", story: "Story map", extract: "Extractive", care: "Care", network: "Social network" })}</figure>
+      <figure class="fmap-art">${fieldMap({ aria: "Sketch of the story map and the social network map", story: "Story map", extract: "Extractive", care: "Care", tabW: [102, 64], network: "Social network" })}</figure>
       <div><b class="num">03</b><h4>Turning voices into usable material</h4><p>I took part in filming, and with the team turned the interviews into themes, relationships and places: thematic coding to sort the views, a story map that puts each person's experience back into its geography and landscape, and a social network map that links local organizations by the Sustainable Development Goals they share. The community asked for these maps; we handed them over with a Spanish user guide so people can make their own story&nbsp;maps.</p></div>
     </article>
   </div>

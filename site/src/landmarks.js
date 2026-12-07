@@ -313,7 +313,55 @@ function lookout() {
   return g;
 }
 
-export const landmarks = [teaStall, workshop, photoCabin, lookout];
+// Camp 5: a small theatre with a lit marquee, red curtains and a microphone on stage.
+function theatre() {
+  const g = new T.Group(),
+    red = "#c8414b",
+    deep = "#8e2330",
+    wood = "#a8643c";
+  block(g, "#ecd9d0", [0, 0.06, 0], [3.4, 0.12, 2.5]);
+  block(g, wood, [0, 0.33, -0.1], [3.0, 0.42, 1.7]);
+  block(g, "#e3b07a", [0, 0.56, -0.1], [3.0, 0.05, 1.7]);
+  block(g, wood, [0, 0.2, 0.92], [0.9, 0.16, 0.36]);
+  block(g, "#3f0e18", [0, 1.7, -0.92], [2.7, 2.3, 0.1]);
+  // Proscenium: two towers and a header.
+  for (const x of [-1.42, 1.42]) block(g, red, [x, 1.55, -0.45], [0.22, 2.5, 0.95]);
+  block(g, red, [0, 2.92, -0.45], [3.06, 0.42, 0.95]);
+  block(g, "#e9a23b", [0, 2.7, 0.03], [2.62, 0.04, 0.03]);
+  // Curtains drawn to both sides, then a scalloped valance.
+  for (const side of [-1, 1])
+    for (let i = 0; i < 5; i++)
+      cyl(g, i % 2 ? deep : red, [side * (1.18 - i * 0.12), 1.62, -0.36 + (i % 2) * 0.05], [0.075, 2.08, 0.075]);
+  for (let i = 0; i < 9; i++) ball(g, red, [-1.08 + i * 0.27, 2.62, -0.02], [0.15, 0.11, 0.06]);
+  // Marquee with bulbs.
+  board(g, sign(en ? "Practice Hall" : "商业实践馆", deep, "#ffe7b8", en ? 66 : 84), [0, 3.42, -0.3], 2.1, 0.52);
+  block(g, "#5a121d", [0, 3.42, -0.33], [2.24, 0.64, 0.04]);
+  const bulbMat = [0, 1].map(() => new T.MeshStandardMaterial({ color: "#fff2c4", emissive: "#ffc75a", emissiveIntensity: 1 }));
+  for (let i = 0; i < 12; i++) {
+    const x = -1.05 + i * 0.19;
+    for (const y of [3.12, 3.72]) mesh(g, new T.SphereGeometry(0.035, 10, 8), bulbMat[i % 2], [x, y, -0.27]);
+  }
+  // Microphone, stool and footlights.
+  cyl(g, "#2b2b2b", [0, 0.6, 0.35], [0.14, 0.03, 0.14]);
+  rod(g, "#2b2b2b", [0, 0.6, 0.35], [0, 1.42, 0.35], 0.022);
+  const mic = ball(g, "#4a4a4a", [0, 1.5, 0.38], [0.06, 0.09, 0.06]);
+  cyl(g, wood, [0.62, 0.92, -0.2], [0.17, 0.05, 0.17]);
+  for (const [a, b] of [[[0.52, 0.58, -0.3], [0.56, 0.9, -0.24]], [[0.72, 0.58, -0.1], [0.68, 0.9, -0.16]], [[0.52, 0.58, -0.1], [0.56, 0.9, -0.16]]]) rod(g, "#5a3520", a, b, 0.02);
+  for (let i = 0; i < 7; i++) mesh(g, new T.SphereGeometry(0.045, 10, 8), bulbMat[0], [-1.2 + i * 0.4, 0.62, 0.72]);
+  // A spotlight on the microphone.
+  const beam = mesh(g, new T.ConeGeometry(0.5, 1.9, 24, 1, true), new T.MeshBasicMaterial({ color: "#ffe7b8", transparent: true, opacity: 0.16, depthWrite: false, side: T.DoubleSide }), [0, 1.55, 0.3]);
+  beam.castShadow = false;
+  g.userData.tick = (t) => {
+    const on = Math.sin(t * 4) > 0;
+    bulbMat[0].emissiveIntensity = on ? 1.3 : 0.35;
+    bulbMat[1].emissiveIntensity = on ? 0.35 : 1.3;
+    beam.material.opacity = 0.12 + Math.sin(t * 1.3) * 0.04;
+    mic.rotation.z = Math.sin(t * 2) * 0.05;
+  };
+  return g;
+}
+
+export const landmarks = [teaStall, workshop, photoCabin, lookout, theatre];
 
 // Things that live around the island.
 export function balloon() {

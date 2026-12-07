@@ -69,7 +69,7 @@ export const tabs = [
 export const html = `
 <header class="cover cover-ai">
   <p class="kicker">My Toolkit</p>
-  <h2>把 AI 放进流程，<br>让经验变得可复用。</h2>
+  <h2>把 AI 放进流程，让经验变得可复用。</h2>
   <p class="lede">我的重点是任务拆解、规则结构化、文件交接与质量检查，让产出能够稳定进入下一步。</p>
   ${belt}
 </header>
@@ -77,14 +77,14 @@ export const html = `
 <section id="appeals" class="sec flow-sec">
   <div class="flow-head"><div>
     <p class="kicker">Workflow 01 / 古茗科技 · 运营提效</p>
-    <h3 class="big">差评申诉：从逐条写，<br>走向批量处理。</h3></div>
+    <h3 class="big">差评申诉：从逐条写，走向批量处理。</h3></div>
     <p class="num" data-reveal>${count(10)}<small>类场景规则</small></p></div>
   <p>我把高频申诉场景整理成 10 类规则，用 Codex skill 处理评价归类与文案草拟，减少重复阅读和反复组织措辞。</p>
   <ol class="stations" data-reveal>
-    <li><b>输入评价</b><p>保留原始描述，按记录整理输入。</p><em>输入：评价表</em></li>
-    <li><b>规则归类</b><p>按场景匹配申诉类型与表达要求。</p><em>沉淀：10 类规则</em></li>
-    <li><b>批量草拟</b><p>生成对应理由，导出结构化文案表。</p><em>输出：待审核草稿</em></li>
-    <li class="human"><b>人工确认</b><p>依据订单与门店证据，决定是否申诉。</p><em>关键关口：事实核验</em></li>
+    <li><b>输入评价</b><p>保留原始描述<i>，</i><br>按记录整理输入<i>。</i></p><em>输入：评价表</em></li>
+    <li><b>规则归类</b><p>按场景匹配申诉类型<br>与表达要求<i>。</i></p><em>沉淀：10 类规则</em></li>
+    <li><b>批量草拟</b><p>生成对应理由<i>，</i><br>导出结构化文案表<i>。</i></p><em>输出：待审核草稿</em></li>
+    <li class="human"><b>人工确认</b><p>依据订单与门店证据<i>，</i><br>决定是否申诉<i>。</i></p><em>关键关口：事实核验</em></li>
   </ol>
   <div class="demo" data-reveal>
     <div class="demo-in"><p class="demo-cap">INPUT · 抽象示意</p><p class="quote">“到店后无法核销，需要重新下单。”</p><button class="run">让 skill 跑一遍 <span>▸</span></button></div>
@@ -121,7 +121,7 @@ export const html = `
 <section id="science" class="sec flow-sec film-sec">
   <div class="flow-head"><div>
     <p class="kicker">Workflow 02 / 个人项目 · AI 科普创作</p>
-    <h3 class="big">人类观察员<br>Why You Feel</h3></div>
+    <h3 class="big">人类观察员 Why You Feel</h3></div>
     <p class="num">2<small>个语言版本，一套画面</small></p></div>
   <p>围绕一个日常困惑，组织研究、脚本、字幕、画面与复盘。用 Claude 协作生产，中英文版本共用画面，分别适配小红书与 YouTube。</p>
 ${filmReels(films, { kicker: "成片一览", lede: "每期约 3 分钟，没有旁白，文字随画面推进。以下是两期成片里的几个画面。", prev: "上一帧", next: "下一帧", strip: "，截帧可左右滑动", frame: "，画面" })}

@@ -7,21 +7,26 @@ export const days = 6;
 
 // Story map and social network map from the fieldwork deliverables; t holds the labels of either language.
 // The network links local organizations by the SDGs they share (3, 8 and 15); no real names are drawn.
-const nodes = [[262, 92, 9], [318, 76, 7], [362, 112, 8], [236, 150, 7], [300, 136, 12], [352, 174, 7], [258, 200, 8], [322, 202, 7]];
+// The viewBox is 4:3 like its figure. Label sizes come from reader.css and grow as the figure narrows,
+// so every position here leaves room for the largest size (16.4 units); t.tabW holds the two pill widths,
+// which share the 172 units under the map with a gap of 6.
+const nodes = [[270, 112, 9], [326, 96, 7], [370, 132, 8], [244, 170, 7], [308, 156, 12], [360, 194, 7], [266, 220, 8], [330, 222, 7]];
 const edges = [[0, 4, 0], [1, 4, 1], [2, 4, 2], [3, 4, 0], [4, 5, 2], [4, 6, 1], [6, 7, 2], [5, 7, 0], [0, 1, 1], [3, 6, 2], [1, 2, 0]];
 const sdgs = ["#2f6fc4", "#e8873a", "#4e8a3a"];
-export const fieldMap = (t) => `<svg class="fmap" viewBox="0 0 400 260" role="img" aria-label="${t.aria}">
-  <text x="24" y="34" class="fm-title">${t.story}</text>
-  <rect x="24" y="48" width="160" height="152" rx="12" class="fm-land"/>
-  <path d="M36 92q30-18 56-4t58-10q20-6 30 4M30 136q34-16 62-2t60-12q18-4 30 6M34 178q40-14 70-2t72-8" class="fm-contour"/>
-  <path d="M120 112l14-30 12 22 8-14 18 32ZM44 116l10-20 10 20Z" class="fm-rock"/>
-  <path d="M56 176C78 150 92 170 104 146S128 118 150 104" class="fm-route" pathLength="1"/>
-  ${[[56, 176, 0], [104, 146, 1], [150, 104, 2]].map(([x, y, i]) => `<g class="fm-pin" style="--i:${i}"><path d="M${x} ${y}c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19Z"/><circle cx="${x}" cy="${y - 19}" r="4"/></g>`).join("")}
-  <g class="fm-tabs"><rect x="24" y="212" width="76" height="26" rx="13"/><rect x="106" y="212" width="78" height="26" rx="13"/><text x="62" y="229">${t.extract}</text><text x="145" y="229">${t.care}</text></g>
-  <text x="222" y="34" class="fm-title">${t.network}</text>
+export const fieldMap = (t) => `<svg class="fmap" viewBox="0 0 400 300" role="img" aria-label="${t.aria}">
+  <text x="24" y="54" class="fm-title">${t.story}</text>
+  <rect x="24" y="68" width="172" height="152" rx="12" class="fm-land"/>
+  <g transform="translate(24 20) scale(1.075 1) translate(-24 0)">
+    <path d="M36 92q30-18 56-4t58-10q20-6 30 4M30 136q34-16 62-2t60-12q18-4 30 6M34 178q40-14 70-2t72-8" class="fm-contour"/>
+    <path d="M120 112l14-30 12 22 8-14 18 32ZM44 116l10-20 10 20Z" class="fm-rock"/>
+    <path d="M56 176C78 150 92 170 104 146S128 118 150 104" class="fm-route" pathLength="1"/>
+  </g>
+  ${[[58.4, 196, 0], [110, 166, 1], [159.5, 124, 2]].map(([x, y, i]) => `<g class="fm-pin" style="--i:${i}"><path d="M${x} ${y}c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19Z"/><circle cx="${x}" cy="${y - 19}" r="4"/></g>`).join("")}
+  <g class="fm-tabs"><rect x="24" y="232" width="${t.tabW[0]}" height="28" rx="14"/><rect x="${196 - t.tabW[1]}" y="232" width="${t.tabW[1]}" height="28" rx="14"/><text x="${24 + t.tabW[0] / 2}" y="246">${t.extract}</text><text x="${196 - t.tabW[1] / 2}" y="246">${t.care}</text></g>
+  <text x="230" y="54" class="fm-title">${t.network}</text>
   ${edges.map(([a, b, s], i) => `<path d="M${nodes[a][0]} ${nodes[a][1]}L${nodes[b][0]} ${nodes[b][1]}" class="fm-edge" stroke="${sdgs[s]}" pathLength="1" style="--i:${i}"/>`).join("")}
   ${nodes.map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" class="fm-node" style="--i:${i}"/>`).join("")}
-  <g class="fm-legend">${["SDG 3", "SDG 8", "SDG 15"].map((s, i) => `<circle cx="${230 + i * 54}" cy="225" r="5" fill="${sdgs[i]}"/><text x="${239 + i * 54}" y="229">${s}</text>`).join("")}</g>
+  <g class="fm-legend"><text x="230" y="246">SDG</text>${[3, 8, 15].map((n, i) => `<circle cx="${278 + i * 38}" cy="246" r="5" fill="${sdgs[i]}"/><text x="${287 + i * 38}" y="246">${n}</text>`).join("")}</g>
 </svg>`;
 
 // The same strip markup as the photo reels in the writing camp; alt texts come from the page's language.
@@ -45,7 +50,7 @@ export const html = `
 <header class="cover cover-globe">
   <canvas class="globe" aria-hidden="true"></canvas>
   <p class="kicker">Global Perspective</p>
-  <h2>走进当地生活，<br>理解不同的选择。</h2>
+  <h2>走进当地生活，理解不同的选择。</h2>
   <p class="lede">在西班牙 El Bierzo，我与跨文化团队走进矿业社区，通过访谈、观察与影像记录，理解产业转型中的不同立场。这段经历让我练习从当地人的生活处境出发，重新审视自己的判断。</p>
 </header>
 <section id="bierzo" class="sec sec-ask" data-reveal>
@@ -66,7 +71,7 @@ export const html = `
       <div><b class="num">02</b><h4>理解本地语境</h4><p>围绕矿业转型，我参与了居民、退矿工人和本地企业主的访谈，听他们分别如何描述自己的处境与诉求。</p></div>
     </article>
     <article class="frow" data-reveal>
-      <figure class="fmap-art">${fieldMap({ aria: "故事地图与社会关系图示意", story: "故事地图", extract: "采掘经济", care: "照护经济", network: "社会关系图" })}</figure>
+      <figure class="fmap-art">${fieldMap({ aria: "故事地图与社会关系图示意", story: "故事地图", extract: "采掘经济", care: "照护经济", tabW: [83, 83], network: "社会关系图" })}</figure>
       <div><b class="num">03</b><h4>把声音转成可理解的材料</h4><p>我参与影像记录，并和团队一起把访谈整理成主题、关系与空间信息：主题编码归纳观点，故事地图把每个人的经历放回地理与景观中，社会关系图按共同关注的可持续发展目标连接当地组织。这些地图应社区的要求而做，最后连同一份西班牙语使用指南交给社区，让他们之后可以自己制作故事地图。</p></div>
     </article>
   </div>
@@ -197,9 +202,16 @@ export function mount(root) {
       ctx.beginPath();
       ctx.arc(p[0], p[1], 4.5, 0, 7);
       ctx.fill();
-      ctx.fillStyle = "#fff";
       ctx.textAlign = i === 1 ? "right" : i === 2 ? "center" : "left";
-      ctx.fillText(name, p[0] + [10, -10, 0][i], p[1] + [-8, 14, 22][i]);
+      const x = p[0] + [10, -10, 0][i],
+        y = p[1] + [-11, 14, 22][i];
+      // A dark outline keeps the name readable where the route or the land dots pass behind it.
+      ctx.strokeStyle = "#123a7ce6";
+      ctx.lineWidth = 4;
+      ctx.lineJoin = "round";
+      ctx.strokeText(name, x, y);
+      ctx.fillStyle = "#fff";
+      ctx.fillText(name, x, y);
     });
     if (!still) raf = requestAnimationFrame(draw);
   }

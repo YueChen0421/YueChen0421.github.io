@@ -26,7 +26,7 @@ export const tabs = [
 export const html = `
 <header class="cover cover-ai">
   <p class="kicker">My Toolkit</p>
-  <h2>Building AI into the process,<br>so experience can be reused.</h2>
+  <h2>Building AI into the process, so experience can be reused.</h2>
   <p class="lede">My focus is breaking tasks down, structuring rules, handing files between steps and checking quality, so that each output can move reliably to the next step.</p>
   ${belt}
 </header>
@@ -34,14 +34,14 @@ export const html = `
 <section id="appeals" class="sec flow-sec">
   <div class="flow-head"><div>
     <p class="kicker">Workflow 01 / Goodme Technology · Operations efficiency</p>
-    <h3 class="big">Negative-review appeals:<br>from one by one to batches.</h3></div>
+    <h3 class="big">Negative-review appeals: from one by one to batches.</h3></div>
     <p class="num" data-reveal>${count(10)}<small>scenario rules</small></p></div>
   <p>Food-delivery platforms let stores appeal negative reviews that break platform rules. I organized the most common appeal scenarios into 10 rule types and built a Codex skill to classify reviews and draft the appeal text, cutting repeated reading and rewording.</p>
   <ol class="stations" data-reveal>
     <li><b>Input reviews</b><p>Keep the original wording and organize the input record by record.</p><em>Input: review sheet</em></li>
     <li><b>Classify by rule</b><p>Match each scenario to an appeal type and its wording requirements.</p><em>Built: 10 rule types</em></li>
     <li><b>Draft in batches</b><p>Generate the matching reasons and export a structured sheet.</p><em>Output: drafts for review</em></li>
-    <li class="human"><b>Human check</b><p>Decide whether to appeal, based on order and store evidence.</p><em>Key gate: fact check</em></li>
+    <li class="human"><b>Human check</b><p>Decide whether to appeal based on order and store evidence.</p><em>Key gate: fact check</em></li>
   </ol>
   <div class="demo" data-reveal>
     <div class="demo-in"><p class="demo-cap">INPUT · Illustrative</p><p class="quote">"Couldn't redeem it at the store and had to order again."</p><button class="run">Run the skill <span>▸</span></button></div>
@@ -78,7 +78,7 @@ export const html = `
 <section id="science" class="sec flow-sec film-sec">
   <div class="flow-head"><div>
     <p class="kicker">Workflow 02 / Personal project · AI science explainers</p>
-    <h3 class="big">Why You Feel<br>人类观察员</h3></div>
+    <h3 class="big">Why You Feel 人类观察员</h3></div>
     <p class="num">2<small>languages, one set of visuals</small></p></div>
   <p>Each episode starts from an everyday puzzle and runs through research, script, subtitles, visuals and review. I make it with Claude; the Chinese and English versions share the visuals and are adapted for RedNote and YouTube.</p>
 ${filmReels(films, { kicker: "The Finished Films", lede: "Each episode runs about three minutes with no voiceover; the text moves with the picture. A few frames from the English cuts of two episodes.", prev: "Previous frame", next: "Next frame", strip: ": frames, scroll sideways", frame: ", frame" })}

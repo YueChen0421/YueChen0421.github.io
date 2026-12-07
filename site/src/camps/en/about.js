@@ -26,7 +26,7 @@ export const html = `
 </section>
 <section class="sec sec-transfer">
   <p class="kicker">Where I Can Contribute</p>
-  <h3 class="big">Bringing proven skills<br>to a new business.</h3>
+  <h3 class="big">Bringing proven skills to a new business.</h3>
   <div class="transfers">${transfer.map((t, i) => `<article class="transfer" style="--c:${t.color}" data-reveal><div class="t-have"><b>0${i + 1}</b><p class="t-tag">Transferable skill</p><h4>${t.name}</h4><p class="t-line">${t.line}</p><p class="t-tag">What I've done</p><p>${t.done}</p><button class="more" data-camp-goto="${t.to}">See ${t.from} <span>→</span></button></div><svg class="bridge" viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q30 -18 60 34" vector-effect="non-scaling-stroke"/></svg><div class="t-use"><p class="t-tag">Where it applies in a new business</p><p>${t.use}</p></div></article>`).join("")}</div>
 </section>
 <section class="sec sec-next" data-reveal>
