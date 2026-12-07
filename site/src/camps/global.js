@@ -1,40 +1,92 @@
 import { LAND } from "../land-dots.js";
 import { en } from "../lang.js";
+import { two, mountReels } from "./expression.js";
 
-// Q-sort grid: the forced quasi-normal layout used in Q methodology.
-const qColumns = [2, 3, 4, 5, 4, 3, 2];
-// Shared with the English page (en/global.js).
-export const qsort = qColumns
-  .map((n, c) => `<div>${Array.from({ length: n }, (_, k) => `<i style="--k:${k};--c:${c}"></i>`).join("")}<span>${c - 3 > 0 ? "+" : ""}${c - 3}</span></div>`)
-  .join("");
+// Field-day strip, in walking order: /img/photos/bierzo1.webp … bierzo6.webp.
+export const days = 6;
 
-export const tabs = [];
+// Story map and social network map from the fieldwork deliverables; t holds the labels of either language.
+// The network links local organizations by the SDGs they share (3, 8 and 15); no real names are drawn.
+const nodes = [[262, 92, 9], [318, 76, 7], [362, 112, 8], [236, 150, 7], [300, 136, 12], [352, 174, 7], [258, 200, 8], [322, 202, 7]];
+const edges = [[0, 4, 0], [1, 4, 1], [2, 4, 2], [3, 4, 0], [4, 5, 2], [4, 6, 1], [6, 7, 2], [5, 7, 0], [0, 1, 1], [3, 6, 2], [1, 2, 0]];
+const sdgs = ["#2f6fc4", "#e8873a", "#4e8a3a"];
+export const fieldMap = (t) => `<svg class="fmap" viewBox="0 0 400 260" role="img" aria-label="${t.aria}">
+  <text x="24" y="34" class="fm-title">${t.story}</text>
+  <rect x="24" y="48" width="160" height="152" rx="12" class="fm-land"/>
+  <path d="M36 92q30-18 56-4t58-10q20-6 30 4M30 136q34-16 62-2t60-12q18-4 30 6M34 178q40-14 70-2t72-8" class="fm-contour"/>
+  <path d="M120 112l14-30 12 22 8-14 18 32ZM44 116l10-20 10 20Z" class="fm-rock"/>
+  <path d="M56 176C78 150 92 170 104 146S128 118 150 104" class="fm-route" pathLength="1"/>
+  ${[[56, 176, 0], [104, 146, 1], [150, 104, 2]].map(([x, y, i]) => `<g class="fm-pin" style="--i:${i}"><path d="M${x} ${y}c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19Z"/><circle cx="${x}" cy="${y - 19}" r="4"/></g>`).join("")}
+  <g class="fm-tabs"><rect x="24" y="212" width="76" height="26" rx="13"/><rect x="106" y="212" width="78" height="26" rx="13"/><text x="62" y="229">${t.extract}</text><text x="145" y="229">${t.care}</text></g>
+  <text x="222" y="34" class="fm-title">${t.network}</text>
+  ${edges.map(([a, b, s], i) => `<path d="M${nodes[a][0]} ${nodes[a][1]}L${nodes[b][0]} ${nodes[b][1]}" class="fm-edge" stroke="${sdgs[s]}" pathLength="1" style="--i:${i}"/>`).join("")}
+  ${nodes.map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" class="fm-node" style="--i:${i}"/>`).join("")}
+  <g class="fm-legend">${["SDG 3", "SDG 8", "SDG 15"].map((s, i) => `<circle cx="${230 + i * 54}" cy="225" r="5" fill="${sdgs[i]}"/><text x="${239 + i * 54}" y="229">${s}</text>`).join("")}</g>
+</svg>`;
+
+// The same strip markup as the photo reels in the writing camp; alt texts come from the page's language.
+export const dayStrip = (t) => `
+  <div class="reels">
+    <article class="reel days" data-reveal>
+      <header>
+        <h4>${t.title}<small>${t.sub}</small></h4>
+        <p class="reel-nav"><button class="prev" aria-label="${t.prev}" disabled>←</button><span><i>01</i> / ${two(days)}</span><button class="next" aria-label="${t.next}">→</button></p>
+      </header>
+      <div class="strip" tabindex="0" aria-label="${t.strip}">${t.alts.map((alt, i) => `<figure><img src="/img/photos/bierzo${i + 1}.webp" width="1440" height="960" alt="${alt}" loading="lazy" decoding="async" draggable="false"></figure>`).join("")}</div>
+    </article>
+  </div>`;
+
+export const tabs = [
+  ["bierzo", "El Bierzo 田野"],
+  ["beyond", "田野之外"],
+];
 
 export const html = `
 <header class="cover cover-globe">
   <canvas class="globe" aria-hidden="true"></canvas>
   <p class="kicker">Global Perspective</p>
-  <h2>换一个市场，<br>先理解另一种选择。</h2>
-  <p class="lede">从英国学习、西班牙田野，到双语内容实践，练习把熟悉的判断放回具体语境。</p>
+  <h2>走进当地生活，<br>理解不同的选择。</h2>
+  <p class="lede">在西班牙 El Bierzo，我与跨文化团队走进矿业社区，通过访谈、观察与影像记录，理解产业转型中的不同立场。这段经历让我练习从当地人的生活处境出发，重新审视自己的判断。</p>
 </header>
-<section class="sec sec-ask" data-reveal>
-  <p class="kicker">A habit of asking why</p>
-  <h3 class="ask"><span>同一个产品、</span><span>同一句表达，</span><span>换了人群，还成立吗？</span></h3>
-  <p class="lede">我希望进入出海增长与全球用户业务，继续学习不同市场中影响购买、理解与信任的因素。</p>
+<section id="bierzo" class="sec sec-ask" data-reveal>
+  <p class="kicker">El Bierzo, Spain</p>
+  <h3 class="ask"><span>一场产业转型，</span><span>不同的人在意什么？</span></h3>
+  <figure class="field-land"><img src="/img/photos/bierzo-land.webp" width="1440" height="960" alt="El Bierzo 的红色山地" loading="lazy" decoding="async"></figure>
 </section>
-<section class="sec stops">
+<section class="sec sec-field">
+  <p class="kicker">Fieldwork</p>
+  <h3 class="big">一段田野经历，三种能力</h3>
+  <div class="frows">
+    <article class="frow" data-reveal>
+      <figure><img src="/img/photos/bierzo-team.webp" width="1440" height="960" alt="田野调查期间在葡萄园里的合影" loading="lazy" decoding="async"></figure>
+      <div><b class="num">01</b><h4>跨文化协作</h4><p>六人团队中我是唯一的中国成员。为了进入当地社区，我提前学习西班牙语，和不同文化背景的队友一起完成访谈与整理。</p></div>
+    </article>
+    <article class="frow" data-reveal>
+      <figure class="collage"><img src="/img/photos/bierzo-hall.webp" width="800" height="1200" alt="高大的工业建筑内部" loading="lazy" decoding="async"><img src="/img/photos/bierzo-cellar.webp" width="1200" height="800" alt="当地的酒窖" loading="lazy" decoding="async"><img src="/img/photos/bierzo-sign.webp" width="1200" height="800" alt="村里餐馆的招牌：家常菜与小吃" loading="lazy" decoding="async"></figure>
+      <div><b class="num">02</b><h4>理解本地语境</h4><p>围绕矿业转型，我参与了居民、退矿工人和本地企业主的访谈，听他们分别如何描述自己的处境与诉求。</p></div>
+    </article>
+    <article class="frow" data-reveal>
+      <figure class="fmap-art">${fieldMap({ aria: "故事地图与社会关系图示意", story: "故事地图", extract: "采掘经济", care: "照护经济", network: "社会关系图" })}</figure>
+      <div><b class="num">03</b><h4>把声音转成可理解的材料</h4><p>我参与影像记录，并和团队一起把访谈整理成主题、关系与空间信息：主题编码归纳观点，故事地图把每个人的经历放回地理与景观中，社会关系图按共同关注的可持续发展目标连接当地组织。这些地图应社区的要求而做，最后连同一份西班牙语使用指南交给社区，让他们之后可以自己制作故事地图。</p></div>
+    </article>
+  </div>
+  ${dayStrip({ title: "田野日常", sub: "Field days", prev: "上一张", next: "下一张", strip: "田野日常组图，可左右滑动", alts: ["去田野的大巴上", "徒步途中休息", "大家围着一棵老树", "窗边的椅子和摄影器材包", "村里的庭院", "傍晚的聚会"] })}
+</section>
+<section id="beyond" class="sec stops-sec">
+  <p class="kicker">Beyond the field</p>
+  <h3 class="big">田野之外</h3>
+  <p class="lede">还有两段经历，练的是同一种能力：经济学训练让我看清取舍，双语创作让我练习对不同的人换一种说法。</p>
+  <div class="stops">
   <article class="stop s-edi" data-reveal>
     <div class="stop-art"><svg viewBox="0 0 240 170" aria-hidden="true"><path d="M120 40V142M92 148h56" class="post"/><g class="beam"><path d="M40 46H200"/><path d="M40 46 22 92H58ZM200 46 182 92h36Z"/><path class="pan" d="M18 92h44q-4 16 -22 16t-22 -16ZM178 92h44q-4 16 -22 16t-22 -16Z"/><circle cx="40" cy="80" r="10" class="w1"/><circle cx="192" cy="82" r="7" class="w2"/><circle cx="208" cy="82" r="7" class="w2"/></g><circle cx="120" cy="40" r="7" class="pin"/></svg></div>
     <div><p class="place"><b>EDINBURGH</b>经济学训练</p><h4>同时看选择、成本与约束</h4><p>生态经济学训练让我习惯比较不同目标下的取舍，也会追问一个漂亮指标背后，谁获得收益、谁承担成本。</p></div>
-  </article>
-  <article class="stop s-bie" data-reveal>
-    <div class="stop-art"><div class="qsort">${qsort}</div></div>
-    <div><p class="place"><b>EL BIERZO</b>田野研究</p><h4>先听具体的人如何解释问题</h4><p>在西班牙参与步行访谈与 Q 方法研究，用访谈、编码与网络分析理解不同群体的立场。</p></div>
   </article>
   <article class="stop s-bil" data-reveal>
     <div class="stop-art"><div class="sub"><div class="sub-pic"><i></i><i></i><i></i></div><p><span>换一种说法</span><span>Say it another way</span></p></div></div>
     <div><p class="place"><b>BILINGUAL CONTENT</b>双语创作</p><h4>让表达适应语言与平台</h4><p>科普工作流中，中英文保留一致的事实与主线，标题、句长和措辞分别调整，并检查字幕阅读节奏。</p><button class="more" data-camp-goto="ai:science">看科普工作流 <span>→</span></button></div>
   </article>
+  </div>
+  <p class="lede close">我希望进入出海增长与全球用户业务，继续学习不同市场中影响购买、理解与信任的因素。</p>
 </section>`;
 
 const places = [
@@ -45,6 +97,7 @@ const places = [
 const rad = Math.PI / 180;
 
 export function mount(root) {
+  mountReels(root);
   const cv = root.querySelector(".globe"),
     ctx = cv.getContext("2d"),
     still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -59,7 +112,7 @@ export function mount(root) {
     cv.width = w * d;
     cv.height = h * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    const narrow = w < 560;
+    const narrow = getComputedStyle(cv.parentElement).getPropertyValue("--narrow").trim() === "1";
     R = narrow ? Math.min(w * 0.38, 165) : Math.min(h * 0.4, w * 0.21);
     cx = narrow ? w * 0.58 : w * 0.785;
     cy = narrow ? h - R * 0.82 : h * 0.6;

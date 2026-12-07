@@ -9,7 +9,7 @@ Yue Chen's portfolio: a small 3D island with four camps. Walk around it, or pick
 | Business | How I think, three projects, how I work |
 | AI workflows | Two AI workflows |
 | Writing and images | Selected writing, narrative photography |
-| Global perspective | Edinburgh, El Bierzo, bilingual content |
+| Global perspective | El Bierzo fieldwork, Edinburgh, bilingual content |
 
 ## Edit the site
 
