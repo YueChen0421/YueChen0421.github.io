@@ -1,5 +1,5 @@
 // English text; the drawings and mount come from the Chinese file.
-import { feed, player, draw, lesson, seats, roster, showStrip, mount } from "../practice.js";
+import { feed, player, stage, red, bili, bill, lesson, seats, roster, showStrip, mount } from "../practice.js";
 export { mount };
 
 export const tabs = [
@@ -9,16 +9,15 @@ export const tabs = [
 ];
 
 export const html = `
-<header class="cover cover-stage">
-  <div class="valance" aria-hidden="true">${"<i></i>".repeat(12)}</div>
-  <p class="kicker">Internships & Start-up</p>
-  <h2>Two internships, one start-up: learning judgement on the&nbsp;job.</h2>
-  <p class="lede">At RedNote and bilibili I worked on content distribution and campaign operations, learning to compare options with data and to give every process a backup plan. At OneFold, friends and I took the idea of having people from different majors do stand-up from free campus shows to a company.</p>
-  <div class="bill">
-    <button data-goto="rednote"><b>01</b><strong>RedNote</strong><span>Sports & Outdoors<br>Product operations intern</span></button>
-    <button data-goto="bilibili"><b>02</b><strong>bilibili</strong><span>Premium Membership Center<br>Product operations intern</span></button>
-    <button data-goto="onefold"><b>03</b><strong>OneFold</strong><span>Knowledge stand-up<br>A co-founder</span></button>
-  </div>
+<header class="cover cover-practice">
+  <p class="kicker">Content Operations & Entrepreneurship</p>
+  <h2>From content distribution to business practice: data to sharpen operations, and ideas brought to&nbsp;life.</h2>
+  <p class="lede">At RedNote I improved content distribution for the Olympics campaign and built the prize fulfilment process. At bilibili I tuned content recommendations and traffic allocation using user profiles and campaign feedback. At OneFold, my partners and I explored knowledge-based stand-up and took it from campus trial shows to commercial performances. Along the way I built skills in content strategy, data analysis, process design and project&nbsp;delivery.</p>
+  ${bill([
+    ["rednote", "RedNote", "Sports & Outdoors · Product operations intern", "Content distribution and campaign processes"],
+    ["bilibili", "bilibili", "Premium Membership Center · Product operations intern", "User profiling and traffic allocation"],
+    ["onefold", "OneFold", "Knowledge stand-up · A co-founder", "Content product and commercial shows"],
+  ])}
 </header>
 
 <section id="rednote" class="sec">
@@ -29,9 +28,9 @@ export const html = `
     <figure class="plat-art">${feed}</figure>
   </div>
   <div class="lessons">
-    ${lesson(1, draw.pool({ notes: "Core notes", steps: ["Pilot", "Gradual", "Full"], ctr: "CTR +17%" }), "Start with a few strong notes, then widen step by&nbsp;step.", "During the Games I reviewed more than 3,000 Olympic notes a day and, using engagement data and user profiles, picked the ones that went into the recommendation pool. At the start we concentrated traffic on a few core notes so exposure built quickly and more users joined in with posts of their own. WowCard creatives went through a small test, a gradual rollout and a full launch, and CTR rose 17% on average over the previous&nbsp;period.", "Get a few good pieces moving, then let the data decide what to&nbsp;scale.")}
-    ${lesson(2, draw.prizes({ fields: ["User info", "SKU", "Shipping"], delay: "Supply delay", plan: "Plan B", stat: "100k+ a week · >99% accurate" }), "A standard process needs a backup&nbsp;plan.", "The campaign used Olympic card collecting and prizes to keep users coming back. With many kinds of prizes and a large number of winners, checking by hand was slow and error-prone. I built the back-office process for sending prizes, checking each winner's details, brand SKU and shipping status and keeping them up to date. It handled more than 100,000 prizes a week at over 99% accuracy. When one batch of prizes was delayed, I worked it out with the supplier and adjusted the rewards for the time being, and the prizes still went&nbsp;out.", "The standard process keeps daily work right; the backup plan keeps the promise when something goes&nbsp;wrong.")}
-    ${lesson(3, draw.risks({ title: "Risk check", done: ["Event flow", "Prize supply"], miss: ["On-site surprises", "Audience mood", "Fan sensitivity"], next: "Add next time", add: ["Legal", "PR", "Monitoring"] }), "Risk checks must go beyond&nbsp;execution.", "An offline event in the campaign drew negative public reaction while it was running. The team responded quickly, but the event still suffered. Looking back, I saw that our planning had covered only the event flow and prize supply, not on-site surprises, how users would feel, or what different fan communities are sensitive to. Next time I would bring in legal and PR at the planning stage, set up sentiment monitoring and prepare several&nbsp;responses.", "Beyond data and execution, think ahead about how users will&nbsp;feel.")}
+    ${lesson(1, red.pool({ notes: "Core notes", steps: ["Pilot", "Gradual", "Full"], ctr: "CTR +17%" }), "Start with a few strong notes, then widen step by&nbsp;step.", "During the Games I reviewed more than 3,000 Olympic notes a day and, using engagement data and user profiles, picked the ones that went into the recommendation pool. At the start we concentrated traffic on a few core notes so exposure built quickly and more users joined in with posts of their own. WowCard creatives went through a small test, a gradual rollout and a full launch, and CTR rose 17% on average over the previous&nbsp;period.", "Get a few good pieces moving, then let the data decide what to&nbsp;scale.")}
+    ${lesson(2, red.prizes({ fields: ["User info", "SKU", "Shipping"], delay: "Supply delay", plan: "Plan B", stat: "100k+ a week · >99% accurate" }), "A standard process needs a backup&nbsp;plan.", "The campaign used Olympic card collecting and prizes to keep users coming back. With many kinds of prizes and a large number of winners, checking by hand was slow and error-prone. I built the back-office process for sending prizes, checking each winner's details, brand SKU and shipping status and keeping them up to date. It handled more than 100,000 prizes a week at over 99% accuracy. When one batch of prizes was delayed, I worked it out with the supplier and adjusted the rewards for the time being, and the prizes still went&nbsp;out.", "The standard process keeps daily work right; the backup plan keeps the promise when something goes&nbsp;wrong.")}
+    ${lesson(3, red.risks({ title: "Risk check", done: ["Event flow", "Prize supply"], miss: ["On-site surprises", "Audience mood", "Fan sensitivity"], next: "Add next time", add: ["Legal", "PR", "Monitoring"] }), "Risk checks must go beyond&nbsp;execution.", "An offline event in the campaign drew negative public reaction while it was running. The team responded quickly, but the event still suffered. Looking back, I saw that our planning had covered only the event flow and prize supply, not on-site surprises, how users would feel, or what different fan communities are sensitive to. Next time I would bring in legal and PR at the planning stage, set up sentiment monitoring and prepare several&nbsp;responses.", "Beyond data and execution, think ahead about how users will&nbsp;feel.")}
   </div>
 </section>
 
@@ -43,16 +42,19 @@ export const html = `
     <figure class="plat-art">${player}</figure>
   </div>
   <div class="lessons">
-    ${lesson(1, draw.weekly({ title: "Weekly average CTR", mine: "My placements", avg: "Category average", swap: "Swap" }), "Turn picking the better asset into a weekly&nbsp;comparison.", "I handled homepage recommendation assets for 21 series, including <i>A Record of a Mortal's Journey to Immortality</i>. After each distribution week I pulled the best and worst assets in every category by CTR, active eCPM and active GMV, compared their covers, first frames and copy, replaced the laggards and turned what worked into templates. My placements averaged a 5.4% weekly CTR against a category average of 2.2%; with budget management and audience targeting, monthly ROI rose&nbsp;7%.", "Assets, audiences and the algorithm work best when tuned&nbsp;together.")}
-    ${lesson(2, draw.beats({ beat: "Beats", types: ["Action", "Growth"], ai: "AI joins the clips" }), "Spell out the editing judgement, and&nbsp;AI can take it&nbsp;over.", "The team wanted to produce series remixes with AI plus human editing. I gave the algorithm team a feasibility plan: for each remix type, such as action or character growth, and for each weekly episode, I wrote a beat sheet and a structured script that set out which shots go where and how the pace builds. These guided the AI in recognising and joining clips, and made the automatic cuts more&nbsp;controllable.", "AI can take over judgement that has been spelled&nbsp;out.")}
-    ${lesson(3, draw.path({ steps: ["Remix", "Watch-along", "Interact"], ups: "10 UP creators", unis: "6 universities", key: 41 }), "Turn one show into three steps that draw viewers&nbsp;in.", "For <i>Forever 22! 2024 bilibili Graduation Concert</i> I followed the fifth-anniversary remix and the watch-along plans, and contacted 10 UP creators and 6 universities. The campaign laid out a path of remix, watch-along and interaction, each step with its own goals and metrics such as CTR, interaction rate and live watch time. The single official stream grew into watch-alongs hosted by UP creators and university channels at the same&nbsp;time.", "From watching to taking part: every step needs a way in and a way to measure&nbsp;it.")}
+    ${lesson(1, bili.weekly({ title: "Weekly average CTR", mine: "My placements", avg: "Category average", swap: "Swap" }), "Turn picking the better asset into a weekly&nbsp;comparison.", "I handled homepage recommendation assets for 21 series, including <i>A Record of a Mortal's Journey to Immortality</i>. After each distribution week I pulled the best and worst assets in every category by CTR, active eCPM and active GMV, compared their covers, first frames and copy, replaced the laggards and turned what worked into templates. My placements averaged a 5.4% weekly CTR against a category average of 2.2%; with budget management and audience targeting, monthly ROI rose&nbsp;7%.", "Assets, audiences and the algorithm work best when tuned&nbsp;together.")}
+    ${lesson(2, bili.beats({ beat: "Beats", types: ["Action", "Growth"], ai: "AI joins the clips" }), "Spell out the editing judgement, and&nbsp;AI can take it&nbsp;over.", "The team wanted to produce series remixes with AI plus human editing. I gave the algorithm team a feasibility plan: for each remix type, such as action or character growth, and for each weekly episode, I wrote a beat sheet and a structured script that set out which shots go where and how the pace builds. These guided the AI in recognising and joining clips, and made the automatic cuts more&nbsp;controllable.", "AI can take over judgement that has been spelled&nbsp;out.")}
+    ${lesson(3, bili.path({ steps: ["Remix", "Watch-along", "Interact"], ups: "10 UP creators", unis: "6 universities", key: 41 }), "Turn one show into three steps that draw viewers&nbsp;in.", "For <i>Forever 22! 2024 bilibili Graduation Concert</i> I followed the fifth-anniversary remix and the watch-along plans, and contacted 10 UP creators and 6 universities. The campaign laid out a path of remix, watch-along and interaction, each step with its own goals and metrics such as CTR, interaction rate and live watch time. The single official stream grew into watch-alongs hosted by UP creators and university channels at the same&nbsp;time.", "From watching to taking part: every step needs a way in and a way to measure&nbsp;it.")}
   </div>
 </section>
 
 <section id="onefold" class="sec sec-onefold">
-  <p class="kicker">Start-up / OneFold</p>
-  <h3 class="big">OneFold: people from different majors, doing <span class="nw">stand-up</span> about their&nbsp;field.</h3>
-  <p class="lede">I am one of the co-founders of OneFold Culture Studio. I worked on business analysis and also performed on stage with economics and management&nbsp;topics.</p>
+  <div class="plat-head">
+    <div><p class="kicker">Start-up / OneFold</p>
+    <h3 class="big">OneFold: people from different majors, doing <span class="nw">stand-up</span> about their&nbsp;field.</h3>
+    <p class="lede">I am one of the co-founders of OneFold Culture Studio. I worked on business analysis and also performed on stage with economics and management&nbsp;topics.</p></div>
+    <figure class="plat-art">${stage}</figure>
+  </div>
   <ol class="steps">
     <li><b>The idea</b><span>Chinese stand-up was leaning more and more toward entertainment and commerce. The comedian Li Dan once said anyone can do five minutes of stand-up; we wanted students' five minutes to be funny and worth hearing. Audiences were looking for personal experiences and were willing to pay for knowledge, so we invited people from different majors to talk about their own&nbsp;field.</span></li>
     <li><b>Free campus shows</b><span>Universities are full of students from every major, so performers were easy to find. We first ran free trial shows at universities across central China, and audiences loved&nbsp;them.</span></li>

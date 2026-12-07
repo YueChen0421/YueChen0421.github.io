@@ -1,44 +1,79 @@
 // Internships and the OneFold start-up. Drawings take the labels of either language.
 import { two, mountReels } from "./expression.js";
 
-const C = "#c8414b",
-  D = "#8e2330",
-  T = "#fbe5e1",
-  P = "#f3b9b3",
-  R = "#e88a86",
-  L = "#ecc9c3",
-  G = "#e9a23b",
+// Each stop has its own colours: RedNote red, bilibili pink and blue, OneFold amber.
+export const RED = { C: "#ff2442", D: "#c41230", T: "#ffeef0", P: "#ffb8c1", R: "#ff7d8c", L: "#f2d3d7" };
+export const BILI = { C: "#f25d8e", D: "#0a78b0", T: "#eaf6fd", P: "#fcc6d5", R: "#7fcbee", L: "#dfe3ea" };
+export const FOLD = { C: "#e39a2d", D: "#8a5a12", T: "#fdf3e0", P: "#f6d79f", R: "#efb75e", L: "#eddcbb" };
+const G = "#e9a23b",
   OK = "#2f9e6e",
-  INK = "#23302d";
+  INK = "#23302d",
+  BLUE = "#00aeec";
 
 const heart = (x, y, s) =>
   `M${x} ${y}l-${s}-${(s * 0.95).toFixed(1)}a${(s * 0.6).toFixed(1)} ${(s * 0.6).toFixed(1)} 0 0 1 ${s}-${(s * 0.75).toFixed(1)} ${(s * 0.6).toFixed(1)} ${(s * 0.6).toFixed(1)} 0 0 1 ${s} ${(s * 0.75).toFixed(1)}Z`;
-const arrow = (x, y) => `<path d="M${x - 7} ${y - 6}l7 6-7 6" fill="none" stroke="${C}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-// RedNote: a feed of note cards; hearts float up from the likes.
-export const feed = `<svg class="banner" viewBox="0 0 280 136" aria-hidden="true">
-  ${[[18, 26, -6, P], [104, 12, 3, R], [190, 28, 8, "#f6d0a8"]]
-    .map(([x, y, r, f]) => `<g transform="rotate(${r} ${x + 36} ${y + 50})"><rect x="${x}" y="${y}" width="72" height="96" rx="9" fill="#fff" stroke="${L}"/><rect x="${x + 6}" y="${y + 6}" width="60" height="52" rx="6" fill="${f}"/><path d="M${x + 9} ${y + 70}h46M${x + 9} ${y + 79}h30" stroke="${L}" stroke-width="4" stroke-linecap="round"/><path d="${heart(x + 58, y + 90, 4)}" fill="${C}"/></g>`)
+// The two platforms' mascots and OneFold's motif, drawn in the site's flat style on a 120 × 120 grid.
+// RedNote's 薯队长: a cream sweet potato with a heart-shaped sprout, a red neckerchief and little arms.
+const LINE = "#1d1d1f";
+const potato = `<g stroke="${LINE}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 7C-9 1-10-7-5-9-2-10 0-8 0-6 0-8 2-10 5-9 10-7 9 1 0 7Z" transform="translate(83 13) rotate(32) scale(1.1)" fill="#12b08a"/>
+  <path d="M26 74C19 82 17 94 21 104q1.5 3 4.5 2M93.8 74C100.5 82 102.5 94 98.5 104q-1.5 3-4.5 2" fill="none"/>
+  <path d="M40 24C48 15 66 13 76 17 83 21 88 36 92 58 96 82 99 102 88 110 78 117 42 117 32 110 21 102 23 82 26 60 29 40 32 30 40 24Z" fill="#fddbc7"/>
+  <path d="M25.8 64Q59 72 92.8 63L93.6 69Q76 78 46 83 38 77 25.4 71Z" fill="${RED.C}"/>
+  <path d="M45.5 43q2.5-3 5 0M67.5 43q2.5-3 5 0" fill="none" stroke-width="1.6"/>
+  <circle cx="41" cy="58" r="5.6" fill="#ffad9e" stroke="none"/><circle cx="77" cy="58" r="5.6" fill="#ffad9e" stroke="none"/>
+  <circle cx="48" cy="52" r="3.6" fill="${LINE}" stroke="none"/><circle cx="70" cy="52" r="3.6" fill="${LINE}" stroke="none"/>
+  <path d="M55.4 54.4h7.2q-.4 5-3.6 5t-3.6-5Z" fill="#ff8b97" stroke-width="1.6"/>
+</g>`;
+// bilibili's 小电视, as in its [小电视_笑] sticker: a rounded set with two antennae and two feet, smiling /ω\.
+const tv = `<g fill="none" stroke="${BLUE}" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M48 32L38 21M72 32L82 21" stroke-width="7"/>
+  <circle cx="33" cy="108" r="5.5" fill="${BLUE}" stroke="none"/><circle cx="87" cy="108" r="5.5" fill="${BLUE}" stroke="none"/>
+  <rect x="14" y="35" width="92" height="69" rx="15" fill="#fff" stroke-width="7.5"/>
+  <path d="M28 66L41 56M92 66L79 56" stroke-width="5"/>
+  <path d="M47 64q-1 12 6.5 12 6.5 0 6.5-7 0 7 6.5 7 7.5 0 6.5-12" stroke-width="5"/>
+</g>`;
+// OneFold: a sheet with one folded corner, and a microphone on its stand.
+const fold = `<g>
+  <path d="M18 18H76L96 38V104H18Z" fill="#fffaf0" stroke="${FOLD.C}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M76 18V38H96" fill="${FOLD.P}" stroke="${FOLD.C}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M32 46h34M32 58h44M32 70h26" stroke="${FOLD.L}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84 70v34M74 108h20" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+  <rect x="76" y="48" width="16" height="26" rx="8" fill="${INK}"/><path d="M80 56h8M80 62h8" stroke="#6b7672" stroke-width="2"/>
+</g>`;
+export const icons = { rednote: potato, bilibili: tv, onefold: fold };
+const icon = (art, x, y, size) => `<g transform="translate(${x} ${y}) scale(${size / 120})">${art}</g>`;
+
+// RedNote: Captain Sweet Potato beside a stack of note cards; hearts float up from the likes.
+export const feed = `<svg class="banner" viewBox="0 0 280 150" aria-hidden="true">
+  ${[[6, 34, -7, RED.P], [72, 22, 4, "#f6d0a8"]]
+    .map(([x, y, r, f]) => `<g transform="rotate(${r} ${x + 36} ${y + 50})"><rect x="${x}" y="${y}" width="72" height="96" rx="9" fill="#fff" stroke="${RED.L}"/><rect x="${x + 6}" y="${y + 6}" width="60" height="52" rx="6" fill="${f}"/><path d="M${x + 9} ${y + 70}h46M${x + 9} ${y + 79}h30" stroke="${RED.L}" stroke-width="4" stroke-linecap="round"/><path d="${heart(x + 58, y + 90, 4)}" fill="${RED.C}"/></g>`)
     .join("")}
-  ${[[150, 0], [66, 1], [236, 2], [112, 3]].map(([x, i]) => `<path class="float" style="--i:${i}" d="${heart(x, 132, 7)}" fill="${C}"/>`).join("")}
+  ${icon(potato, 150, 12, 130)}
+  ${[[110, 0], [52, 1], [252, 2], [142, 3]].map(([x, i]) => `<path class="float" style="--i:${i}" d="${heart(x, 146, 7)}" fill="${RED.C}"/>`).join("")}
 </svg>`;
 
-// bilibili: a player with comments scrolling across the picture.
-export const player = `<svg class="banner" viewBox="0 0 280 136" aria-hidden="true">
-  <defs><clipPath id="player-screen"><rect x="18" y="14" width="244" height="86" rx="8"/></clipPath></defs>
-  <rect x="10" y="6" width="260" height="124" rx="14" fill="${INK}"/>
-  <rect x="18" y="14" width="244" height="86" rx="8" fill="#f6c98e"/>
-  <g clip-path="url(#player-screen)"><circle cx="208" cy="40" r="12" fill="#fff3d6"/><path d="M18 84Q70 46 112 72T196 62T262 70V100H18Z" fill="${R}"/><path d="M18 92Q90 66 150 86T262 84V100H18Z" fill="${C}"/></g>
-  <circle cx="140" cy="57" r="17" fill="#23302d" opacity=".55"/><path d="M134 48v18l15-9Z" fill="#fff"/>
-  <g clip-path="url(#player-screen)">${[[20, 60, "#fff", 196], [34, 44, D, 70], [48, 72, "#fff", 150], [62, 52, D, 40], [78, 40, "#fff", 120], [26, 50, D, 110]]
-    .map(([y, w, f, x], i) => `<rect class="comment" style="--i:${i};--x:${x}px" x="262" y="${y}" width="${w}" height="9" rx="4.5" fill="${f}" opacity=".9"/>`)
+// bilibili: the little TV, with comments scrolling past on the right.
+export const player = `<svg class="banner" viewBox="0 0 280 150" aria-hidden="true">
+  <defs><clipPath id="comment-lane"><rect x="120" y="10" width="160" height="130"/></clipPath></defs>
+  <g clip-path="url(#comment-lane)">${[[26, 60, BILI.C, 196], [48, 44, BLUE, 70], [74, 72, BILI.P, 150], [98, 52, BILI.R, 40], [120, 40, BILI.C, 120]]
+    .map(([y, w, f, x], i) => `<rect class="comment" style="--i:${i};--x:${x}px" x="280" y="${y}" width="${w}" height="12" rx="6" fill="${f}"/>`)
     .join("")}</g>
-  <rect x="18" y="112" width="244" height="5" rx="2.5" fill="#56645f"/>
-  <rect class="progress" x="18" y="112" width="244" height="5" rx="2.5" fill="${C}"/>
+  ${icon(tv, 6, 10, 134)}
 </svg>`;
 
-// One drawing per lesson.
-export const draw = {
+// OneFold: the folded sheet and microphone under a warm spotlight.
+export const stage = `<svg class="banner" viewBox="0 0 280 150" aria-hidden="true">
+  <path d="M140 0L70 146H210Z" fill="${FOLD.P}" opacity=".45"/>
+  <ellipse cx="140" cy="140" rx="86" ry="8" fill="${FOLD.P}"/>
+  ${icon(fold, 76, 8, 132)}
+</svg>`;
+
+// One drawing per lesson, in the colours of its stop.
+export const art = ({ C, D, T, P, R, L }) => {
+  const arrow = (x, y) => `<path d="M${x - 7} ${y - 6}l7 6-7 6" fill="none" stroke="${C}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return {
   pool: (t) => `<svg viewBox="0 0 320 210">
   <rect x="21" y="58" width="46" height="60" rx="8" fill="${P}" transform="rotate(-9 44 88)"/>
   <rect x="34" y="54" width="46" height="60" rx="8" fill="${R}" transform="rotate(-2 57 84)"/>
@@ -146,14 +181,17 @@ export const draw = {
   <rect x="${t.key + 131}" y="205" width="10" height="10" rx="2" fill="${G}"/><text x="${t.key + 147}" y="214.5" class="la">${t.unis}</text>
 </svg>`;
   },
+  };
 };
+export const red = art(RED),
+  bili = art(BILI);
 
 export const lesson = (n, art, title, body, take) =>
   `<article class="lesson" data-reveal><figure class="lesson-art" aria-hidden="true">${art}</figure><div><b class="num">${two(n)}</b><h4>${title}</h4><p>${body}</p><blockquote>${take}</blockquote></div></article>`;
 
 // OneFold's 61 members by role, as seats in a small house: each role fills one wedge.
 export const roles = [22, 13, 8, 5, 4, 4, 3, 2];
-const roleColors = [C, G, "#2f8f8a", "#4a5bb5", "#8a4f8f", "#6a9b4b", "#e27a9a", "#8c7a6b"];
+const roleColors = [FOLD.C, "#d0583f", "#2f8f8a", "#4a5bb5", "#8a4f8f", "#6a9b4b", "#e27a9a", "#8c7a6b"];
 const seatList = [9, 11, 13, 13, 15]
   .flatMap((n, r) =>
     Array.from({ length: n }, (_, k) => {
@@ -165,7 +203,7 @@ const seatList = [9, 11, 13, 13, 15]
   .sort((p, q) => q[2] - p[2]);
 const seatColors = roles.flatMap((n, i) => Array(n).fill(roleColors[i]));
 export const seats = `<svg class="seats" viewBox="0 0 400 208" aria-hidden="true">
-  <path d="M146 4h108l-8 22h-92Z" fill="${D}"/><path d="M200 8v12M195 20h10" stroke="#ffe7b8" stroke-width="2" stroke-linecap="round"/><circle cx="200" cy="8" r="3" fill="#ffe7b8"/>
+  <path d="M146 4h108l-8 22h-92Z" fill="${FOLD.D}"/><path d="M200 8v12M195 20h10" stroke="#ffe7b8" stroke-width="2" stroke-linecap="round"/><circle cx="200" cy="8" r="3" fill="#ffe7b8"/>
   ${seatList.map(([x, y], i) => `<circle class="seat" style="--i:${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.5" fill="${seatColors[i]}"/>`).join("")}
 </svg>`;
 export const roster = (names) =>
@@ -184,6 +222,13 @@ export const showStrip = (t) => `
     </article>
   </div>`;
 
+// The three stops on the cover, each a card in its own colour with its mascot.
+const stops = { rednote: RED.C, bilibili: BILI.C, onefold: FOLD.C };
+export const bill = (cards) =>
+  `<div class="bill">${cards
+    .map(([id, name, role, focus], i) => `<button data-goto="${id}" style="--bc:${stops[id]}"><svg class="bill-icon" viewBox="0 0 120 120" aria-hidden="true">${icons[id]}</svg><b>${two(i + 1)}</b><strong>${name}</strong><span>${role.replace(" · ", "<br>")}</span><em>${focus}</em></button>`)
+    .join("")}</div>`;
+
 export const tabs = [
   ["rednote", "小红书"],
   ["bilibili", "哔哩哔哩"],
@@ -191,16 +236,15 @@ export const tabs = [
 ];
 
 export const html = `
-<header class="cover cover-stage">
-  <div class="valance" aria-hidden="true">${"<i></i>".repeat(12)}</div>
-  <p class="kicker">Internships & Start-up</p>
-  <h2>两段实习，一次创业，在真实业务里学做判断。</h2>
-  <p class="lede">在小红书和哔哩哔哩，我做内容投放和活动运营，学会用数据比较方案，也学会为流程准备应急方案；在一折，我和朋友把“请不同专业的人讲脱口秀”的想法，从高校免费试演做成了一家公司。</p>
-  <div class="bill">
-    <button data-goto="rednote"><b>01</b><strong>小红书</strong><span>运动户外组<br>产品运营实习</span></button>
-    <button data-goto="bilibili"><b>02</b><strong>哔哩哔哩</strong><span>大会员中心<br>产品运营实习</span></button>
-    <button data-goto="onefold"><b>03</b><strong>一折</strong><span>知识型脱口秀<br>联合创始人之一</span></button>
-  </div>
+<header class="cover cover-practice">
+  <p class="kicker">Content Operations & Entrepreneurship</p>
+  <h2>从内容分发到商业实践，用数据优化运营，让创意落地。</h2>
+  <p class="lede">在小红书，我围绕奥运专题优化内容分发、搭建活动履约流程；在哔哩哔哩，我结合用户画像与投放反馈，优化内容推荐与流量配置；在一折，我与伙伴探索知识型脱口秀，推动演出从校园试演走向商业化。这些经历让我积累了内容策略、数据分析、流程设计与项目推进能力。</p>
+  ${bill([
+    ["rednote", "小红书", "运动户外组 · 产品运营实习", "内容分发优化与活动流程搭建"],
+    ["bilibili", "哔哩哔哩", "大会员中心 · 产品运营实习", "用户画像分析与流量配置优化"],
+    ["onefold", "一折", "知识型脱口秀 · 联合创始人之一", "内容产品探索与商业演出落地"],
+  ])}
 </header>
 
 <section id="rednote" class="sec">
@@ -211,9 +255,9 @@ export const html = `
     <figure class="plat-art">${feed}</figure>
   </div>
   <div class="lessons">
-    ${lesson(1, draw.pool({ notes: "核心笔记", steps: ["小范围", "灰度", "全量"], ctr: "CTR +17%" }), "冷启动先集中，再逐步放量。", "奥运期间，我每天评估 3000 多篇相关笔记，结合互动数据与用户画像，挑选进入推荐池的内容。初期先把核心笔记集中投放，让曝光尽快起来，带动更多用户参与二次创作；WowCard 的创意则按小范围试验、灰度测试、全量上线的顺序迭代，CTR 平均环比提升 17%。", "先让少量好内容跑起来，再按数据决定放大什么。")}
-    ${lesson(2, draw.prizes({ fields: ["用户信息", "SKU", "物流"], delay: "供应延迟", plan: "备用方案", stat: "每周 10w+ 份 · 准确率 >99%" }), "流程要标准，也要留出应急方案。", "活动用奥运集卡和奖品吸引用户持续参与。奖品种类多、中奖人数大，人工核对又慢又容易出错。我搭建了奖品发放的后台流程，对中奖用户信息、品牌 SKU、物流状态逐项校验并随时更新，每周支持 10 万多份奖品履约，准确率超过 99%。中途一批奖品供应延迟，我联系供应商协调，同时临时调整奖励方案，履约顺利完成。", "标准流程保证日常不出错，应急方案保证出了意外也能兑现承诺。")}
-    ${lesson(3, draw.risks({ title: "风险评估", done: ["活动流程", "奖品供应"], miss: ["现场突发", "用户情绪", "圈层敏感度"], next: "下次提前加上", add: ["法务", "公关", "舆情监控"] }), "风险评估不能只看执行环节。", "项目中的一场线下活动，进行中出现了负面舆情。团队及时补救，但活动本身还是受到了影响。复盘时我发现，前期评估只覆盖了活动流程和奖品供应，没有考虑现场突发情况、用户情绪和不同圈层的敏感点。如果再做一次，我会在策划阶段就请法务和公关团队参与，建立舆情监控，并准备几套回应方案。", "数据和执行之外，还要提前判断用户会有什么感受。")}
+    ${lesson(1, red.pool({ notes: "核心笔记", steps: ["小范围", "灰度", "全量"], ctr: "CTR +17%" }), "冷启动先集中，再逐步放量。", "奥运期间，我每天评估 3000 多篇相关笔记，结合互动数据与用户画像，挑选进入推荐池的内容。初期先把核心笔记集中投放，让曝光尽快起来，带动更多用户参与二次创作；WowCard 的创意则按小范围试验、灰度测试、全量上线的顺序迭代，CTR 平均环比提升 17%。", "先让少量好内容跑起来，再按数据决定放大什么。")}
+    ${lesson(2, red.prizes({ fields: ["用户信息", "SKU", "物流"], delay: "供应延迟", plan: "备用方案", stat: "每周 10w+ 份 · 准确率 >99%" }), "流程要标准，也要留出应急方案。", "活动用奥运集卡和奖品吸引用户持续参与。奖品种类多、中奖人数大，人工核对又慢又容易出错。我搭建了奖品发放的后台流程，对中奖用户信息、品牌 SKU、物流状态逐项校验并随时更新，每周支持 10 万多份奖品履约，准确率超过 99%。中途一批奖品供应延迟，我联系供应商协调，同时临时调整奖励方案，履约顺利完成。", "标准流程保证日常不出错，应急方案保证出了意外也能兑现承诺。")}
+    ${lesson(3, red.risks({ title: "风险评估", done: ["活动流程", "奖品供应"], miss: ["现场突发", "用户情绪", "圈层敏感度"], next: "下次提前加上", add: ["法务", "公关", "舆情监控"] }), "风险评估不能只看执行环节。", "项目中的一场线下活动，进行中出现了负面舆情。团队及时补救，但活动本身还是受到了影响。复盘时我发现，前期评估只覆盖了活动流程和奖品供应，没有考虑现场突发情况、用户情绪和不同圈层的敏感点。如果再做一次，我会在策划阶段就请法务和公关团队参与，建立舆情监控，并准备几套回应方案。", "数据和执行之外，还要提前判断用户会有什么感受。")}
   </div>
 </section>
 
@@ -225,16 +269,19 @@ export const html = `
     <figure class="plat-art">${player}</figure>
   </div>
   <div class="lessons">
-    ${lesson(1, draw.weekly({ title: "每周平均 CTR", mine: "我负责的物料", avg: "品类均值", swap: "替换" }), "把“哪个素材更好”，变成每周固定的比较。", "我负责《凡人修仙传》等 21 部剧集的首页推荐素材。每个分发周结束后，我按 CTR、主动 ECPM、主动 GMV 汇总各品类表现最好和最差的物料，对比它们的封面、首帧与文案，替换表现落后的素材，再把有效的做法整理成模板。所负责物料的每周平均 CTR 达到 5.4%，品类均值为 2.2%；配合预算管理与人群定向，月度投放 ROI 整体提高 7%。", "素材、人群与算法一起优化，效果才会叠加。")}
-    ${lesson(2, draw.beats({ beat: "节拍", types: ["高燃打斗", "人物成长"], ai: "AI 识别与拼接" }), "先把剪辑判断写成结构，AI 才接得住。", "团队希望用 AI 加人工的方式批量生产剧集混剪。我向算法团队提交了可行性方案：按高燃打斗、人物成长等混剪类型，以每周更新的剧集为单位，写出节拍表和结构化脚本，标明每段放什么镜头、节奏如何推进，作为 AI 识别和拼接的依据，让自动成片更可控。", "AI 能接手的，是已经被讲清楚的判断。")}
-    ${lesson(3, draw.path({ steps: ["混剪", "陪看", "互动"], ups: "10 位 UP 主", unis: "6 所高校", key: 58 }), "把一场晚会拆成三段，让观众一步步参与。", "在《永远22！2024 bilibili 毕业歌会》中，我跟进五周年混剪策划和陪看活动策划，联系了 10 位 UP 主和 6 所高校。活动按混剪、陪看、互动三段设计参与路径，每段都有自己的目标和指标，如点击率、互动率和直播观看时长；直播也从官方单一入口，扩展为 UP 主和高校直播间同步陪看。", "从被动观看到主动参与，每一步都要有入口，也要能衡量。")}
+    ${lesson(1, bili.weekly({ title: "每周平均 CTR", mine: "我负责的物料", avg: "品类均值", swap: "替换" }), "把“哪个素材更好”，变成每周固定的比较。", "我负责《凡人修仙传》等 21 部剧集的首页推荐素材。每个分发周结束后，我按 CTR、主动 ECPM、主动 GMV 汇总各品类表现最好和最差的物料，对比它们的封面、首帧与文案，替换表现落后的素材，再把有效的做法整理成模板。所负责物料的每周平均 CTR 达到 5.4%，品类均值为 2.2%；配合预算管理与人群定向，月度投放 ROI 整体提高 7%。", "素材、人群与算法一起优化，效果才会叠加。")}
+    ${lesson(2, bili.beats({ beat: "节拍", types: ["高燃打斗", "人物成长"], ai: "AI 识别与拼接" }), "先把剪辑判断写成结构，AI 才接得住。", "团队希望用 AI 加人工的方式批量生产剧集混剪。我向算法团队提交了可行性方案：按高燃打斗、人物成长等混剪类型，以每周更新的剧集为单位，写出节拍表和结构化脚本，标明每段放什么镜头、节奏如何推进，作为 AI 识别和拼接的依据，让自动成片更可控。", "AI 能接手的，是已经被讲清楚的判断。")}
+    ${lesson(3, bili.path({ steps: ["混剪", "陪看", "互动"], ups: "10 位 UP 主", unis: "6 所高校", key: 58 }), "把一场晚会拆成三段，让观众一步步参与。", "在《永远22！2024 bilibili 毕业歌会》中，我跟进五周年混剪策划和陪看活动策划，联系了 10 位 UP 主和 6 所高校。活动按混剪、陪看、互动三段设计参与路径，每段都有自己的目标和指标，如点击率、互动率和直播观看时长；直播也从官方单一入口，扩展为 UP 主和高校直播间同步陪看。", "从被动观看到主动参与，每一步都要有入口，也要能衡量。")}
   </div>
 </section>
 
 <section id="onefold" class="sec sec-onefold">
-  <p class="kicker">Start-up / OneFold</p>
-  <h3 class="big">一折：请不同专业的人，讲自己专业里的事。</h3>
-  <p class="lede">我是一折文化工作室的联合创始人之一，负责商业分析，也上台讲经济和管理话题。</p>
+  <div class="plat-head">
+    <div><p class="kicker">Start-up / OneFold</p>
+    <h3 class="big">一折：请不同专业的人，讲自己专业里的事。</h3>
+    <p class="lede">我是一折文化工作室的联合创始人之一，负责商业分析，也上台讲经济和管理话题。</p></div>
+    <figure class="plat-art">${stage}</figure>
+  </div>
   <ol class="steps">
     <li><b>想法</b><span>国内脱口秀越来越偏重娱乐和商业。李诞说过，每个人都可以讲五分钟脱口秀；我们想让大学生的五分钟既好笑、又有内容。观众越来越看重个性化的体验，也愿意为知识付费，于是我们请不同专业的人上台，讲自己专业里的事。</span></li>
     <li><b>免费试演</b><span>高校里各个专业的同学都有，演员不难找。我们先在华中地区的多所高校做免费试演，观众反响热烈。</span></li>

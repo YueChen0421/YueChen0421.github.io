@@ -48,7 +48,11 @@
 .reader[data-camp="ai"] { --c: #2fa37c; --c-deep: #0e5f4b; --c-tint: #e2f4ea; --paper: #f7fbf6; }
 .reader[data-camp="expression"] { --c: #8a4f8f; --c-deep: #5d2d63; --c-tint: #f3e6f1; --paper: #fdf8f6; }
 .reader[data-camp="global"] { --c: #2f6fc4; --c-deep: #16407f; --c-tint: #e4effb; --paper: #f7fafe; }
-.reader[data-camp="practice"] { --c: #c8414b; --c-deep: #8e2330; --c-tint: #fbe5e1; --paper: #fffaf6; }
+.reader[data-camp="practice"] { --c: #c7921f; --c-deep: #7d5a12; --c-tint: #f8efd9; --paper: #fffcf7; }
+/* Each stop in the practice camp keeps its own colours. */
+#rednote { --c: #ff2442; --c-deep: #c41230; --c-tint: #ffeef0; }
+#bilibili { --c: #f25d8e; --c-deep: #0a78b0; --c-tint: #eaf6fd; }
+#onefold { --c: #e39a2d; --c-deep: #8a5a12; --c-tint: #fdf3e0; }
 .reader[data-camp="about"] { --c: #c96f3c; --c-deep: #8c431c; --c-tint: #fbeadd; }
 
 .reader-bar {
@@ -968,23 +972,20 @@
 }
 
 /* ---------- Internships & start-up ---------- */
-.cover-stage { padding-top: 128px; padding-bottom: 0; background: radial-gradient(52% 70% at 50% -6%, #ffe2a8 0%, #f3a76a55 38%, #0000 70%), linear-gradient(#6b1a27, #3f0e18); color: #fff4ea; }
-.cover-stage::before, .cover-stage::after { content: ""; position: absolute; top: 0; bottom: 96px; width: clamp(18px, 6cqw, 44px); background: repeating-linear-gradient(90deg, #a92a38 0 9px, #c8414b 9px 16px, #8e2330 16px 22px); box-shadow: 0 0 24px #0006; }
-.cover-stage::before { left: 0; border-radius: 0 0 60% 0; }
-.cover-stage::after { right: 0; border-radius: 0 0 0 60%; }
-.cover-stage > * { position: relative; z-index: 1; }
-.cover-stage .kicker { color: #ffcf73; }
-.cover-stage .lede { color: #f3d3cb; }
-.valance { position: absolute !important; left: -10px; right: -10px; top: -8px; display: flex; filter: drop-shadow(0 10px 14px #0005); z-index: 2 !important; }
-.valance i { flex: 1; height: 70px; border-radius: 0 0 50% 50% / 0 0 30px 30px; background: linear-gradient(#a92a38, #c8414b 70%, #e0a24a 70% 76%, #c8414b 76%); }
-.bill { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 30px calc(clamp(22px, 6cqw, 56px) * -1) 0; padding: 0 clamp(22px, 6cqw, 56px) 28px; }
-.bill::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 62px; background: linear-gradient(#e3b07a 0 6px, #a8643c 6px 10px, #7c4426 10px); }
-.bill button { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 2px 10px; padding: 16px 18px 18px; border-radius: 10px; background: #fff6e6; color: var(--ink); text-align: left; box-shadow: 0 14px 26px #2a050d55; -webkit-mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
-.bill button:hover { transform: translateY(-8px); }
-.bill b { grid-row: span 2; font: 700 22px/1 var(--serif); color: var(--c); }
-.bill strong { font: 700 20px/1.3 var(--serif); }
-/* Team and role are authored as two lines; each stays on its line at every width. */
-.bill span { font-size: 13px; line-height: 1.55; color: var(--soft); text-align: left; white-space: nowrap; }
+.cover-practice { padding-top: 128px; background: linear-gradient(180deg, #fffcf7 0%, #f8f1e6 100%); }
+.cover-practice .kicker { color: #8a7a62; }
+.bill { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+.bill button { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 24px 20px 20px; border-radius: 18px; background: #fff; color: var(--ink); text-align: left; box-shadow: 0 1px 0 #23302d10, 0 14px 30px #4a3a2014; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.bill button::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--bc); }
+.bill button:hover { transform: translateY(-4px); box-shadow: 0 1px 0 #23302d10, 0 20px 36px #4a3a201f; }
+.bill-icon { position: absolute; right: 14px; top: 16px; width: 52px; height: 52px; }
+.bill b { font: 700 15px/1 var(--serif); letter-spacing: 0.04em; color: var(--bc); }
+.bill strong { margin-top: 6px; padding-right: 54px; font: 700 21px/1.3 var(--serif); }
+.bill button > span { font-size: 13px; line-height: 1.6; color: var(--soft); }
+/* English role lines run longer; a little less padding keeps each on one line in a three-up row. */
+:lang(en) .bill button { padding-inline: 16px; }
+:lang(en) .bill button > span { font-size: 12px; }
+.bill em { margin-top: 10px; padding-top: 10px; border-top: 1px solid #23302d14; align-self: stretch; font-style: normal; font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--ink); text-wrap: balance; }
 
 .plat-head { display: grid; grid-template-columns: 1fr minmax(0, 260px); gap: clamp(18px, 4cqw, 36px); align-items: center; }
 .plat-head .big { margin-bottom: 12px; }
@@ -999,7 +1000,7 @@
 
 .lessons { display: grid; gap: 32px; margin-top: 36px; }
 /* The drawing column never drops under 270px, so drawing labels stay at 11px or more. */
-.lesson { display: grid; grid-template-columns: max(45%, 270px) minmax(0, 1fr); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 #23302d14, 0 18px 40px #8e233014; }
+.lesson { display: grid; grid-template-columns: max(45%, 270px) minmax(0, 1fr); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 #23302d14, 0 18px 40px #23302d12; }
 .lesson-art { display: grid; place-items: center; margin: 0; padding: 18px 12px; background: var(--c-tint); }
 .lesson-art svg { width: 100%; max-width: 360px; height: auto; overflow: visible; }
 .lesson > div { display: flex; flex-direction: column; padding: 34px clamp(22px, 4.4cqw, 42px) 32px; }
@@ -1047,31 +1048,25 @@
 .partners li { padding: 7px 14px; border-radius: 99px; border: 1.5px solid var(--c); font-size: 14px; line-height: 1.4; color: var(--c-deep); white-space: nowrap; }
 .sec-onefold .reels { margin-top: clamp(40px, 6cqw, 54px); }
 .shows header { grid-template-columns: 1fr auto; }
-.shows .strip figure { background: #f1d9d6; box-shadow: 0 12px 24px -8px #3f0e183d; }
+.shows .strip figure { background: #f3e6cf; box-shadow: 0 12px 24px -8px #4a3a203d; }
 .sec-carry { background: var(--c-tint); }
 /* typeset.js wraps a block's last characters in span.nw; inside a work row that span must keep the type of its title or link line. */
 .sec-carry .workrow .nw { font-size: inherit; line-height: inherit; color: inherit; }
 
+/* "Premium Membership Center" needs one line: English cards stack once three no longer fit it. */
+@container reader (max-width: 720px) {
+  :lang(en) .bill { grid-template-columns: 1fr; gap: 10px; }
+  :lang(en) .bill-icon { width: 46px; height: 46px; top: 18px; }
+}
+
 @container reader (max-width: 620px) {
   .bill { grid-template-columns: 1fr; gap: 10px; }
-  .bill button { grid-template-columns: 34px 1fr; padding: 14px 18px; }
+  .bill-icon { width: 46px; height: 46px; top: 18px; }
   .plat-head { grid-template-columns: 1fr; }
   .plat-art { max-width: 280px; }
   .lesson { grid-template-columns: 1fr; }
   .lesson-art { padding: 20px 16px; }
   .troupe { grid-template-columns: 1fr; padding: 20px 16px; }
-}
-/* English ticket lines are wider than the column beside the number. Three-up, they run the full ticket width under the name;
-   in a narrower panel the tickets stack, with the two lines in the right half while there is room. */
-@container reader (width > 755px) {
-  :lang(en) .bill button { padding-inline: 14px; }
-  :lang(en) .bill b { grid-row: auto; }
-  :lang(en) .bill span { grid-column: 1 / -1; margin-top: 6px; }
-}
-@container reader (width > 620px) and (width <= 755px) {
-  :lang(en) .bill { grid-template-columns: 1fr; gap: 10px; }
-  :lang(en) .bill button { grid-template-columns: 34px 1fr 1fr; align-items: center; padding: 14px 18px; }
-  :lang(en) .bill b { grid-row: auto; }
 }
 /* English roster rows and counter labels are longer: where two columns cannot hold them, the roster runs in one column
    and each counter puts its number and label on one row. */
@@ -1089,7 +1084,7 @@
 }
 /* On the narrowest phones the cover headline and the lesson titles step down so each phrase and its closing mark share a line. */
 @container reader (max-width: 340px) {
-  :lang(zh) .cover-stage h2 { font-size: 24px; }
+  :lang(zh) .cover-practice h2 { font-size: 24px; }
   :lang(zh) .lesson h4 { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {

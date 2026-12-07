@@ -12,7 +12,7 @@ export const categories = [
   { id: "ai", name: en ? "AI Workflows" : "AI 工作流", short: en ? "AI Workshop" : "AI 工坊", position: [6.8, 4], arrival: [5.2, 5.6], color: "#2fa37c" },
   { id: "expression", name: en ? "Writing & Photos" : "文字与影像", short: en ? "Content Creation Cabin" : "内容创作小屋", position: [6.8, -4], arrival: [5.3, -2.4], color: "#8a4f8f" },
   { id: "global", name: en ? "Global View" : "全球视角", short: en ? "Lookout" : "瞭望台", position: [0, -7.9], arrival: [0, -5.8], color: "#2f6fc4" },
-  { id: "practice", name: en ? "Internships & Start-up" : "实习与创业", short: en ? "Practice Hall" : "商业实践馆", position: [-6.8, -4], arrival: [-5.3, -2.4], color: "#c8414b" },
+  { id: "practice", name: en ? "Internships & Start-up" : "实习与创业", short: en ? "Practice Hall" : "商业实践馆", position: [-6.8, -4], arrival: [-5.3, -2.4], color: "#c7921f" },
 ];
 
 export const themes = {
