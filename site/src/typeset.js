@@ -31,6 +31,7 @@ function glueTail(el) {
   let cut = text.length - 5;
   while (cut > 0 && /[A-Za-z0-9.%⁠ ]/.test(text[cut - 1]) && /[A-Za-z0-9.%⁠ ]/.test(text[cut])) cut--;
   if (cut <= 0) return;
+  node.data = text;
   const tail = node.splitText(cut),
     span = document.createElement("span");
   span.className = "nw";
