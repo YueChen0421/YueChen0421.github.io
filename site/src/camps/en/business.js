@@ -66,7 +66,7 @@ export const html = `
         ${rounds}
         <div class="rounds-cap"><p><small>Grape</small><b>Diagnose</b>One burst<br>thin follow-up</p><p><small>Fruit &amp; Veg</small><b>Iterate</b>Feedback refines<br>each brief</p><p><small>Coconut latte</small><b>Compare</b>Run both<br>boost the winner</p></div>
       </div>
-      <h4><b>04</b>Over three launches, building a <span class="nw">two-brief</span> testing method.</h4>
+      <h4><b>04</b>Over three&nbsp;launches, building a&nbsp;<span class="nw">two-brief</span> testing&nbsp;method.</h4>
       <p>Grape revealed a publishing-rhythm problem. For the fruit-and-vegetable drink, I used two waves of creators and two versions of the brief, refining the second from the first wave's feedback. For the Coconut Ice Cream Latte, I ran both briefs at the same time to remove timing differences, then boosted whichever performed better. Each review became a concrete testing and placement plan for the next round.</p>
       <blockquote>From finding the problem to waves to side-by-side tests, each launch moved the method forward.</blockquote>
     </article>

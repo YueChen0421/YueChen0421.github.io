@@ -19,7 +19,8 @@ function lastText(el) {
   return last;
 }
 
-// Chinese: the last four characters and the closing mark share a line. English: the last two words do.
+// Chinese: the last three characters and the closing marks share a line. English: the last two words do.
+// A longer tail empties the line above, and justification then pulls that line apart.
 function glueTail(el) {
   const node = lastText(el);
   if (!node || node.parentElement.closest("svg, .nw")) return;
@@ -28,7 +29,9 @@ function glueTail(el) {
     return;
   }
   const text = node.data.trimEnd();
-  let cut = text.length - 5;
+  let cut = text.length;
+  while (cut > 0 && /[。，、；：！？”’）》」』…]/.test(text[cut - 1])) cut--;
+  cut -= 3;
   while (cut > 0 && /[A-Za-z0-9.%⁠ ]/.test(text[cut - 1]) && /[A-Za-z0-9.%⁠ ]/.test(text[cut])) cut--;
   if (cut <= 0) return;
   node.data = text;

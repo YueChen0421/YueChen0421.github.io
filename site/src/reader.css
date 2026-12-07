@@ -190,6 +190,8 @@
 /* Longer English step titles stay clear of the step number. */
 :lang(en) .steps b { padding-right: 24px; }
 .steps span { font-size: 14px; line-height: 1.75; color: var(--soft); }
+/* Narrow columns stay ragged: justifying a short line pulls its characters apart. */
+:lang(zh) .steps li, :lang(zh) .t-have p { text-align: start; }
 .fold { border-top: 1px solid var(--hair); }
 .fold summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 17px 2px; cursor: pointer; list-style: none; font-size: 15px; font-weight: 600; }
 .fold summary::-webkit-details-marker { display: none; }
@@ -201,6 +203,7 @@
 .skills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 22px; border-top: 1px solid var(--hair); }
 .skills span { padding: 6px 14px; border-radius: 99px; background: var(--c-tint); color: var(--c-deep); font-size: 13px; line-height: 1.5; }
 .skills i { font-style: normal; color: var(--c); font-size: 13px; }
+.skills em { display: inline-flex; align-items: center; gap: 10px; font-style: normal; }
 .skills b { font-size: 13px; font-weight: 600; color: var(--soft); margin-right: 4px; }
 .src-note { margin: 4px 0 18px; padding-left: 12px; border-left: 2px solid var(--c-tint); font-size: 13px !important; line-height: 1.7 !important; color: #7c8682 !important; max-width: 46em; }
 .verdict small { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: #8a6a1f; }
@@ -777,6 +780,7 @@
 .cover-about { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(22px, 5cqw, 44px); align-items: center; padding-top: 80px; background: linear-gradient(160deg, #fff1df, #f9dcc0); }
 .cover-about figure { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 22px 50px #7a3d1533; }
 .cover-about img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+:lang(zh) .cover-about figcaption { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .cover-about figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 18px 16px; font-size: 13px; line-height: 1.7; color: #fff; background: linear-gradient(#0000, #1c120bb3); }
 .cover-about h2 small { display: block; font-size: max(13px, 0.36em); color: var(--c-deep); margin-top: 6px; }
 /* Role line under the name. */
@@ -883,7 +887,9 @@
     from { transform: translateY(60px); opacity: 0; }
   }
   .reader-bar { top: 12px; left: 12px; right: 12px; }
-  .reader-tabs button { padding: 8px 13px; }
+  .reader-tabs { max-width: calc(100% - 48px); }
+  .reader-tabs button { padding: 8px 9px; }
+  :lang(en) .reader-tabs button { padding-inline: 7px; font-size: 12px; }
   .reader-close { width: 40px; height: 40px; }
   .cover { padding-top: 84px; }
   .cover-tea { padding-top: 118px; }
@@ -950,6 +956,8 @@
 .report-tip i { display: block; height: 6px; border-radius: 4px; background: #e8c3a8; margin-top: 6px; }
 .report-tip i:last-child { width: 62%; }
 @container reader (max-width: 620px) {
+  :lang(zh) .steps li { text-align: justify; }
+  .skills i { display: none; }
   .ctx, .steps.n4, .watch, .loop { grid-template-columns: 1fr; }
   .watch { padding: 22px 18px; gap: 22px; }
   .outcome { grid-template-columns: 1fr; gap: 6px; padding: 18px; }
@@ -1088,4 +1096,8 @@
   .rise, .grow, .seat { transform: none; }
   .link { stroke-dashoffset: 0; }
   .float, .comment, .progress, .gap, .playhead { animation: none; }
+}
+@media (max-width: 380px) {
+  .reader-tabs button { padding-inline: 7px; }
+  :lang(en) .reader-tabs button { padding-inline: 4px; }
 }

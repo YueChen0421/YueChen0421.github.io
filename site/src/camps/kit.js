@@ -69,7 +69,7 @@ export const outcome = (text) =>
 export const note = (text) => `<p class="src-note">${text}</p>`;
 
 export const tags = (items) =>
-  `<p class="skills"><b>${L.skills}</b>${items.map((t) => `<span>${t}</span>`).join("<i>×</i>")}</p>`;
+  `<p class="skills"><b>${L.skills}</b>${items.map((t, i) => (i ? `<em><i>×</i><span>${t}</span></em>` : `<span>${t}</span>`)).join("")}</p>`;
 
 // Numbers count up once when they scroll into view.
 export const count = (to, decimals = 0) =>

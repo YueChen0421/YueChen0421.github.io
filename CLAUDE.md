@@ -30,7 +30,7 @@ This repository and everything in it is public, and GitHub Pages also serves eve
 - The writing section stays de-identified: no links to her social accounts and no account names. Each note is shown by its category, with what the note did right to earn its likes (timing, cover, structure, resonance), not a summary of what it says.
 - The internship camp shows what each internship taught, not a task list. Facts and figures come from the résumé; the lessons come from her own reflection notes. The RedNote event that drew a public backlash is told without names or event details.
 - Cases are lightly anonymised. Keep product names, prices and résumé figures. Leave out inventories, day thresholds, dates and repurchase rates, and her working notes (候选, 后续接入, 面试可说).
-- No real branded product photos: draw the products. Never draw a company's mascot or logo (for example bilibili's 小电视 or RedNote's 小红薯); use an original motif instead. Photos enter the public git history, so check them before committing.
+- No real branded product photos: draw the products. The internship camp may show the two platforms' mascots (bilibili's 小电视, RedNote's 红薯队长), drawn by hand in the site's own style rather than copied from official image files. Company logos are still not drawn. Photos enter the public git history, so check them before committing.
 - English names: 小红书 = RedNote, 哔哩哔哩 = bilibili, 人类观察员 = "Why You Feel" (keep the Chinese name). The English copy is a translation of the Chinese; keep the two in step.
 
 ## Layout checks
@@ -50,7 +50,7 @@ Look for:
 - **Clipped text.** Check the fixed-height chart boxes (`.vis`, 206 px) and other `overflow: hidden` containers.
 - **Overlap and scrolling.** Text overlapping text, and horizontal page scroll.
 - **Lone last lines.** No Chinese block may end on a line holding a single character. `body { text-wrap: pretty }` handles this. Glue a stubborn English last word with `&nbsp;`.
-- **Justified text.** Chinese running text (paragraphs, list items, the welcome story) is justified. English is ragged right: justifying it opens wide gaps. Headings and quotes use `text-wrap: balance` with start alignment; Chinese headings break at punctuation (`word-break: keep-all`), so write no `<br>` inside a heading. Labels, numbers and centred blocks keep their own alignment; a centred block's paragraphs need an explicit `text-align: center`.
+- **Justified text.** Chinese running text (paragraphs, list items, the welcome story) is justified, except in narrow columns (the multi-column step rows, the about-page cards), which stay ragged: justifying a short line pulls its characters apart. English is ragged right for the same reason. Headings and quotes use `text-wrap: balance` with start alignment; Chinese headings break at punctuation (`word-break: keep-all`), so write no `<br>` inside a heading. Labels, numbers and centred blocks keep their own alignment; a centred block's paragraphs need an explicit `text-align: center`.
 - **Line ends.** `src/typeset.js` runs on every opened page: it glues a number to its unit and keeps the last few characters of each text block on one line. Text inside a drawing is authored line by line with `<br>`.
 
 These audit hits are harmless and were already there:
