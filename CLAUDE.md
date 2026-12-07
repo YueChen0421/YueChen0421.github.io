@@ -27,7 +27,7 @@ This repository and everything in it is public, and GitHub Pages also serves eve
 - Write 古茗科技, never 古茗 alone (check with `grep -nP "古茗(?!科技)"`). English: Goodme Technology.
 - No phone number or other contact details. Never add the résumé PDFs: they carry personal data.
 - Keep `<meta name="robots" content="noindex">` on both pages.
-- The writing section stays de-identified: no links to her social accounts and no account names. Each note is shown by its category, with a summary of what the note does.
+- The writing section stays de-identified: no links to her social accounts and no account names. Each note is shown by its category, with what the note did right to earn its likes (timing, cover, structure, resonance), not a summary of what it says.
 - Cases are lightly anonymised. Keep product names, prices and résumé figures. Leave out inventories, day thresholds, dates and repurchase rates, and her working notes (候选, 后续接入, 面试可说).
 - No real branded product photos: draw the products. Photos enter the public git history, so check them before committing.
 - English names: 小红书 = RedNote, 哔哩哔哩 = bilibili, 人类观察员 = "Why You Feel" (keep the Chinese name). The English copy is a translation of the Chinese; keep the two in step.
