@@ -331,10 +331,10 @@ button {
 }
 .map-north {
   position: absolute;
-  top: -9px;
-  left: calc(50% - 4px);
+  top: -11px;
+  left: calc(50% - 4.5px);
   font:
-    9px Georgia,
+    11px Georgia,
     serif;
   color: #517969;
 }
@@ -1011,6 +1011,7 @@ body:not(.exploring) .walk-status {
 #toast { font-size: 14px; }
 dialog h2 { font: 700 26px var(--serif); letter-spacing: 0; }
 .help-intro, dialog dt, dialog dd { font-size: 14px; }
+.help-intro, dialog dd { text-wrap: balance; }
 .close-button { top: 18px; right: 18px; width: 34px; height: 34px; }
 
 @media (min-width: 701px) {
