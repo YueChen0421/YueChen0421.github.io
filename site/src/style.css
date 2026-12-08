@@ -1078,7 +1078,11 @@ dialog h2 { font: 700 26px var(--serif); letter-spacing: 0; }
 /* The English headline lines run about 13.5 em wide: size them to the welcome column. */
 :lang(en) .welcome h1 { font-size: min(6.8cqi, 30px); }
 .welcome h1 em { font-style: normal; color: #b95a2a; }
-.welcome h1 em.latin { margin: 0 0.12em; letter-spacing: 0; }
+/* The third line runs as wide as the two above it: the spare room goes evenly either side of "AI",
+   the Chinese keeps its own spacing, and A and I sit a touch apart. */
+:lang(zh) .welcome h1 { width: fit-content; }
+.welcome h1 .even { display: flex; justify-content: space-between; }
+.welcome h1 em.latin { letter-spacing: 0.06em; margin-right: -0.03em; }
 /* Running text is justified in Chinese; the emphasised phrase stays on one line. */
 .welcome-story { margin: 0; font-size: 15px; line-height: 1.8; color: #46655b; }
 :lang(zh) .welcome-story { text-align: justify; }
