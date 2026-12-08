@@ -1080,7 +1080,7 @@
   .bill-solo { display: block; width: 68px; height: 68px; margin-top: 14px; }
   .bill b { left: 12px; top: 12px; }
   .plat-head { grid-template-columns: 1fr; }
-  .plat-art { max-width: 280px; }
+  .plat-art { max-width: 280px; margin-inline: auto; }
   .lesson { grid-template-columns: 1fr; }
   .lesson-art { padding: 20px 16px; }
   .troupe { grid-template-columns: 1fr; padding: 20px 16px; }
