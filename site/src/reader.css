@@ -975,7 +975,8 @@
 .cover-practice { padding-top: 128px; background: linear-gradient(180deg, #fffcf7 0%, #f8f1e6 100%); }
 .cover-practice .kicker { color: #8a7a62; }
 .bill { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
-.bill button { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 24px 20px 20px; border-radius: 18px; background: #fff; color: var(--ink); text-align: left; box-shadow: 0 1px 0 #23302d10, 0 14px 30px #4a3a2014; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+/* Every line of a card spans the card: a shrink-to-fit role line collapsed to three characters in iOS WebKit. */
+.bill button { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 24px 20px 20px; border-radius: 18px; background: #fff; color: var(--ink); text-align: left; box-shadow: 0 1px 0 #23302d10, 0 14px 30px #4a3a2014; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .bill button::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--bc); }
 .bill button:hover { transform: translateY(-4px); box-shadow: 0 1px 0 #23302d10, 0 20px 36px #4a3a201f; }
 .bill-icon { position: absolute; right: 14px; top: 16px; width: 52px; height: 52px; }
@@ -985,7 +986,7 @@
 /* English role lines run longer; a little less padding keeps each on one line in a three-up row. */
 :lang(en) .bill button { padding-inline: 16px; }
 :lang(en) .bill button > span { font-size: 12px; }
-.bill em { margin-top: 10px; padding-top: 10px; border-top: 1px solid #23302d14; align-self: stretch; font-style: normal; font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--ink); text-wrap: balance; }
+.bill em { margin-top: 10px; padding-top: 10px; border-top: 1px solid #23302d14; font-style: normal; font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--ink); text-wrap: balance; }
 
 .plat-head { display: grid; grid-template-columns: 1fr minmax(0, 260px); gap: clamp(18px, 4cqw, 36px); align-items: center; }
 .plat-head .big { margin-bottom: 12px; }
