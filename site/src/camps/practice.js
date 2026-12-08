@@ -222,11 +222,20 @@ export const showStrip = (t) => `
     </article>
   </div>`;
 
-// The three stops on the cover, each a card in its own colour with its mascot.
-const stops = { rednote: RED.C, bilibili: BILI.C, onefold: FOLD.C };
+// The three stops on the cover. Each card opens with a small scene in its stop's tint: the mascot
+// beside a note and hearts, scrolling comments, or a spotlight. On a phone the mascot stands alone.
+const stops = { rednote: RED, bilibili: BILI, onefold: FOLD };
+const scenes = {
+  rednote: `<g transform="rotate(-8 40 62)"><rect x="20" y="36" width="40" height="52" rx="6" fill="#fff"/><rect x="24" y="40" width="32" height="26" rx="4" fill="${RED.P}"/><path d="M25 73h22M25 80h14" stroke="${RED.L}" stroke-width="3" stroke-linecap="round"/></g><path d="${heart(84, 39, 8)}" fill="${RED.C}"/><path d="${heart(101, 62, 5.5)}" fill="${RED.R}"/><path d="${heart(75, 71, 4.5)}" fill="${RED.P}"/>${icon(potato, 114, 6, 92)}`,
+  bilibili: `<rect x="56" y="26" width="44" height="10" rx="5" fill="${BILI.C}"/><rect x="38" y="48" width="58" height="10" rx="5" fill="${BILI.R}"/><rect x="18" y="70" width="36" height="10" rx="5" fill="${BILI.P}"/><rect x="66" y="70" width="28" height="10" rx="5" fill="${BLUE}"/>${icon(tv, 114, 8, 86)}`,
+  onefold: `<path d="M150 -6L96 96H204Z" fill="${FOLD.P}" opacity=".55"/><circle cx="40" cy="44" r="3" fill="${FOLD.R}"/><circle cx="62" cy="68" r="2" fill="${FOLD.P}"/><circle cx="28" cy="72" r="2" fill="${FOLD.R}"/>${icon(fold, 114, 8, 86)}`,
+};
 export const bill = (cards) =>
   `<div class="bill">${cards
-    .map(([id, name, role, focus], i) => `<button data-goto="${id}" style="--bc:${stops[id]}"><svg class="bill-icon" viewBox="0 0 120 120" aria-hidden="true">${icons[id]}</svg><b>${two(i + 1)}</b><strong>${name}</strong><span>${role.replace(" · ", "<br>")}</span><em>${focus}</em></button>`)
+    .map(
+      ([id, name, role, focus], i) =>
+        `<button data-goto="${id}" style="--bc:${stops[id].C};--bt:${stops[id].T}"><span class="bill-card"><span class="bill-top"><svg class="bill-scene" viewBox="0 0 216 96" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${scenes[id]}</svg><svg class="bill-solo" viewBox="0 0 120 120" aria-hidden="true">${icons[id]}</svg><b>${two(i + 1)}</b></span><span class="bill-body"><strong>${name}</strong><span class="bill-role">${role.replace(" · ", "<br>")}</span><em>${focus}</em></span></span></button>`,
+    )
     .join("")}</div>`;
 
 export const tabs = [

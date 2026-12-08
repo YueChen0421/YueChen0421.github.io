@@ -972,97 +972,49 @@
 }
 
 /* ---------- Internships & start-up ---------- */
-.cover-practice { padding-top: 128px; background: linear-gradient(180deg, #fffcf7 0%, #f8f1e6 100%); }
+.cover-practice { background: linear-gradient(180deg, #fffcf7 0%, #f8f1e6 100%); }
 .cover-practice .kicker { color: #8a7a62; }
+/* The intro runs as wide as the heading and the cards below it. */
+.cover-practice .lede { max-width: none; }
 .bill { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
-/* Every line of a card spans the card: a shrink-to-fit role line collapsed to three characters in iOS WebKit. */
-.bill button { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 24px 20px 20px; border-radius: 18px; background: #fff; color: var(--ink); text-align: left; box-shadow: 0 1px 0 #23302d10, 0 14px 30px #4a3a2014; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
-.bill button::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--bc); }
+/* The button is a plain block and every part inside it is a full-width block or a grid track:
+   a shrink-to-fit line in a flex button collapsed to three characters in iOS WebKit. */
+.bill button { display: block; width: 100%; padding: 0; border-radius: 18px; background: #fff; color: var(--ink); text-align: left; box-shadow: 0 1px 0 #23302d10, 0 14px 30px #4a3a2014; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .bill button:hover { transform: translateY(-4px); box-shadow: 0 1px 0 #23302d10, 0 20px 36px #4a3a201f; }
-.bill-icon { position: absolute; right: 14px; top: 16px; width: 52px; height: 52px; }
-.bill b { font: 700 15px/1 var(--serif); letter-spacing: 0.04em; color: var(--bc); }
-.bill strong { margin-top: 6px; padding-right: 54px; font: 700 21px/1.3 var(--serif); }
-.bill button > span { font-size: 13px; line-height: 1.6; color: var(--soft); }
+.bill-card { display: grid; grid-template-rows: auto 1fr; height: 100%; }
+.bill-top { position: relative; display: block; height: 96px; background: var(--bt); }
+.bill-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bill-solo { display: none; }
+.bill b { position: absolute; left: 20px; top: 18px; font: 700 15px/1 var(--serif); letter-spacing: 0.04em; color: var(--bc); }
+.bill-body { display: block; padding: 16px 20px 20px; }
+.bill strong { display: block; font: 700 22px/1.3 var(--serif); }
+.bill-role { display: block; margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--soft); }
 /* English role lines run longer; a little less padding keeps each on one line in a three-up row. */
-:lang(en) .bill button { padding-inline: 16px; }
-:lang(en) .bill button > span { font-size: 12px; }
-.bill em { margin-top: 10px; padding-top: 10px; border-top: 1px solid #23302d14; font-style: normal; font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--ink); text-wrap: balance; }
-
-.plat-head { display: grid; grid-template-columns: 1fr minmax(0, 260px); gap: clamp(18px, 4cqw, 36px); align-items: center; }
-.plat-head .big { margin-bottom: 12px; }
-.plat-art { margin: 0; }
-.banner { display: block; width: 100%; height: auto; overflow: visible; }
-.float { opacity: 0; animation: float 4.2s ease-out calc(var(--i) * 1.05s) infinite; }
-@keyframes float { 0% { opacity: 0; transform: translateY(0) scale(0.6); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-110px) scale(1.15); } }
-.comment { transform: translateX(calc(var(--x) * -1)); animation: comment 6.5s linear calc(var(--i) * -1.15s) infinite; }
-@keyframes comment { from { transform: translateX(0); } to { transform: translateX(-330px); } }
-.progress { transform-box: fill-box; transform-origin: left; animation: progress 12s linear infinite; }
-@keyframes progress { from { transform: scaleX(0.05); } to { transform: scaleX(1); } }
-
-.lessons { display: grid; gap: 32px; margin-top: 36px; }
-/* The drawing column never drops under 270px, so drawing labels stay at 11px or more. */
-.lesson { display: grid; grid-template-columns: max(45%, 270px) minmax(0, 1fr); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 #23302d14, 0 18px 40px #23302d12; }
-.lesson-art { display: grid; place-items: center; margin: 0; padding: 18px 12px; background: var(--c-tint); }
-.lesson-art svg { width: 100%; max-width: 360px; height: auto; overflow: visible; }
-.lesson > div { display: flex; flex-direction: column; padding: 34px clamp(22px, 4.4cqw, 42px) 32px; }
-.lesson .num { font: 700 15px/1 var(--serif); letter-spacing: 0.04em; color: var(--c); }
-.lesson h4 { font: 700 clamp(18px, 2.6cqw, 20px)/1.5 var(--serif); margin: 10px 0 14px; word-break: keep-all; overflow-wrap: anywhere; }
-.lesson p { font-size: 14px; line-height: 1.95; }
-.lesson blockquote { margin-top: auto; padding-top: 20px; font-size: 14px; line-height: 1.7; font-weight: 600; color: var(--c-deep); }
-.lesson-art text { font-size: 14.5px; fill: var(--soft); }
-.lesson-art .lb { font-size: 15.5px; font-weight: 600; fill: var(--ink); }
-.lesson-art .lm { font-size: 15.5px; font-weight: 600; fill: var(--c-deep); }
-.lesson-art .lw { font-size: 14.5px; font-weight: 600; fill: #fff; }
-.lesson-art .ln { font: 700 24px var(--serif); fill: var(--c-deep); }
-.lesson-art .lv { font: 700 17px var(--serif); fill: #fff; }
-.lesson-art .ld { font: 700 17px var(--serif); fill: var(--c-deep); }
-.lesson-art .lk { font: 700 22px var(--serif); fill: #fff; }
-.rise { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i) * 0.22s + 0.3s); }
-.in .rise { transform: none; }
-.grow { transform-box: fill-box; transform-origin: left; transform: scaleX(0); transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i, 0) * 0.25s + 0.3s); }
-.in .grow { transform: none; }
-.gap { animation: gap 2.4s ease-in-out calc(var(--i) * 0.3s) infinite alternate; }
-@keyframes gap { from { opacity: 0.45; } to { opacity: 1; } }
-.playhead { animation: playhead 7s linear infinite; }
-@keyframes playhead { to { transform: translateX(204px); } }
-.link { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s ease; transition-delay: calc(var(--i) * 0.05s + 0.3s); }
-.in .link { stroke-dashoffset: 0; }
-
-.sec-onefold .steps { margin-bottom: 34px; }
-.troupe { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 4cqw, 40px); align-items: center; padding: clamp(22px, 4cqw, 36px); border-radius: 22px; background: var(--c-tint); }
-.troupe-art { margin: 0; }
-.seats { display: block; width: 100%; height: auto; }
-.seat { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); transition-delay: calc(var(--i) * 0.018s + 0.2s); }
-.in .seat { transform: none; }
-.roster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; margin-top: 14px !important; }
-.roster li { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.5; color: var(--soft); text-align: left; white-space: nowrap; }
-.roster i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--rc); }
-.roster b { margin-left: auto; font: 700 14px var(--serif); color: var(--ink); }
-.troupe-copy h4 { font: 700 20px/1.5 var(--serif); margin-bottom: 12px; }
-.troupe-copy p { font-size: 14px; line-height: 1.95; }
-.stubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
-.stub { padding: 14px 12px; border-radius: 10px; background: #fff; border-left: 3px dashed var(--c); font-size: 13px !important; line-height: 1.5 !important; color: var(--soft); text-align: left !important; white-space: nowrap; }
-.stub b { display: block; font: 700 30px/1.1 var(--serif); color: var(--c-deep); }
-.partners { margin-top: 26px; }
-.partners > p { font-size: 13px; color: var(--soft); margin-bottom: 10px; }
-.partners ul { display: flex; flex-wrap: wrap; gap: 8px; }
-.partners li { padding: 7px 14px; border-radius: 99px; border: 1.5px solid var(--c); font-size: 14px; line-height: 1.4; color: var(--c-deep); white-space: nowrap; }
-.sec-onefold .reels { margin-top: clamp(40px, 6cqw, 54px); }
-.shows header { grid-template-columns: 1fr auto; }
-.shows .strip figure { background: #f3e6cf; box-shadow: 0 12px 24px -8px #4a3a203d; }
-.sec-carry { background: var(--c-tint); }
+:lang(en) .bill-body { padding-inline: 16px; }
+:lang(en) .bill b { left: 16px; }
+:lang(en) .bill-role { font-size: 12px; }
+.bill em { display: block; margin-top: 14px; padding-top: 10px; border-top: 1px solid #23302d14; font-style: normal; font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--ink); text-wrap: balance; }
 /* typeset.js wraps a block's last characters in span.nw; inside a work row that span must keep the type of its title or link line. */
 .sec-carry .workrow .nw { font-size: inherit; line-height: inherit; color: inherit; }
 
-/* "Premium Membership Center" needs one line: English cards stack once three no longer fit it. */
+/* "Premium Membership Center" needs one line: English cards stack once three no longer fit it.
+   Stacked cards lie flat: the mascot in a tinted tile on the left, the text beside it. */
 @container reader (max-width: 720px) {
   :lang(en) .bill { grid-template-columns: 1fr; gap: 10px; }
-  :lang(en) .bill-icon { width: 46px; height: 46px; top: 18px; }
+  :lang(en) .bill-card { grid-template: none / 104px minmax(0, 1fr); }
+  :lang(en) .bill-top { display: grid; place-items: center; height: auto; }
+  :lang(en) .bill-scene { display: none; }
+  :lang(en) .bill-solo { display: block; width: 68px; height: 68px; margin-top: 14px; }
+  :lang(en) .bill b { left: 12px; top: 12px; }
 }
 
 @container reader (max-width: 620px) {
   .bill { grid-template-columns: 1fr; gap: 10px; }
-  .bill-icon { width: 46px; height: 46px; top: 18px; }
+  .bill-card { grid-template: none / 104px minmax(0, 1fr); }
+  .bill-top { display: grid; place-items: center; height: auto; }
+  .bill-scene { display: none; }
+  .bill-solo { display: block; width: 68px; height: 68px; margin-top: 14px; }
+  .bill b { left: 12px; top: 12px; }
   .plat-head { grid-template-columns: 1fr; }
   .plat-art { max-width: 280px; }
   .lesson { grid-template-columns: 1fr; }
@@ -1087,6 +1039,10 @@
 @container reader (max-width: 340px) {
   :lang(zh) .cover-practice h2 { font-size: 24px; }
   :lang(zh) .lesson h4 { font-size: 17px; }
+  /* A narrower tile leaves "Premium Membership Center" its one line. */
+  :lang(en) .bill-card { grid-template-columns: 72px minmax(0, 1fr); }
+  :lang(en) .bill-solo { width: 52px; height: 52px; }
+  :lang(en) .bill-body { padding-inline: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rise, .grow, .seat { transform: none; }
