@@ -1,12 +1,12 @@
-import { reels, two, notes, hung } from "../expression.js";
+import { reels, two, notes, shots } from "../expression.js";
 
 export { mount } from "../expression.js";
 
-// English kind, line, likes and breakdown for the three notes, in the same order as the Chinese page.
+// English kind, line, likes and review for the three notes, in the same order as the Chinese page.
 const english = [
-  ["Film & TV analysis", "Turning the details and metaphors of a film into a trail of explanations readers want to follow.", "7,734 likes", "Posted on the film's fourth day in cinemas, as word of mouth spread and more viewers went looking for explanations. The cover uses the film's most recognizable tiptoe shot, so it stands out in the feed; ten numbered points, each with its own heading, are easy to skim and save; each runs from a specific scene to a real-world gender issue, giving viewers an <span class=\"nw\">\"oh, that's why\"</span> moment. The two parts drew similar likes: the first carried readers on to the second."],
-  ["Emotional resonance", "Tracing how \"summer\" changes meaning between school years and working life, in vivid, finely observed writing that strikes a chord.", "6,322 likes", "Posted in August, at graduation, it voices how students abroad feel as they finish and start work. Two paragraphs mirror each other: cicadas, unfinished holiday homework and Anohana rewatched every August, memories a generation shares; then projects, meetings, Q3 in the OKRs and the year-end review. Readers find themselves in both. Under three hundred characters, it fits on one screen, and a closing question leaves the reader to answer."],
-  ["Everyday observation", "Starting from a painting of the very gallery it hangs in, it joins one place's then and now.", "2,624 likes", "The title says only that a curator's small idea was charming, not what it was, so readers tap to find out. The cover gives the answer: the painted gallery and the real one side by side, clear without a word, so the text needs one line and lands on a light feeling. Location tags let anyone who has been to the Scottish National Gallery, or plans to go, find the post and look for the painting."],
+  ["Film & TV analysis", "Starting from how audiences felt about the film, turning on-screen details into grounded, easy-to-follow readings of its themes.", "7,734 likes", "I chose a roundup of details and metaphors as the angle, answering viewers' wish to understand the film better after seeing it. Working from specific scenes, I broke the issues the film raises into numbered points, each explained under its own heading, so the reading stays clear and the ideas keep their depth. I split it into two parts with matching titles and structure, making a series that is easy to read, save and&nbsp;share."],
+  ["Emotional resonance", "Drawing a shared feeling out of personal experience, giving the abstract anxiety of growing up a concrete form.", "6,322 likes", "I built it on how the meaning of \"summer\" changes, condensing the shift in identity that comes with graduating and starting work into a feeling readers recognize at once. The text sets shared memories such as cicadas and unfinished holiday homework against meetings, OKRs and performance reviews, so readers grasp the gap through familiar details of daily life. It closes on a question, turning a personal feeling into one readers can think through&nbsp;too."],
+  ["Everyday observation", "Catching a rare find in an everyday scene, and sharing the surprise through picture and text together.", "2,624 likes", "I made the overlap between the gallery in the painting and the gallery in front of me the core hook, and photographed the painting beside the real room so readers could see the curator's idea at a glance. The title carries the surprise of the discovery; the text adds my own feeling in one line, \"now I'm in the painting too\", and stays short to let the picture tell the story. I also added the gallery's location and art and exhibition topics to make the setting and theme&nbsp;clear."],
 ];
 
 export const tabs = [
@@ -17,23 +17,23 @@ export const tabs = [
 export const html = `
 <header class="cover cover-photo">
   <p class="kicker">Writing & Photography</p>
-  <h2>Writing and photography are how I express myself&nbsp;too.</h2>
-  <p class="lede">Notice the details, shape the story, find what resonates.</p>
+  <h2>The camera keeps the moment; writing keeps what&nbsp;lasts.</h2>
+  <p class="lede">From readings of films and other works to personal essays and city observations, I look for the details worth unpacking and use clear structure and careful writing to strike a chord. In street and documentary photography, I pay attention to light, people and everyday moments, and tell the stories between them through photo series.</p>
   <div class="line" aria-hidden="true">
     <svg viewBox="0 0 800 60" preserveAspectRatio="none"><path d="M0 6Q400 74 800 6" fill="none" vector-effect="non-scaling-stroke"/></svg>
-    ${hung.map((n, i) => `<figure style="--i:${i}"><b></b><img src="/img/${n}.webp" alt=""></figure>`).join("")}
+    ${shots.map((n, i) => `<figure style="--i:${i}"><b></b><img src="/img/photos/${n}.webp" alt=""></figure>`).join("")}
   </div>
 </header>
 <section id="writing" class="sec">
   <p class="kicker">Selected Writing</p>
   <h3 class="big">Selected popular posts</h3>
   <p class="lede">Published in Chinese on my personal RedNote account.</p>
-  <div class="notes">${notes.map(([img], i) => { const [t, p, like, did] = english[i]; return `<article class="note" data-reveal><figure><img src="/img/${img}.webp" alt="Cover of a post: ${t}" loading="lazy"></figure><div><em>${like}</em><h4>${t}</h4><p>${p}</p><p class="did"><b>Breakdown</b>${did}</p></div></article>`; }).join("")}</div>
+  <div class="notes">${notes.map(([img], i) => { const [t, p, like, did] = english[i]; return `<article class="note" data-reveal><figure><img src="/img/${img}.webp" alt="Cover of a post: ${t}" loading="lazy"></figure><div><em>${like}</em><h4>${t}</h4><p>${p}</p><p class="did"><b>Retrospective</b>${did}</p></div></article>`; }).join("")}</div>
 </section>
 <section id="photography" class="sec sec-photo">
   <p class="kicker">Photography</p>
   <h3 class="big">Narrative photography</h3>
-  <p class="lede">I love street and documentary photography: the warmth of everyday life in light and shadow, and the way busy people each find their place in a city. Each series follows time, walking and mood as one line to look along.</p>
+  <p class="lede">I love street and documentary photography: catching the warmth that light gives everyday life, and watching how people and places interact. Around a city or an image, I pair shot sizes and colors and arrange the sequence so that each series tells its story between walking and&nbsp;pausing.</p>
   <div class="reels">${reels.map(([key, , en, n], r) => `
     <article class="reel" data-reveal>
       <header>
@@ -44,5 +44,5 @@ export const html = `
       <div class="strip" tabindex="0" aria-label="${en} series, scroll sideways">${Array.from({ length: n }, (_, i) => `<figure><img src="/img/photos/${key}${i + 1}.webp" width="1440" height="960" alt="${en} ${i + 1}" loading="lazy" decoding="async" draggable="false"></figure>`).join("")}</div>
     </article>`).join("")}
   </div>
-  <p class="thread"><span>Time</span><span>Walking</span><span>Mood</span></p>
+  <p class="thread"><span>Walking</span><span>Pausing</span><span>Story</span></p>
 </section>`;

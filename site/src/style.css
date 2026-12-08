@@ -1078,11 +1078,8 @@ dialog h2 { font: 700 26px var(--serif); letter-spacing: 0; }
 /* The English headline lines run about 13.5 em wide: size them to the welcome column. */
 :lang(en) .welcome h1 { font-size: min(6.8cqi, 30px); }
 .welcome h1 em { font-style: normal; color: #b95a2a; }
-/* The third line runs as wide as the two above it: the spare room goes evenly either side of "AI",
-   the Chinese keeps its own spacing, and A and I sit a touch apart. */
-:lang(zh) .welcome h1 { width: fit-content; }
-.welcome h1 .even { display: flex; justify-content: space-between; }
-.welcome h1 em.latin { letter-spacing: 0.06em; margin-right: -0.03em; }
+/* A and I each take one character cell, so they stand under 内 and 容 in the line above. */
+.welcome h1 em.latin span { display: inline-block; width: 1em; margin-right: 0.03em; letter-spacing: 0; text-align: center; }
 /* Running text is justified in Chinese; the emphasised phrase stays on one line. */
 .welcome-story { margin: 0; font-size: 15px; line-height: 1.8; color: #46655b; }
 :lang(zh) .welcome-story { text-align: justify; }
@@ -1095,6 +1092,13 @@ dialog h2 { font: 700 26px var(--serif); letter-spacing: 0; }
 .welcome-actions { display: flex; align-items: center; gap: 12px; margin-top: var(--gap); }
 .welcome-actions button { display: flex; align-items: center; width: auto; margin: 0; padding: 0 24px; height: 48px; border-radius: 99px; font-size: 15px; letter-spacing: 0; white-space: nowrap; }
 .welcome-actions .primary-button { gap: 20px; }
+/* The three actions keep one row: a second row has no height to spare on short phones.
+   Below 1100px they step down to 14px and the arrow leaves. */
+@media (max-width: 1100px) {
+  .welcome-actions { gap: 8px; }
+  .welcome-actions button { padding: 0 14px; font-size: 14px; }
+  .welcome-actions .primary-button > span { display: none; }
+}
 .ghost-button { background: #fffef6c4; color: #27493f; }
 .ghost-button:hover { background: #fffef6; }
 dialog .primary-button { border-radius: 99px; font-size: 15px; letter-spacing: 0; }
@@ -1198,9 +1202,7 @@ dialog .primary-button { border-radius: 99px; font-size: 15px; letter-spacing: 0
   .creds { gap: 3px; }
   .creds li { font-size: 13px; }
   .welcome-actions { gap: 8px; }
-  .welcome-actions button { height: 44px; padding: 0 18px; font-size: 14px; }
-  :lang(en) .welcome-actions button { padding: 0 15px; }
-  .welcome-actions .primary-button { gap: 12px; }
+  .welcome-actions button { height: 44px; padding: 0 12px; }
   .ghost-button { background: #e9efe0; }
   #entries { gap: 6px; max-width: none; }
   :lang(zh) #entries { display: grid; grid-template-columns: 1fr 1fr; }

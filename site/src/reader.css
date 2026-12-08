@@ -538,7 +538,11 @@
 /* The quote runs in even, start-aligned lines; in Chinese it breaks at the comma. */
 .demo .quote { text-align: start; text-wrap: balance; }
 :lang(en) .demo .quote { font-size: 18px !important; }
-:lang(zh) .demo .quote, :lang(zh) .demo-out dd { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(zh) .demo .quote { word-break: keep-all; overflow-wrap: anywhere; }
+/* Chinese quotation marks follow clreq: the opening mark hangs into the margin so every line starts flush,
+   and a closing pair such as 。” shares 1.5 em (§6.3.2.2) because the first mark is set half-width. */
+:lang(zh) .demo .quote { text-indent: -1em; }
+.sq { font-feature-settings: "halt"; }
 .run { align-self: flex-start; margin-top: auto; padding: 11px 20px; border-radius: 99px; background: #0e5f4b; color: #fff; font-size: 14px; }
 .run:hover { background: #0c2f2c; }
 .demo-out { padding: 26px; background: #0c2f2c; container: demo-out / inline-size; }
@@ -590,25 +594,27 @@
 }
 .film-loop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 14px !important; font-size: 13px !important; }
 .film-loop > span:last-child { color: var(--c-deep); font-weight: 600; }
-.branch { display: grid; grid-template-columns: auto minmax(20px, 1fr) auto minmax(30px, 1fr) auto; align-items: center; margin-top: 40px; }
-.branch > p { padding: 16px 20px; border-radius: 14px; background: var(--c-tint); color: var(--c-deep); font-size: 14px; line-height: 1.6; text-align: center; }
-.branch > i { border-top: 2px dashed var(--c); }
-.branch svg { width: 100%; height: 130px; }
-.branch svg path { fill: none; stroke: var(--c); stroke-width: 2; stroke-dasharray: 4 7; animation: dash 1.4s linear infinite; }
-.branch > div { display: grid; gap: 18px; }
-.branch > div p { padding: 12px 18px; border-radius: 14px; background: #0c2f2c; color: #fff; font-weight: 600; font-size: 15px; line-height: 1.4; }
-.branch em { display: block; font-style: normal; font-weight: 400; font-size: 12px; color: #7ee2b8; }
-/* The two source boxes keep their authored lines. */
-.branch > p { white-space: nowrap; }
-/* The English boxes do not fit in one row on a phone: the first source sits above the second, which feeds the fork. */
-@container reader (max-width: 470px) {
-  :lang(en) .branch { grid-template-columns: auto minmax(18px, 1fr) auto; grid-template-rows: auto 32px auto 32px; }
-  :lang(en) .branch > p:first-child { grid-area: 1 / 1; }
-  :lang(en) .branch > i { grid-area: 2 / 1; justify-self: center; align-self: stretch; border-top: 0; border-left: 2px dashed var(--c); }
-  :lang(en) .branch > i + p { grid-area: 3 / 1; }
-  :lang(en) .branch > svg { grid-area: 2 / 2 / 5 / 3; }
-  :lang(en) .branch > div { grid-area: 2 / 3 / 5 / 4; }
-}
+/* One script and one set of visuals feed both language versions: three labelled columns joined by a line and a fork.
+   In a narrow reader the columns stack and both joins run down. */
+.branch { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 56px minmax(0, 1fr); grid-template-areas: "t1 . t2 . t3" "c1 a c2 f c3"; row-gap: 10px; margin-top: 40px; }
+.branch .t1 { grid-area: t1; }
+.branch .t2 { grid-area: t2; }
+.branch .t3 { grid-area: t3; }
+.branch .c1 { grid-area: c1; }
+.branch .c2 { grid-area: c2; }
+.b-link { grid-area: a; }
+.b-fork { grid-area: f; }
+.b-out { grid-area: c3; display: grid; gap: 10px; }
+.b-tag { font-size: 13px; line-height: 1.5; font-weight: 600; letter-spacing: 0.04em; color: var(--c-deep); }
+.b-tag b { margin-right: 8px; font: 700 15px/1 var(--serif); color: var(--c); }
+.b-card { display: grid; align-content: center; padding: 4px 18px; border-radius: 14px; background: var(--c-tint); }
+.b-card li { padding: 12px 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--c-deep); }
+.b-card li + li { border-top: 1px solid color-mix(in srgb, var(--c) 28%, transparent); }
+.b-out li { padding: 11px 16px; border-radius: 14px; background: #0c2f2c; color: #fff; font-size: 15px; line-height: 1.4; font-weight: 600; }
+.b-out em { display: block; font-style: normal; font-weight: 400; font-size: 13px; color: #7ee2b8; }
+.branch svg { width: 100%; height: 100%; }
+.branch path { fill: none; stroke: var(--c); stroke-width: 2; stroke-dasharray: 4 7; animation: dash 1.4s linear infinite; }
+.branch .v { display: none; }
 .share { display: grid; grid-template-columns: 1fr 1fr; margin-top: 34px; border-radius: 18px; overflow: hidden; }
 .share p { padding: 20px 24px; font-size: 14px; background: #ffe2cc; color: #7a4020; }
 .share p + p { background: #d5efe2; color: #0e5f4b; }
@@ -697,6 +703,8 @@
 .cover-globe .lede { color: #b8cdec; max-width: 21em; }
 /* The headline stays left of the globe: two lines broken at the comma in Chinese, three in English. */
 .cover-globe h2 { max-width: 8.2em; }
+/* The Chinese title's ten-character clause takes the English scale, so the column keeps its width beside the globe. */
+:lang(zh) .cover-globe h2 { font-size: clamp(25px, 4.6cqw, 38px); max-width: 10.2em; }
 :lang(en) .cover-globe h2 { max-width: 10em; }
 .globe { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cover-globe > :not(canvas) { position: relative; }
@@ -784,13 +792,14 @@
 .cover-about { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(22px, 5cqw, 44px); align-items: center; padding-top: 80px; background: linear-gradient(160deg, #fff1df, #f9dcc0); }
 .cover-about figure { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 22px 50px #7a3d1533; }
 .cover-about img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-:lang(zh) .cover-about figcaption { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
-.cover-about figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 18px 16px; font-size: 13px; line-height: 1.7; color: #fff; background: linear-gradient(#0000, #1c120bb3); }
 .cover-about h2 small { display: block; font-size: max(13px, 0.36em); color: var(--c-deep); margin-top: 6px; }
 /* Role line under the name. */
 .cover-about .who-role { margin-top: 12px; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
 .who-two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 .who-two h4 { font: 700 20px/1.4 var(--serif); margin-bottom: 8px; }
+/* Each point ends with its camp link; the links of a row line up at the bottom. */
+.who-two > div { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+.who-two .more { justify-self: start; }
 .transfers { display: grid; gap: 18px; margin-top: 32px; }
 .transfer { display: grid; grid-template-columns: 1fr 56px 1fr; align-items: center; }
 .t-have { position: relative; padding: 24px 24px 22px; border-radius: 20px; background: #fff; border-left: 6px solid var(--c); box-shadow: 0 14px 34px #23302d14; }
@@ -853,9 +862,14 @@
   .stations p br { display: none; }
   .stations li::before { left: 0; margin-left: 0; }
   .film { grid-template-columns: 1fr 1fr; }
-  .branch { grid-template-columns: auto minmax(10px, 1fr) auto minmax(18px, 1fr) auto; }
-  .branch > p { padding: 12px 10px; font-size: 13px; }
-  .branch > div p { padding: 10px 12px; font-size: 13px; }
+  .branch { grid-template-columns: minmax(0, 1fr); grid-template-areas: "t1" "c1" "a" "t2" "c2" "f" "t3" "c3"; row-gap: 8px; }
+  .b-card { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 0; }
+  .b-card li { padding: 12px 16px; }
+  .b-card li + li { border-top: 0; border-left: 1px solid color-mix(in srgb, var(--c) 28%, transparent); }
+  .b-out { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .branch svg { height: 26px; }
+  .branch .h { display: none; }
+  .branch .v { display: inline; }
   .line { height: 250px; }
   .note, .note:nth-child(even) { grid-template-columns: 1fr; gap: 14px; }
   .note:nth-child(even) figure { order: 0; }
@@ -907,7 +921,6 @@
   .vis-flip i, .ctr i { transform: none; }
   .sub p span + span { display: none; }
 }
-.demo + .src-note { margin-top: 16px; }
 
 /* ---------- A case in four parts: S and T cards, A steps, R outcome ---------- */
 .ctx { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }

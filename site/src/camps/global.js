@@ -50,8 +50,8 @@ export const html = `
 <header class="cover cover-globe">
   <canvas class="globe" aria-hidden="true"></canvas>
   <p class="kicker">Global Perspective</p>
-  <h2>走进当地生活，理解不同的选择。</h2>
-  <p class="lede">在西班牙 El Bierzo，我与跨文化团队走进矿业社区，通过访谈、观察与影像记录，理解产业转型中的不同立场。这段经历让我练习从当地人的生活处境出发，重新审视自己的判断。</p>
+  <h2>理解当地处境，看见选择背后的原因。</h2>
+  <p class="lede">在英国的跨学科学习与西班牙 El Bierzo 的田野调查中，我逐渐形成了理解不同文化与需求的方法。与跨文化团队走访矿业社区时，我通过访谈、观察与影像记录，梳理居民对就业、健康与环境的不同关切。这段经历让我更重视当地的生活条件与利益诉求，也为面向不同市场开展用户研究、沟通与协作积累了经验。</p>
 </header>
 <section id="bierzo" class="sec sec-ask" data-reveal>
   <p class="kicker">El Bierzo, Spain</p>

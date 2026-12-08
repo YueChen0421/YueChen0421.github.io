@@ -11,18 +11,18 @@ export const tabs = [];
 
 export const html = `
 <header class="cover cover-about">
-  <figure><img src="/img/profile.webp" alt="Portrait of Yue Chen"><figcaption>Data analysis to drive decisions; words and a lens to see the world.</figcaption></figure>
+  <figure><img src="/img/profile.webp" alt="Portrait of Yue Chen"></figure>
   <div><p class="kicker">Who I Am</p>
   <h2>Yue Chen<small>陈越</small></h2>
   <p class="who-role">User perspective / Growth strategy / Product operations</p>
-  <p class="lede">Training in economics and interdisciplinary research taught me to break down goals, identify constraints and allocate resources. Product operations internships at RedNote and bilibili showed me how the way content is presented shapes what users choose. Leading several new-product go-to-market growth projects on my own at Goodme Technology, a freshly made tea-drink chain in China, taught me to turn user insight into concrete strategy and drive cross-team work, campaign launches and business reviews.</p>
+  <p class="lede">Years of training in economics and interdisciplinary research taught me to break down goals, identify constraints and allocate resources. Product operations internships at both ends of the internet business showed me how the way content is presented shapes what users choose. Leading several new-product go-to-market growth projects on my own on the brand side taught me to turn user insight into concrete strategy and drive cross-team work, campaign launches and business reviews.</p>
   <p class="lede">I'm good at turning complex problems into clear judgments and workable plans. Through writing, photography and AI-assisted creation I keep sharpening how I observe and express things, and I turn what works into reusable workflows.</p></div>
 </header>
 <section class="sec who-two">
-  <div><h4>Turning user problems into growth strategy</h4><p>At Goodme Technology, I independently ran new-product projects on the Mini Program. Working across user segmentation, offer and pricing design and channel coordination, I turned business problems into plans that shipped, then adjusted the strategy against the metrics and business targets.</p></div>
-  <div><h4>Understanding how content shapes user choices</h4><p>In the sports and outdoors team at RedNote and the premium membership business at bilibili, I weighed content context against funnel conversion to decide which information deserved emphasis and how to present it so people understood it.</p></div>
-  <div><h4>Using research to understand differences and trade-offs</h4><p>In fieldwork in Spain for the University of Edinburgh, I combined interviews, viewpoint analysis and data methods to understand where different groups stood, and built the habit of judging a problem from evidence, constraints and the interests of everyone involved.</p></div>
-  <div><h4>Turning repeated tasks into AI workflows</h4><p>I break a task into clear steps and write down the rules, deliverables and review standards before handing it to AI. At Goodme Technology, I turned the rules for appealing negative reviews into a batch copywriting process; for my own science videos, I built a workflow from research and bilingual scripts to visuals and review, so the experience can be reused and the output stays consistent.</p></div>
+  <div><h4>Turning user insight into growth strategy</h4><p>Working across user segmentation, offer and pricing design and channel coordination, I turn business problems into plans that ship, then adjust the strategy against the metrics and business targets.</p><button class="more" data-camp-goto="business">See the Goodme Technology projects <span>→</span></button></div>
+  <div><h4>Understanding how content shapes user decisions</h4><p>I weigh content context against conversion at each stage of the funnel to decide which information deserves emphasis and how to present it so people understand&nbsp;it.</p><button class="more" data-camp-goto="practice">See the product operations internships <span>→</span></button></div>
+  <div><h4>Getting close to stakeholders to understand differences and trade-offs</h4><p>I combine interviews, viewpoint analysis and data methods to understand where different stakeholders stand, and have built the habit of judging a problem from evidence, constraints and the interests of everyone involved.</p><button class="more" data-camp-goto="global">See the field research in Spain <span>→</span></button></div>
+  <div><h4>Turning repeated tasks into AI workflows</h4><p>I break a task into clear steps and write down the rules, deliverables and review standards before handing it to AI, then keep refining the workflow against business feedback, so the experience can be reused and the output stays consistent.</p><button class="more" data-camp-goto="ai">See the AI workflows <span>→</span></button></div>
 </section>
 <section class="sec sec-transfer">
   <p class="kicker">Where I Can Contribute</p>

@@ -11,8 +11,8 @@ export const html = `
 <header class="cover cover-globe">
   <canvas class="globe" aria-hidden="true"></canvas>
   <p class="kicker">Global Perspective</p>
-  <h2>Step into local life, understand other people's&nbsp;choices.</h2>
-  <p class="lede">In El Bierzo, Spain, I joined a cross-cultural team in mining communities, using interviews, observation and filming to understand the different positions in an industrial transition. It taught me to start from how local people live and to re-examine my own judgments.</p>
+  <h2>Understand local conditions, see the reasons behind&nbsp;choices.</h2>
+  <p class="lede">Through interdisciplinary study in the UK and fieldwork in El Bierzo, Spain, I developed a way of understanding different cultures and needs. Visiting mining communities with a cross-cultural team, I used interviews, observation and filming to map residents' different concerns about jobs, health and the environment. The experience made me pay closer attention to local living conditions and interests, and gave me experience in user research, communication and collaboration for different&nbsp;markets.</p>
 </header>
 <section id="bierzo" class="sec sec-ask" data-reveal>
   <p class="kicker">El Bierzo, Spain</p>

@@ -1,4 +1,3 @@
-import { count } from "./kit.js";
 import { two, mountReels } from "./expression.js";
 
 // Two finished episodes of the Chinese cut, newest first: [episode, frame file prefix, concept, title, frames].
@@ -77,8 +76,7 @@ export const html = `
 <section id="appeals" class="sec flow-sec">
   <div class="flow-head"><div>
     <p class="kicker">Workflow 01 / 古茗科技 · 运营提效</p>
-    <h3 class="big">差评申诉：从逐条写，走向批量处理。</h3></div>
-    <p class="num" data-reveal>${count(10)}<small>类场景规则</small></p></div>
+    <h3 class="big">差评申诉：从逐条写，走向批量处理。</h3></div></div>
   <p>我把高频申诉场景整理成 10 类规则，用 Codex skill 处理评价归类与文案草拟，减少重复阅读和反复组织措辞。</p>
   <ol class="stations" data-reveal>
     <li><b>输入评价</b><p>保留原始描述<i>，</i><br>按记录整理输入<i>。</i></p><em>输入：评价表</em></li>
@@ -87,13 +85,12 @@ export const html = `
     <li class="human"><b>人工确认</b><p>依据订单与门店证据<i>，</i><br>决定是否申诉<i>。</i></p><em>关键关口：事实核验</em></li>
   </ol>
   <div class="demo" data-reveal>
-    <div class="demo-in"><p class="demo-cap">INPUT · 抽象示意</p><p class="quote">“到店后无法核销，需要重新下单。”</p><button class="run">让 skill 跑一遍 <span>▸</span></button></div>
-    <div class="demo-out"><p class="demo-cap">OUTPUT · 审核字段示意</p><dl>
-      <div><dt>场景</dt><dd>券使用 / 核销体验</dd></div>
-      <div><dt>待核对</dt><dd>券的适用门店、有效期、实际核销记录</dd></div>
-      <div><dt>处理方式</dt><dd>核对证据后，保留申诉或转服务整改</dd></div></dl></div>
+    <div class="demo-in"><p class="demo-cap">INPUT · 一条差评</p><p class="quote">“明明说有联名纸袋，到店却说人太多、已经发完了，这家店太离谱<span class="sq">。</span>”</p><button class="run">让 skill 跑一遍 <span>▸</span></button></div>
+    <div class="demo-out"><p class="demo-cap">OUTPUT · 美团后台申诉</p><dl>
+      <div><dt>场景</dt><dd>大促联名活动 · 纸袋已发完</dd></div>
+      <div><dt>申诉理由</dt><dd>与门店无关：纸袋限量由总部活动规则决定</dd></div>
+      <div><dt>申诉文案</dt><dd>联名纸袋为限量赠品，小程序活动页已提前提示数量有限、送完即止。纸袋数量由品牌活动规则统一设定，并非门店服务问题，申请驳回该评价。</dd></div></dl></div>
   </div>
-  <p class="src-note">原始材料：评价表、申诉文案导出及简历记录。示意隐藏门店、顾客与订单信息；人工核验为交付时保留的审核关口。</p>
   <div class="pair"><div><h4>我贡献的部分</h4><p>把业务经验转成规则和输入输出格式，让 AI 面对一批记录也能按一致标准处理。</p></div>
   <div><h4>质量判断</h4><p>生成理由只是草拟环节。核验评价涉及的事实、补齐证据，再决定哪些内容可以提交。</p></div></div>
   <div class="watch" data-reveal>
@@ -130,9 +127,12 @@ ${filmReels(films, { kicker: "成片一览", lede: "每期约 3 分钟，没有�
   </div>
   <p class="film-loop"><span>每阶段单独对话，以本期文件交接上下文</span><span>复盘 → 更新 skill 与选题池 → 下一期 ↺</span></p>
   <div class="branch" data-reveal>
-    <p>研究依据<br>＋ 逐屏文稿</p><i></i><p>共用画面<br>＋ 时间轴</p>
-    <svg viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C34 50 24 22 60 22M0 50C34 50 24 78 60 78" vector-effect="non-scaling-stroke"/></svg>
-    <div><p>中文<em>小红书</em></p><p>English<em>YouTube</em></p></div>
+    <p class="b-tag t1"><b>01</b>一份文稿</p><p class="b-tag t2"><b>02</b>一套画面</p><p class="b-tag t3"><b>03</b>两个版本</p>
+    <ul class="b-card c1"><li>研究依据</li><li>逐屏文稿</li></ul>
+    <svg class="b-link" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path class="h" d="M0 50H60" vector-effect="non-scaling-stroke"/><path class="v" d="M30 0V100" vector-effect="non-scaling-stroke"/></svg>
+    <ul class="b-card c2"><li>共用画面</li><li>时间轴</li></ul>
+    <svg class="b-fork" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path class="h" d="M0 50C30 50 30 23 60 23M0 50C30 50 30 77 60 77" vector-effect="non-scaling-stroke"/><path class="v" d="M30 0V100" vector-effect="non-scaling-stroke"/></svg>
+    <ul class="b-out"><li>中文<em>小红书</em></li><li>English<em>YouTube</em></li></ul>
   </div>
   <div class="share"><p><b>我负责</b>选题判断、证据核验、表达取舍、审片与迭代方向</p><p><b>AI 承接</b>初稿、工程与组件、批量检查和记录</p></div>
   <div class="trio"><div><h4>把返工前移</h4><p>先在手机上看完字幕样片，确认读得完、节奏顺，再投入画面与整片渲染。</p></div>

@@ -199,6 +199,7 @@ document.addEventListener("click", (e) => {
 });
 scroller.addEventListener("scroll", markTab, { passive: true });
 $("explore").addEventListener("click", begin);
+$("featured").addEventListener("click", () => jumpTo(categories.findIndex((c) => c.id === "business")));
 $("close-work").addEventListener("click", closeWork);
 function showAbout() {
   begin();
@@ -300,11 +301,12 @@ document.querySelectorAll(".lang a").forEach((a) =>
     if (a.getAttribute("aria-current") !== "page") location.href = a.getAttribute("href") + location.hash;
   }),
 );
-const start = location.hash.slice(1);
-if (start === "about") showAbout();
-else if (categories.some((c) => c.id === start)) {
-  const i = categories.findIndex((c) => c.id === start);
+// Opening a camp directly puts the walker in its ring, which opens the page.
+function jumpTo(i) {
   begin();
   if (island) island.placeAt(i);
   else openCamp(i);
 }
+const start = location.hash.slice(1);
+if (start === "about") showAbout();
+else if (categories.some((c) => c.id === start)) jumpTo(categories.findIndex((c) => c.id === start));

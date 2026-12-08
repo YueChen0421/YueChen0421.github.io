@@ -1,22 +1,24 @@
 // Photo series: [file prefix, name, English name, number of photos].
 export const reels = [
-  ["uk", "英国", "United Kingdom", 4],
-  ["seville", "塞维利亚", "Seville", 5],
-  ["cairo", "开罗", "Cairo", 6],
+  ["uk", "英国", "United Kingdom", 10],
+  ["spain", "西班牙", "Spain", 10],
+  ["egypt", "埃及", "Egypt", 10],
   ["mountain", "山海", "Mountains & Sea", 10],
 ];
 export const two = (n) => String(n).padStart(2, "0");
 
 // Cards name the kind of note, not its title, and carry no link: the account stays private.
-// [cover, kind, line, likes, what the note did right]. The Barbie count adds both parts (4,001 + 3,733).
+// [cover, kind, line, likes, first-person review of what the note got right]. The Barbie count adds both parts (4,001 + 3,733).
 export const notes = [
-  ["barbie", "影视作品解读类", "把文化内容中的细节和隐喻，组织成读者愿意继续看的解释线索。", "7,734 赞", "上映第四天发出，正赶上口碑发酵、看完电影想找解读的人越来越多的时候。封面用片中最有辨识度的踮脚镜头，刷到就认得出；10 个要点编号排开、各配小标题，方便扫读和收藏；每条从一个具体镜头讲到现实里的性别议题，看过的人会有<span class=\"nw\">“原来如此”</span>的发现感。上下两篇赞数接近，第一篇把读者带到了第二篇。"],
-  ["summer", "情绪共鸣类", "着眼于学生时代与走上社会后的“夏天”含义的变化，用形象而细腻的笔触引发人们的共鸣。", "6,322 赞", "八月毕业季发出，写的正是留学生毕业、准备上班时的心情。正文两段对照：一段是蝉鸣、没写完的暑假作业、每年八月重温的<span class=\"nw\">《未闻花名》</span>这些同龄人共有的记忆，一段是项目、会议、OKR 里的 Q3 和年底绩效，读者在两段里都认得出自己。全文不到三百字，一屏读完；结尾一句反问，把问题留给读者。"],
-  ["gallery", "生活观察类", "从一幅画着这间展厅的油画写起，把同一地点的此刻与彼时连在一起。", "2,624 赞", "标题只说被策展人的巧思打动，不说是什么，让人想点开看。答案放在封面：画里的展厅和眼前的展厅左右并排，不用读字就看得懂，所以正文只写一句话，落在一个轻松的情绪上。地点标签让去过和打算去苏格兰国家画廊的人都搜得到，还能照着去找这幅画。"],
+  ["barbie", "影视作品解读类", "从观众的观影感受出发，将镜头细节转化为有依据、易理解的议题解读。", "7,734 赞", "我选择“细节与隐喻盘点”作为切口，回应观众看完电影后进一步理解作品的需求。围绕具体场景，将作品涉及的议题拆成编号要点，并配小标题解释，兼顾阅读清晰度与观点深度。内容拆为上下两篇，保持一致的标题和结构，形成便于阅读、收藏与分享的系列解读。"],
+  ["summer", "情绪共鸣类", "从个人经历中提炼共同情绪，让抽象的成长焦虑有具体的表达。", "6,322 赞", "我以“夏天含义的变化”为基底，把毕业与工作带来的身份变化，浓缩成容易被感知的情绪切口。正文选取蝉鸣、暑假作业等共同记忆，与会议、OKR 和绩效形成对照，让读者通过熟悉的生活细节理解这种落差；结尾以反问收束，将个人感受延伸为读者也能参与思考的问题。"],
+  ["gallery", "生活观察类", "捕捉日常场景中的独特发现，通过图文配合传达值得分享的惊喜。", "2,624 赞", "我将“画中的展厅与眼前的展厅重合”提炼为核心看点，拍下实景与画作并置的画面，让读者直观看见策展巧思。标题传递发现时的惊喜，正文以“我也是画中人了”补充个人感受，保持简短，让图片承担主要叙事；同时添加画廊地点与艺术、看展话题，明确内容的场景和主题。"],
 ];
 
-// The three covers hung in the header and in the photo cabin on the island.
+// The three note covers hung in the photo cabin on the island.
 export const hung = ["barbie", "summer", "gallery"];
+// The three street photos hung on the line in the header.
+export const shots = ["venice", "meadow", "bookshop"];
 
 export const tabs = [
   ["writing", "写作"],
@@ -26,22 +28,22 @@ export const tabs = [
 export const html = `
 <header class="cover cover-photo">
   <p class="kicker">Writing & Photography</p>
-  <h2>写作与摄影，也是我的表达方式。</h2>
-  <p class="lede">观察细节，组织叙事，找到共鸣。</p>
+  <h2>镜头帮我留住瞬间，文字替我守住长远。</h2>
+  <p class="lede">从文艺作品解读、情绪随笔到城市观察，我尝试找到值得展开的细节，用清晰的结构和细腻的表达引发共鸣；在扫街与人文摄影中，我关注光影、人物与日常片刻，并通过组图讲述它们之间的故事。</p>
   <div class="line" aria-hidden="true">
     <svg viewBox="0 0 800 60" preserveAspectRatio="none"><path d="M0 6Q400 74 800 6" fill="none" vector-effect="non-scaling-stroke"/></svg>
-    ${hung.map((n, i) => `<figure style="--i:${i}"><b></b><img src="/img/${n}.webp" alt=""></figure>`).join("")}
+    ${shots.map((n, i) => `<figure style="--i:${i}"><b></b><img src="/img/photos/${n}.webp" alt=""></figure>`).join("")}
   </div>
 </header>
 <section id="writing" class="sec">
   <p class="kicker">Selected Writing</p>
   <h3 class="big">精选高赞笔记</h3>
-  <div class="notes">${notes.map(([img, t, p, like, did]) => `<article class="note" data-reveal><figure><img src="/img/${img}.webp" alt="${t}笔记封面" loading="lazy"></figure><div><em>${like}</em><h4>${t}</h4><p>${p}</p><p class="did"><b>笔记拆解</b>${did}</p></div></article>`).join("")}</div>
+  <div class="notes">${notes.map(([img, t, p, like, did]) => `<article class="note" data-reveal><figure><img src="/img/${img}.webp" alt="${t}笔记封面" loading="lazy"></figure><div><em>${like}</em><h4>${t}</h4><p>${p}</p><p class="did"><b>内容创作复盘</b>${did}</p></div></article>`).join("")}</div>
 </section>
 <section id="photography" class="sec sec-photo">
   <p class="kicker">Narrative Photography</p>
   <h3 class="big">叙事型摄影</h3>
-  <p class="lede">我喜欢扫街与人文摄影：看光影里生活的温度，也看各自忙碌的人如何与城市相处。组图会沿着时间、行走与情绪串成一条欣赏线。</p>
+  <p class="lede">我热衷于扫街与人文摄影，捕捉光影赋予日常的温度，也留意人与景之间的交互。围绕城市或意象，我通过景别与色彩的呼应、影像结构的编排，让组图在行走与停驻之间展开叙事。</p>
   <div class="reels">${reels.map(([key, zh, en, n], r) => `
     <article class="reel" data-reveal>
       <header>
@@ -52,7 +54,7 @@ export const html = `
       <div class="strip" tabindex="0" aria-label="${zh}组图，可左右滑动">${Array.from({ length: n }, (_, i) => `<figure><img src="/img/photos/${key}${i + 1}.webp" width="1440" height="960" alt="${zh} ${i + 1}" loading="lazy" decoding="async" draggable="false"></figure>`).join("")}</div>
     </article>`).join("")}
   </div>
-  <p class="thread"><span>时间</span><span>行走</span><span>情绪</span></p>
+  <p class="thread"><span>行走</span><span>停驻</span><span>叙事</span></p>
 </section>`;
 
 // Arrows, counter and mouse drag for every .reel strip under root; the AI camp reuses it for film frames.

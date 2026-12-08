@@ -1,4 +1,3 @@
-import { count } from "../kit.js";
 import { belt, frameArt, filmReels } from "../ai.js";
 
 export { mount } from "../ai.js";
@@ -34,8 +33,7 @@ export const html = `
 <section id="appeals" class="sec flow-sec">
   <div class="flow-head"><div>
     <p class="kicker">Workflow 01 / Goodme Technology · Operations efficiency</p>
-    <h3 class="big">Negative-review appeals: from one by one to batches.</h3></div>
-    <p class="num" data-reveal>${count(10)}<small>scenario rules</small></p></div>
+    <h3 class="big">Negative-review appeals: from one by one to batches.</h3></div></div>
   <p>Food-delivery platforms let stores appeal negative reviews that break platform rules. I organized the most common appeal scenarios into 10 rule types and built a Codex skill to classify reviews and draft the appeal text, cutting repeated reading and rewording.</p>
   <ol class="stations" data-reveal>
     <li><b>Input reviews</b><p>Keep the original wording and organize the input record by record.</p><em>Input: review sheet</em></li>
@@ -44,13 +42,12 @@ export const html = `
     <li class="human"><b>Human check</b><p>Decide whether to appeal based on order and store evidence.</p><em>Key gate: fact check</em></li>
   </ol>
   <div class="demo" data-reveal>
-    <div class="demo-in"><p class="demo-cap">INPUT · Illustrative</p><p class="quote">"Couldn't redeem it at the store and had to order again."</p><button class="run">Run the skill <span>▸</span></button></div>
-    <div class="demo-out"><p class="demo-cap">OUTPUT · Illustrative review fields</p><dl>
-      <div><dt>Scenario</dt><dd>Coupon use / redemption</dd></div>
-      <div><dt>To check</dt><dd>The coupon's eligible stores, validity and actual redemption record</dd></div>
-      <div><dt>Action</dt><dd>After checking the evidence, appeal or pass it on for service improvement</dd></div></dl></div>
+    <div class="demo-in"><p class="demo-cap">INPUT · A negative review</p><p class="quote">"They promised a co-branded paper bag, but the store said it was packed and they'd run out. Ridiculous."</p><button class="run">Run the skill <span>▸</span></button></div>
+    <div class="demo-out"><p class="demo-cap">OUTPUT · Appeal in the Meituan back end</p><dl>
+      <div><dt>Scenario</dt><dd>Big co-branded promotion · paper bags ran out</dd></div>
+      <div><dt>Reason</dt><dd>Not the store's fault: head-office campaign rules set the bag limit</dd></div>
+      <div><dt>Appeal text</dt><dd>The co-branded paper bag was a limited gift, and the Mini Program campaign page said in advance that supplies were limited. The number of bags was set by the brand's campaign rules, not by the store's service, so we ask for this review to be removed.</dd></div></dl></div>
   </div>
-  <p class="src-note">Source material: review sheets, exported appeal drafts and CV records. The example hides store, customer and order details; the human check is the review gate kept at handover.</p>
   <div class="pair"><div><h4>What I contributed</h4><p>I turned business experience into rules and input and output formats, so that AI applies one standard across a whole batch of records.</p></div>
   <div><h4>Quality judgment</h4><p>Generated reasons are only drafts. The facts behind each review are checked and the evidence completed before deciding what to submit.</p></div></div>
   <div class="watch" data-reveal>
@@ -87,9 +84,12 @@ ${filmReels(films, { kicker: "The Finished Films", lede: "Each episode runs abou
   </div>
   <p class="film-loop"><span>Each stage runs in its own chat, with this episode's files carrying the context</span><span>Review → update skills and topic pool → next episode ↺</span></p>
   <div class="branch" data-reveal>
-    <p>Research basis<br>+ screen-by-screen script</p><i></i><p>Shared visuals<br>+ timeline</p>
-    <svg viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C34 50 24 22 60 22M0 50C34 50 24 78 60 78" vector-effect="non-scaling-stroke"/></svg>
-    <div><p>Chinese<em>RedNote</em></p><p>English<em>YouTube</em></p></div>
+    <p class="b-tag t1"><b>01</b>One script</p><p class="b-tag t2"><b>02</b>One set of visuals</p><p class="b-tag t3"><b>03</b>Two versions</p>
+    <ul class="b-card c1"><li>Research basis</li><li>Screen-by-screen script</li></ul>
+    <svg class="b-link" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path class="h" d="M0 50H60" vector-effect="non-scaling-stroke"/><path class="v" d="M30 0V100" vector-effect="non-scaling-stroke"/></svg>
+    <ul class="b-card c2"><li>Shared visuals</li><li>Timeline</li></ul>
+    <svg class="b-fork" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path class="h" d="M0 50C30 50 30 23 60 23M0 50C30 50 30 77 60 77" vector-effect="non-scaling-stroke"/><path class="v" d="M30 0V100" vector-effect="non-scaling-stroke"/></svg>
+    <ul class="b-out"><li>Chinese<em>RedNote</em></li><li>English<em>YouTube</em></li></ul>
   </div>
   <div class="share"><p><b>I own</b>Topic choice, evidence checks, editorial calls, review and direction</p><p><b>AI handles</b>First drafts, engineering and components, batch checks and records</p></div>
   <div class="trio"><div><h4>Move rework earlier</h4><p>I watch the subtitle test cut on a phone first, to confirm it reads well and flows, before investing in visuals and the full render.</p></div>

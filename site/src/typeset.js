@@ -28,6 +28,8 @@ function glueTail(el) {
     node.data = node.data.replace(/ (\S{1,12})\s*$/, " $1");
     return;
   }
+  // A link label is a flex row: a glued tail would become its own item, set apart by the gap.
+  if (node.parentElement.closest(".more")) return;
   const text = node.data.trimEnd();
   let cut = text.length;
   while (cut > 0 && /[。，、；：！？”’）》」』…]/.test(text[cut - 1])) cut--;

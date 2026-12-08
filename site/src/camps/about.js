@@ -9,18 +9,18 @@ export const tabs = [];
 
 export const html = `
 <header class="cover cover-about">
-  <figure><img src="/img/profile.webp" alt="陈越的个人照"><figcaption>用数据分析驱动决策，用文字与镜头体察世界。</figcaption></figure>
+  <figure><img src="/img/profile.webp" alt="陈越的个人照"></figure>
   <div><p class="kicker">Who I Am</p>
   <h2>陈越<small>Yue Chen</small></h2>
   <p class="who-role">用户视角 / 增长策略 / 产品运营</p>
-  <p class="lede">经济学与跨学科研究训练，让我习惯拆解目标、识别约束、分配资源；小红书和哔哩哔哩的产品运营实习，让我理解内容呈现如何影响用户选择；在古茗科技独立负责的多个新品 GTM 增长项目，则让我将用户洞察转化为具体策略，推进跨团队协作、活动上线与业务复盘。</p>
+  <p class="lede">多年经济学与跨学科研究训练，让我习惯拆解目标、识别约束、分配资源；互联网行业的两端产品运营实习，让我理解内容呈现如何影响用户选择；在品牌方独立负责的多个新品 GTM 增长项目，则让我将用户洞察转化为具体策略，推进跨团队协作、活动上线与业务复盘。</p>
   <p class="lede">我擅长把复杂问题整理成清晰的判断和可执行方案，也持续通过写作、摄影与 AI 创作，提升观察与表达能力，并将有效经验沉淀为可复用工作流。</p></div>
 </header>
 <section class="sec who-two">
-  <div><h4>把用户问题转成增长策略</h4><p>在古茗科技独立负责小程序新品项目，围绕用户分层、权益与价格机制设计、渠道协同，把业务问题转成落地方案，再依据指标表现和经营目标调整策略。</p></div>
-  <div><h4>理解内容如何影响用户选择</h4><p>在小红书运动户外组与哔哩哔哩大会员业务中，结合内容语境与漏斗转化效率，判断什么信息值得突出、如何呈现更容易被理解。</p></div>
-  <div><h4>用研究理解差异与取舍</h4><p>在爱丁堡大学的西班牙田野研究中，结合访谈、观点分析与数据方法理解不同群体的立场，形成从证据、约束和多方利益出发判断问题的习惯。</p></div>
-  <div><h4>将重复任务转化为 AI 工作流</h4><p>我会将任务拆成明确的步骤，写清规则、交付物与审核标准，再交由 AI 协助执行。在古茗科技，我将差评申诉规则整理成批量文案流程；在个人科普视频创作中，我搭建了从研究、双语脚本到画面制作与审片的工作流，让经验能够复用，也让产出更稳定。</p></div>
+  <div><h4>把用户洞察转成增长策略</h4><p>围绕用户分层、权益与价格机制设计、渠道协同，把业务问题转成落地方案，再依据指标表现和经营目标调整策略。</p><button class="more" data-camp-goto="business">看古茗科技增长项目 <span>→</span></button></div>
+  <div><h4>理解内容如何影响用户决策</h4><p>结合内容语境与漏斗各环节转化效率，判断什么信息值得突出、如何呈现更容易被理解。</p><button class="more" data-camp-goto="practice">看产品运营实习 <span>→</span></button></div>
+  <div><h4>深入相关方理解差异与取舍</h4><p>结合访谈、观点分析与数据方法理解不同利益相关方的立场，形成从证据、约束和多方利益出发判断问题的习惯。</p><button class="more" data-camp-goto="global">看西班牙田野研究 <span>→</span></button></div>
+  <div><h4>将重复任务转化为 AI 工作流</h4><p>我会将任务拆成明确的步骤，写清规则、交付物与审核标准，再交由 AI 协助执行。并依据业务反馈不断迭代工作流，让经验能够复用，也让产出更稳定。</p><button class="more" data-camp-goto="ai">看 AI 工作流 <span>→</span></button></div>
 </section>
 <section class="sec sec-transfer">
   <p class="kicker">Where I Can Contribute</p>
