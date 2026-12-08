@@ -20,20 +20,20 @@ export const html = `
   <figure class="field-land"><img src="/img/photos/bierzo-land.webp" width="1440" height="960" alt="Red hills of El Bierzo" loading="lazy" decoding="async"></figure>
 </section>
 <section class="sec sec-field">
-  <p class="kicker">Fieldwork</p>
-  <h3 class="big">One field study, three skills</h3>
+  <p class="kicker">Field Research · El Bierzo, Spain</p>
+  <h3 class="big">Into mining communities, finding the different stakes in the&nbsp;transition.</h3>
   <div class="frows">
     <article class="frow" data-reveal>
       <figure><img src="/img/photos/bierzo-team.webp" width="1440" height="960" alt="A group photo in a vineyard during the fieldwork" loading="lazy" decoding="async"></figure>
-      <div><b class="num">01</b><h4>Cross-cultural collaboration</h4><p>I was the only Chinese member of a six-person team. To enter the local community, I learned Spanish before we arrived, and carried out and organized the interviews with teammates from different backgrounds.</p></div>
+      <div><b class="num">01</b><h4>Cross-cultural collaboration and research preparation</h4><p>As the only Chinese member of a six-person research team, I helped organize and write the materials prepared before the fieldwork, and learned basic Spanish before we left, so I could enter the local community and talk with people&nbsp;there.</p></div>
     </article>
     <article class="frow" data-reveal>
       <figure class="collage"><img src="/img/photos/bierzo-hall.webp" width="800" height="1200" alt="Inside a tall industrial building" loading="lazy" decoding="async"><img src="/img/photos/bierzo-cellar.webp" width="1200" height="800" alt="A local wine cellar" loading="lazy" decoding="async"><img src="/img/photos/bierzo-sign.webp" width="1200" height="800" alt="A village restaurant sign: home cooking and tapas" loading="lazy" decoding="async"></figure>
-      <div><b class="num">02</b><h4>Understanding local&nbsp;context</h4><p>Around the transition away from mining, I took part in interviews with residents, retired miners and local business owners, listening to how each described their situation and what they&nbsp;wanted.</p></div>
+      <div><b class="num">02</b><h4>Understanding a place through different groups'&nbsp;accounts</h4><p>Our interviews covered residents, retired miners, local entrepreneurs and others. I paid attention to how they described the effect of the industry's changes on their own lives and, together with what we observed on site, worked out the different interests behind the same issue, rather than explaining local choices from an outsider's view&nbsp;alone.</p></div>
     </article>
     <article class="frow" data-reveal>
       <figure class="fmap-art">${fieldMap({ aria: "Sketch of the story map and the social network map", story: "Story map", extract: "Extractive", care: "Care", tabW: [102, 64], network: "Social network" })}</figure>
-      <div><b class="num">03</b><h4>Turning voices into usable material</h4><p>I took part in filming, and with the team turned the interviews into themes, relationships and places: thematic coding to sort the views, a story map that puts each person's experience back into its geography and landscape, and a social network map that links local organizations by the Sustainable Development Goals they share. The community asked for these maps; we handed them over with a Spanish user guide so people can make their own story&nbsp;maps.</p></div>
+      <div><b class="num">03</b><h4>From interview analysis to results the community can&nbsp;use</h4><p>I took part in filming and in organizing the interview material. With the team, I used thematic coding to sum up each group's concerns, then a story map to show how personal experiences connect to the local environment, and a social network map to trace the sustainable development issues that local organizations&nbsp;share.</p><p>In response to the community's request, the team handed over the maps together with a Spanish user guide, so local members can go on to make their own story maps and the research stays in&nbsp;use.</p></div>
     </article>
   </div>
   ${dayStrip({ title: "Field days", sub: "El Bierzo", prev: "Previous photo", next: "Next photo", strip: "Field days, scroll sideways", alts: ["On the bus to the field", "A rest on a walk", "Gathered around an old tree", "A chair by the window and camera bags", "A village courtyard", "An evening gathering"] })}

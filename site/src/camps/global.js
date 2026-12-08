@@ -59,20 +59,20 @@ export const html = `
   <figure class="field-land"><img src="/img/photos/bierzo-land.webp" width="1440" height="960" alt="El Bierzo 的红色山地" loading="lazy" decoding="async"></figure>
 </section>
 <section class="sec sec-field">
-  <p class="kicker">Fieldwork</p>
-  <h3 class="big">一段田野经历，三种能力</h3>
+  <p class="kicker">Field Research · El Bierzo, Spain</p>
+  <h3 class="big">走进矿业社区，识别转型中的不同诉求。</h3>
   <div class="frows">
     <article class="frow" data-reveal>
       <figure><img src="/img/photos/bierzo-team.webp" width="1440" height="960" alt="田野调查期间在葡萄园里的合影" loading="lazy" decoding="async"></figure>
-      <div><b class="num">01</b><h4>跨文化协作</h4><p>六人团队中我是唯一的中国成员。为了进入当地社区，我提前学习西班牙语，和不同文化背景的队友一起完成访谈与整理。</p></div>
+      <div><b class="num">01</b><h4>跨文化协作<wbr>与研究准备</h4><p>作为六人研究团队中的唯一中国成员，我参与田野调查前置材料整理与撰写，出发前学习基础西班牙语，为进入当地社区、开展交流做准备。</p></div>
     </article>
     <article class="frow" data-reveal>
       <figure class="collage"><img src="/img/photos/bierzo-hall.webp" width="800" height="1200" alt="高大的工业建筑内部" loading="lazy" decoding="async"><img src="/img/photos/bierzo-cellar.webp" width="1200" height="800" alt="当地的酒窖" loading="lazy" decoding="async"><img src="/img/photos/bierzo-sign.webp" width="1200" height="800" alt="村里餐馆的招牌：家常菜与小吃" loading="lazy" decoding="async"></figure>
-      <div><b class="num">02</b><h4>理解本地语境</h4><p>围绕矿业转型，我参与了居民、退矿工人和本地企业主的访谈，听他们分别如何描述自己的处境与诉求。</p></div>
+      <div><b class="num">02</b><h4>从不同群体的叙述中<wbr>理解当地</h4><p>访谈覆盖居民、退休矿工与本地企业家等。我关注他们如何描述产业变化对自身生活的影响，并结合现场观察，理解同一议题背后不同的利益诉求，避免仅凭外部视角解释当地选择。</p></div>
     </article>
     <article class="frow" data-reveal>
       <figure class="fmap-art">${fieldMap({ aria: "故事地图与社会关系图示意", story: "故事地图", extract: "采掘经济", care: "照护经济", tabW: [83, 83], network: "社会关系图" })}</figure>
-      <div><b class="num">03</b><h4>把声音转成可理解的材料</h4><p>我参与影像记录，并和团队一起把访谈整理成主题、关系与空间信息：主题编码归纳观点，故事地图把每个人的经历放回地理与景观中，社会关系图按共同关注的可持续发展目标连接当地组织。这些地图应社区的要求而做，最后连同一份西班牙语使用指南交给社区，让他们之后可以自己制作故事地图。</p></div>
+      <div><b class="num">03</b><h4>从访谈分析<wbr>到社区可用的成果</h4><p>我参与影像记录与访谈材料整理，和团队通过主题编码归纳不同群体的关切，再以故事地图呈现个人经历与当地环境的联系，并以社会关系图梳理组织之间的共同可持续发展议题。</p><p>回应社区需求，团队将地图与西班牙语使用指南一并交付，支持当地成员后续自行制作故事地图，让研究成果能够持续使用。</p></div>
     </article>
   </div>
   ${dayStrip({ title: "田野日常", sub: "Field days", prev: "上一张", next: "下一张", strip: "田野日常组图，可左右滑动", alts: ["去田野的大巴上", "徒步途中休息", "大家围着一棵老树", "窗边的椅子和摄影器材包", "村里的庭院", "傍晚的聚会"] })}
