@@ -15,7 +15,7 @@ export const html = `
   <div><p class="kicker">Who I Am</p>
   <h2>Yue Chen<small>陈越</small></h2>
   <p class="who-role">User perspective / Growth strategy / Product operations</p>
-  <p class="lede">Years of training in economics and interdisciplinary research taught me to break down goals, identify constraints and allocate resources. Product operations internships at both ends of the internet business showed me how the way content is presented shapes what users choose. Leading several new-product go-to-market growth projects on my own on the brand side taught me to turn user insight into concrete strategy and drive cross-team work, campaign launches and business reviews.</p>
+  <p class="lede">Years of training in economics and interdisciplinary research taught me to break down goals, identify constraints and allocate resources. Two product operations internships in the internet industry showed me how the way content is presented shapes what users choose. Leading several new-product go-to-market growth projects on my own on the brand side taught me to turn user insight into concrete strategy and drive cross-team work, campaign launches and business reviews.</p>
   <p class="lede">I'm good at turning complex problems into clear judgments and workable plans. Through writing, photography and AI-assisted creation I keep sharpening how I observe and express things, and I turn what works into reusable workflows.</p></div>
 </header>
 <section class="sec who-two">

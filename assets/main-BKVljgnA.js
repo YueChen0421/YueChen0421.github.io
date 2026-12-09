@@ -586,7 +586,7 @@ ${Ys(kn,{kicker:"成片一览",lede:"每期约 3 分钟，没有旁白，文字�
   <div><p class="kicker">Who I Am</p>
   <h2>陈越<small>Yue Chen</small></h2>
   <p class="who-role">用户视角 / 增长策略 / 产品运营</p>
-  <p class="lede">多年经济学与跨学科研究训练，让我习惯拆解目标、识别约束、分配资源；互联网行业的两端产品运营实习，让我理解内容呈现如何影响用户选择；在品牌方独立负责的多个新品 GTM 增长项目，则让我将用户洞察转化为具体策略，推进跨团队协作、活动上线与业务复盘。</p>
+  <p class="lede">多年经济学与跨学科研究训练，让我习惯拆解目标、识别约束、分配资源；互联网行业的两段产品运营实习，让我理解内容呈现如何影响用户选择；在品牌方独立负责的多个新品 GTM 增长项目，则让我将用户洞察转化为具体策略，推进跨团队协作、活动上线与业务复盘。</p>
   <p class="lede">我擅长把复杂问题整理成清晰的判断和可执行方案，也持续通过写作、摄影与 AI 创作，提升观察与表达能力，并将有效经验沉淀为可复用工作流。</p></div>
 </header>
 <section class="sec who-two">
@@ -984,7 +984,7 @@ ${Ys(Hn,{kicker:"The Finished Films",lede:"Each episode runs about three minutes
   <div><p class="kicker">Who I Am</p>
   <h2>Yue Chen<small>陈越</small></h2>
   <p class="who-role">User perspective / Growth strategy / Product operations</p>
-  <p class="lede">Years of training in economics and interdisciplinary research taught me to break down goals, identify constraints and allocate resources. Product operations internships at both ends of the internet business showed me how the way content is presented shapes what users choose. Leading several new-product go-to-market growth projects on my own on the brand side taught me to turn user insight into concrete strategy and drive cross-team work, campaign launches and business reviews.</p>
+  <p class="lede">Years of training in economics and interdisciplinary research taught me to break down goals, identify constraints and allocate resources. Two product operations internships in the internet industry showed me how the way content is presented shapes what users choose. Leading several new-product go-to-market growth projects on my own on the brand side taught me to turn user insight into concrete strategy and drive cross-team work, campaign launches and business reviews.</p>
   <p class="lede">I'm good at turning complex problems into clear judgments and workable plans. Through writing, photography and AI-assisted creation I keep sharpening how I observe and express things, and I turn what works into reusable workflows.</p></div>
 </header>
 <section class="sec who-two">
