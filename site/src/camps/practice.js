@@ -233,8 +233,8 @@ const scenes = {
 export const bill = (cards) =>
   `<div class="bill">${cards
     .map(
-      ([id, name, role, focus], i) =>
-        `<button data-goto="${id}" style="--bc:${stops[id].C};--bt:${stops[id].T}"><span class="bill-card"><span class="bill-top"><svg class="bill-scene" viewBox="0 0 216 96" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${scenes[id]}</svg><svg class="bill-solo" viewBox="0 0 120 120" aria-hidden="true">${icons[id]}</svg><b>${two(i + 1)}</b></span><span class="bill-body"><strong>${name}</strong><span class="bill-role">${role.replace(" · ", "<br>")}</span><em>${focus}</em></span></span></button>`,
+      ([id, name, role, focus, go], i) =>
+        `<button data-goto="${id}" style="--bc:${stops[id].C};--bt:${stops[id].T}"><span class="bill-card"><span class="bill-top"><svg class="bill-scene" viewBox="0 0 216 96" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${scenes[id]}</svg><svg class="bill-solo" viewBox="0 0 120 120" aria-hidden="true">${icons[id]}</svg><b>${two(i + 1)}</b></span><span class="bill-body"><strong>${name}</strong><span class="bill-role">${role.replace(" · ", "<br>")}</span><em>${focus}</em><span class="bill-go">${go}<i>→</i></span></span></span></button>`,
     )
     .join("")}</div>`;
 
@@ -247,20 +247,20 @@ export const tabs = [
 export const html = `
 <header class="cover cover-practice">
   <p class="kicker">Content Operations & Entrepreneurship</p>
-  <h2>从内容分发到商业实践，用数据优化运营，让创意落地。</h2>
-  <p class="lede">在小红书，我围绕奥运专题优化内容分发、搭建活动履约流程；在哔哩哔哩，我结合用户画像与投放反馈，优化内容推荐与流量配置；在一折，我与伙伴探索知识型脱口秀，推动演出从校园试演走向商业化。这些经历让我积累了内容策略、数据分析、流程设计与项目推进能力。</p>
+  <h2>在内容平台<wbr>优化分发与推荐，在真实市场中<wbr>探索内容的商业价值。</h2>
+  <p class="lede">从小红书的奥运会专项、哔哩哔哩的大会员策略，到参与创办知识型脱口秀品牌，我持续探索：什么内容值得推荐，如何让目标用户愿意参与，以及怎样让内容获得持续经营的机会。</p>
   ${bill([
-    ["rednote", "小红书", "运动户外组 · 产品运营实习", "内容分发优化与活动流程搭建"],
-    ["bilibili", "哔哩哔哩", "大会员中心 · 产品运营实习", "用户画像分析与流量配置优化"],
-    ["onefold", "一折", "知识型脱口秀 · 联合创始人之一", "内容产品探索与商业演出落地"],
+    ["rednote", "小红书", "运动户外组 · 产品运营实习", "<span>让优质内容</span><wbr><span>获得更有效的分发</span>", "查看内容分发<wbr>与活动实践"],
+    ["bilibili", "哔哩哔哩", "大会员中心 · 产品运营实习", "<span>结合用户偏好，</span><span>优化内容推荐</span>", "查看推荐策略<wbr>与数据分析"],
+    ["onefold", "一折", "知识型脱口秀 · 联合创始人", "<span>从校园试演，</span><span>走向商业演出</span>", "查看内容创业<wbr>与经营实践"],
   ])}
 </header>
 
 <section id="rednote" class="sec">
   <div class="plat-head">
     <div><p class="kicker">Internship / RedNote</p>
-    <h3 class="big">小红书：运动户外组</h3>
-    <p class="lede">产品运营实习。参与巴黎奥运会「大家运动会」项目，负责奥运笔记的入池与投放协作，并搭建品牌方奖品的发放流程。</p></div>
+    <h3 class="big">小红书<span class="sq">：</span>运动户外产品运营</h3>
+    <p class="lede">参与巴黎奥运会「大家运动会」项目，围绕内容筛选、推荐素材优化与活动奖励发放展开运营实践：结合互动数据与用户画像判断内容价值，通过投放反馈优化呈现，并搭建支撑大规模发奖的信息核验与跟进流程。</p></div>
     <figure class="plat-art">${feed}</figure>
   </div>
   <div class="lessons">

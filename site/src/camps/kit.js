@@ -65,9 +65,6 @@ export const steps = (items) =>
 export const outcome = (text) =>
   `<div class="outcome"><b>R</b><div><h4>${L.r}</h4><p>${text}</p></div></div>`;
 
-// A small line that says what a number measures.
-export const note = (text) => `<p class="src-note">${text}</p>`;
-
 export const tags = (items) =>
   `<p class="skills"><b>${L.skills}</b>${items.map((t, i) => (i ? `<em><i>×</i><span>${t}</span></em>` : `<span>${t}</span>`)).join("")}</p>`;
 

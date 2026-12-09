@@ -209,8 +209,6 @@
 .skills i { font-style: normal; color: var(--c); font-size: 13px; }
 .skills em { display: inline-flex; align-items: center; gap: 10px; font-style: normal; }
 .skills b { font-size: 13px; font-weight: 600; color: var(--soft); margin-right: 4px; }
-.src-note { margin: 4px 0 18px; padding-left: 12px; border-left: 2px solid var(--c-tint); font-size: 13px !important; line-height: 1.7 !important; color: #7c8682 !important; max-width: 46em; }
-.verdict small { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: #8a6a1f; }
 .t-tag { font-size: 12px !important; line-height: 1.4 !important; letter-spacing: 0.04em; color: #8a948f !important; margin: 0 0 4px !important; }
 .t-have .t-tag + h4 { margin-top: 0; }
 .t-have .t-line + .t-tag { margin-top: 10px !important; }
@@ -542,7 +540,9 @@
 /* Chinese quotation marks follow clreq: the opening mark hangs into the margin so every line starts flush,
    and a closing pair such as 。” shares 1.5 em (§6.3.2.2) because the first mark is set half-width. */
 :lang(zh) .demo .quote { text-indent: -1em; }
+/* .sq sets one mark half-width; the RedNote title uses it on its colon, with a quarter em of air after it, to stay on one line beside the drawing. */
 .sq { font-feature-settings: "halt"; }
+.plat-head .sq { margin-right: 0.25em; }
 .run { align-self: flex-start; margin-top: auto; padding: 11px 20px; border-radius: 99px; background: #0e5f4b; color: #fff; font-size: 14px; }
 .run:hover { background: #0c2f2c; }
 .demo-out { padding: 26px; background: #0c2f2c; container: demo-out / inline-size; }
@@ -719,33 +719,6 @@
 .ask span { display: block; opacity: 0; transform: translateX(-24px); transition: opacity 0.7s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .in .ask span { opacity: 1; transform: none; }
 .in .ask span:nth-child(2) { transition-delay: 0.45s; color: var(--c); }
-.stops { display: grid; gap: 22px; }
-.stop { display: grid; grid-template-columns: 42% 1fr; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 18px 44px #0c22491a; position: relative; }
-.stop::after { content: ""; position: absolute; left: 42%; top: 0; bottom: 0; border-left: 2px dashed #ccdcf2; }
-.stop-art { display: grid; place-items: center; min-height: 250px; padding: 20px; }
-.stop > div:last-child { padding: 30px clamp(20px, 4cqw, 36px); align-self: center; }
-/* Place name and its label sit side by side; when the card is too narrow the whole label drops to a second line. */
-.place { display: flex; flex-wrap: wrap; column-gap: 10px; font-size: 13px !important; line-height: 1.5 !important; margin-bottom: 10px !important; }
-.place b { letter-spacing: 0.06em; color: var(--c-deep); }
-.stop h4 { font: 700 21px/1.45 var(--serif); margin-bottom: 8px; }
-.s-edi .stop-art { background: #eaf0dc; }
-.s-bil .stop-art { background: #d8e6fa; }
-.s-edi svg { width: 100%; max-width: 250px; overflow: visible; }
-.s-edi path { fill: none; stroke: #4e6b36; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.s-edi .pan { fill: #8fb061; stroke: none; }
-.s-edi .w1 { fill: #e8873a; }
-.s-edi .w2 { fill: #2f6fc4; }
-.s-edi .pin { fill: #4e6b36; }
-.beam { transform-origin: 120px 44px; animation: tip 5s ease-in-out infinite alternate; }
-@keyframes tip { from { transform: rotate(-7deg); } to { transform: rotate(6deg); } }
-.sub { width: min(260px, 100%); border-radius: 14px; overflow: hidden; background: #16407f; box-shadow: 0 12px 26px #0c224933; }
-.sub-pic { position: relative; height: 130px; background: linear-gradient(#ffd9a0, #ff9f7d); overflow: hidden; }
-.sub-pic i { position: absolute; bottom: -40px; width: 120px; height: 90px; border-radius: 50%; background: #2f6fc4; }
-.sub-pic i:nth-child(2) { left: 80px; bottom: -52px; background: #1b4fa0; width: 160px; }
-.sub-pic i:nth-child(3) { left: auto; right: 30px; bottom: 74px; width: 34px; height: 34px; background: #fff3cf; }
-.sub p { position: relative; height: 50px; }
-.sub p span { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 15px; animation: swap 5s infinite; }
-.sub p span + span { animation-delay: -2.5s; }
 /* El Bierzo fieldwork: landscape, three skill rows, map drawing, field-day strip. */
 .field-land { margin: 30px 0 0; border-radius: 20px; overflow: hidden; aspect-ratio: 2 / 1; box-shadow: 0 18px 44px #0c22491f; }
 .field-land img, .frow img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -757,6 +730,14 @@
 .frow .num { font: 700 15px/1 var(--serif); letter-spacing: 0.04em; color: var(--c); }
 .frow h4 { font: 700 clamp(20px, 3.4cqw, 26px)/1.45 var(--serif); margin: 10px 0 8px; }
 .frow p + p { margin-top: 12px; }
+/* Edinburgh: three photos of the city beside the degree, then what the year trained. */
+.degree .school { font-size: 13px; line-height: 1.5; font-weight: 600; letter-spacing: 0.06em; color: var(--c-deep); text-align: start; }
+.degree .school small { display: block; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--soft); }
+.degree .msc { font-size: 14px; }
+.degree dl { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hair); }
+.degree dt { font: 700 clamp(20px, 3.4cqw, 26px)/1.3 var(--serif); color: var(--c-deep); }
+.degree dd { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--soft); }
+.sec-edi .frow { margin-top: 30px; }
 .collage { display: grid; grid-template-columns: 1fr 1.3fr; grid-template-rows: 1fr 1fr; gap: 6px; }
 .collage img { min-height: 0; }
 .collage img:first-child { grid-row: span 2; }
@@ -784,10 +765,7 @@
 .sec-field .reels { margin-top: clamp(44px, 7cqw, 60px); }
 .days header { grid-template-columns: 1fr auto; }
 .days .strip figure { background: #dde8f6; box-shadow: 0 12px 24px -8px #0c22493d; }
-.stops-sec .stops { margin-top: 30px; }
-.lede.close { margin-top: 34px; padding-left: 16px; border-left: 3px solid var(--c); }
 
-@keyframes swap { 0%, 4% { opacity: 0; transform: translateY(8px); } 10%, 46% { opacity: 1; transform: none; } 52%, 100% { opacity: 0; transform: translateY(-8px); } }
 
 /* ---------- About ---------- */
 .cover-about { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(22px, 5cqw, 44px); align-items: center; padding-top: 80px; background: linear-gradient(160deg, #fff1df, #f9dcc0); }
@@ -880,11 +858,8 @@
   .reel h4 small { display: block; margin: 6px 0 0; }
   .thread { margin-top: 18px !important; }
   .cover-globe { --narrow: 1; min-height: 0; padding-bottom: calc(min(38cqw, 165px) * 1.82 + 28px); }
-  .stop { grid-template-columns: 1fr; }
   .frow, .frow:nth-child(even) { grid-template-columns: 1fr; gap: 14px; }
   .frow:nth-child(even) figure { order: 0; }
-  .stop::after { display: none; }
-  .stop-art { min-height: 210px; }
   .cover-about { grid-template-columns: 1fr; }
   .cover-about figure { aspect-ratio: 1 / 1; }
   .cover-about img { object-position: 50% 22%; }
@@ -920,7 +895,6 @@
   .fm-edge { stroke-dashoffset: 0; }
   .demo-out dd { clip-path: none; }
   .vis-flip i, .ctr i { transform: none; }
-  .sub p span + span { display: none; }
 }
 
 /* ---------- A case in four parts: S and T cards, A steps, R outcome ---------- */
@@ -987,6 +961,8 @@
 
 /* ---------- Internships & start-up ---------- */
 .cover-practice { background: linear-gradient(180deg, #fffcf7 0%, #f8f1e6 100%); }
+/* The Chinese headline's sixteen-character clause takes the English scale, so it keeps one line on a desktop. */
+:lang(zh) .cover-practice h2 { font-size: clamp(25px, 4.6cqw, 38px); }
 .cover-practice .kicker { color: #8a7a62; }
 /* The intro runs as wide as the heading and the cards below it. */
 .cover-practice .lede { max-width: none; }
@@ -1000,7 +976,7 @@
 .bill-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bill-solo { display: none; }
 .bill b { position: absolute; left: 20px; top: 18px; font: 700 15px/1 var(--serif); letter-spacing: 0.04em; color: var(--bc); }
-.bill-body { display: block; padding: 16px 20px 20px; }
+.bill-body { display: flex; flex-direction: column; padding: 16px 20px 20px; }
 .bill strong { display: block; font: 700 22px/1.3 var(--serif); }
 .bill-role { display: block; margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--soft); }
 /* English role lines run longer; a little less padding keeps each on one line in a three-up row. */
@@ -1008,6 +984,13 @@
 :lang(en) .bill b { left: 16px; }
 :lang(en) .bill-role { font-size: 12px; }
 .bill em { display: block; margin-top: 14px; padding-top: 10px; border-top: 1px solid #23302d14; font-style: normal; font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--ink); text-wrap: balance; }
+/* The entry label sits at the foot of each card, so the three labels line up whatever the headline length. */
+.bill-go { margin-top: auto; padding-top: 12px; font-size: 13px; line-height: 1.6; color: var(--bc); }
+.bill-go i { display: inline-block; margin-left: 6px; font-style: normal; transition: transform 0.25s; }
+:lang(zh) .bill em, :lang(zh) .bill-go { word-break: keep-all; overflow-wrap: anywhere; }
+/* Side by side, each Chinese card headline runs on two lines, one phrase a line; stacked, it runs on. */
+@container reader (width > 620px) { :lang(zh) .bill em > span { display: block; } .bill em wbr { display: none; } }
+.bill button:hover .bill-go i { transform: translateX(4px); }
 
 .plat-head { display: grid; grid-template-columns: 1fr minmax(0, 260px); gap: clamp(18px, 4cqw, 36px); align-items: center; }
 .plat-head .big { margin-bottom: 12px; }

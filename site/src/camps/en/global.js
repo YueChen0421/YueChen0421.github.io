@@ -4,7 +4,7 @@ export { mount } from "../global.js";
 
 export const tabs = [
   ["bierzo", "El Bierzo"],
-  ["beyond", "Beyond the field"],
+  ["edinburgh", "Edinburgh"],
 ];
 
 export const html = `
@@ -38,19 +38,15 @@ export const html = `
   </div>
   ${dayStrip({ title: "Field days", sub: "El Bierzo", prev: "Previous photo", next: "Next photo", strip: "Field days, scroll sideways", alts: ["On the bus to the field", "A rest on a walk", "Gathered around an old tree", "A chair by the window and camera bags", "A village courtyard", "An evening gathering"] })}
 </section>
-<section id="beyond" class="sec stops-sec">
-  <p class="kicker">Training and expression</p>
-  <h3 class="big">Beyond the field</h3>
-  <p class="lede">Two other experiences train the same skill: economics taught me to see trade-offs, and bilingual content has me practice saying one thing another way for different people.</p>
-  <div class="stops">
-  <article class="stop s-edi" data-reveal>
-    <div class="stop-art"><svg viewBox="0 0 240 170" aria-hidden="true"><path d="M120 40V142M92 148h56" class="post"/><g class="beam"><path d="M40 46H200"/><path d="M40 46 22 92H58ZM200 46 182 92h36Z"/><path class="pan" d="M18 92h44q-4 16 -22 16t-22 -16ZM178 92h44q-4 16 -22 16t-22 -16Z"/><circle cx="40" cy="80" r="10" class="w1"/><circle cx="192" cy="82" r="7" class="w2"/><circle cx="208" cy="82" r="7" class="w2"/></g><circle cx="120" cy="40" r="7" class="pin"/></svg></div>
-    <div><p class="place"><b>EDINBURGH</b>Economics training</p><h4>Weighing choices, costs and constraints together</h4><p>Training in ecological economics taught me to compare trade-offs under different goals, and to ask, behind a good-looking metric, who gains and who bears the&nbsp;cost.</p></div>
+<section id="edinburgh" class="sec sec-edi">
+  <p class="kicker">Learning & Living in Edinburgh</p>
+  <h3 class="big">Learning in a different setting, widening how I see a&nbsp;problem.</h3>
+  <p class="lede">During my MSc in Ecological Economics at the University of Edinburgh, I completed my courses and research entirely in English and graduated with Distinction. Interdisciplinary training taught me to analyze a problem through economic, social and environmental factors together. Studying and living abroad and working in an international team made me more attentive to how people from different backgrounds express themselves, how they live and what their choices rest on. Together these are my foundation in language, research and collaboration for global&nbsp;business.</p>
+  <article class="frow edi" data-reveal>
+    <figure class="collage"><img src="/img/edinburgh.webp" width="640" height="853" alt="An Edinburgh street and clock tower at dusk" loading="lazy" decoding="async"><img src="/img/photos/uk1.webp" width="1440" height="960" alt="A street in Edinburgh" loading="lazy" decoding="async"><img src="/img/gallery.webp" width="960" height="640" alt="A red gallery room in an art museum" loading="lazy" decoding="async"></figure>
+    <div class="degree"><p class="school">The University of Edinburgh</p><h4>MSc Ecological Economics</h4><dl><div><dt>Distinction</dt><dd>Degree result</dd></div><div><dt>Top 3%</dt><dd>Programme rank</dd></div></dl></div>
   </article>
-  <article class="stop s-bil" data-reveal>
-    <div class="stop-art"><div class="sub"><div class="sub-pic"><i></i><i></i><i></i></div><p><span>换一种说法</span><span>Say it another way</span></p></div></div>
-    <div><p class="place"><b>BILINGUAL CONTENT</b>Chinese and&nbsp;English</p><h4>Fitting the message to language and&nbsp;platform</h4><p>In my science-explainer workflow, the Chinese and English versions keep the same facts and storyline, while titles, sentence length and wording are adjusted for each and the subtitle reading pace is&nbsp;checked.</p><button class="more" data-camp-goto="ai:science">See the explainer workflow <span>→</span></button></div>
-  </article>
-  </div>
-  <p class="lede close">I want to move into international growth and global user businesses, and keep learning what shapes purchase, understanding and trust in different markets.</p>
+  <div class="trio"><div><h4>Academic work in English</h4><p>Coursework, source analysis and research writing were all done in English, and I use English as a working&nbsp;language.</p></div>
+  <div><h4>Interdisciplinary analysis</h4><p>Ecological economics studies the economy together with environmental and social questions. It taught me to compare trade-offs under different goals and to ask who gains and who bears the&nbsp;cost.</p></div>
+  <div><h4>Cross-cultural adaptation and teamwork</h4><p>I studied and lived independently abroad and completed fieldwork in Spain in a six-person international team, which gave me experience entering unfamiliar settings and working with people from different backgrounds.</p></div></div>
 </section>`;

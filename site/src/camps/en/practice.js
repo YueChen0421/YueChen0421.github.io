@@ -11,20 +11,20 @@ export const tabs = [
 export const html = `
 <header class="cover cover-practice">
   <p class="kicker">Content Operations & Entrepreneurship</p>
-  <h2>From content distribution to business practice: data to sharpen operations, and ideas brought to&nbsp;life.</h2>
-  <p class="lede">At RedNote I improved content distribution for the Olympics campaign and built the prize fulfilment process. At bilibili I tuned content recommendations and traffic allocation using user profiles and campaign feedback. At OneFold, my partners and I explored knowledge-based stand-up and took it from campus trial shows to commercial performances. Along the way I built skills in content strategy, data analysis, process design and project&nbsp;delivery.</p>
+  <h2>Improving distribution and recommendation on content platforms, and testing the business value of content in a real&nbsp;market.</h2>
+  <p class="lede">From RedNote's Olympics campaign and bilibili's premium membership strategy to co-founding a knowledge stand-up brand, I keep exploring what content deserves to be recommended, how to make the right users want to take part, and how content can earn the chance to run as a lasting&nbsp;business.</p>
   ${bill([
-    ["rednote", "RedNote", "Sports & Outdoors · Product operations intern", "Content distribution and campaign processes"],
-    ["bilibili", "bilibili", "Premium Membership Center · Product operations intern", "User profiling and traffic allocation"],
-    ["onefold", "OneFold", "Knowledge stand-up · A co-founder", "Content product and commercial shows"],
+    ["rednote", "RedNote", "Sports & Outdoors · Product operations intern", "Getting good content distributed more&nbsp;effectively", "See distribution and campaign work"],
+    ["bilibili", "bilibili", "Premium Membership Center · Product operations intern", "Tuning recommendations to what users&nbsp;prefer", "See recommendation strategy and data"],
+    ["onefold", "OneFold", "Knowledge stand-up · Co-founder", "From campus trial shows to commercial&nbsp;performances", "See the start-up and its operations"],
   ])}
 </header>
 
 <section id="rednote" class="sec">
   <div class="plat-head">
     <div><p class="kicker">Internship / RedNote</p>
-    <h3 class="big">RedNote: <span class="nw">Sports & Outdoors</span></h3>
-    <p class="lede">Product operations intern on the Paris Olympics campaign <i>Sports Day for Everyone</i>. I sorted Olympic notes into the recommendation pool, worked on their distribution, and built the prize fulfilment process for brand partners.</p></div>
+    <h3 class="big">RedNote: <span class="nw">Sports & Outdoors</span> <span class="nw">Product Operations</span></h3>
+    <p class="lede">On the Paris Olympics campaign <i>Sports Day for Everyone</i>, my operations work covered content selection, recommendation creatives and prize fulfilment: I judged the value of content from engagement data and user profiles, refined how it was presented from campaign feedback, and built the information checks and follow-up process behind prize delivery at&nbsp;scale.</p></div>
     <figure class="plat-art">${feed}</figure>
   </div>
   <div class="lessons">

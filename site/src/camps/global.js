@@ -43,7 +43,7 @@ export const dayStrip = (t) => `
 
 export const tabs = [
   ["bierzo", "El Bierzo 田野"],
-  ["beyond", "田野之外"],
+  ["edinburgh", "爱丁堡学习与生活"],
 ];
 
 export const html = `
@@ -77,21 +77,17 @@ export const html = `
   </div>
   ${dayStrip({ title: "田野日常", sub: "Field days", prev: "上一张", next: "下一张", strip: "田野日常组图，可左右滑动", alts: ["去田野的大巴上", "徒步途中休息", "大家围着一棵老树", "窗边的椅子和摄影器材包", "村里的庭院", "傍晚的聚会"] })}
 </section>
-<section id="beyond" class="sec stops-sec">
-  <p class="kicker">Beyond the field</p>
-  <h3 class="big">田野之外</h3>
-  <p class="lede">还有两段经历，练的是同一种能力：经济学训练让我看清取舍，双语创作让我练习对不同的人换一种说法。</p>
-  <div class="stops">
-  <article class="stop s-edi" data-reveal>
-    <div class="stop-art"><svg viewBox="0 0 240 170" aria-hidden="true"><path d="M120 40V142M92 148h56" class="post"/><g class="beam"><path d="M40 46H200"/><path d="M40 46 22 92H58ZM200 46 182 92h36Z"/><path class="pan" d="M18 92h44q-4 16 -22 16t-22 -16ZM178 92h44q-4 16 -22 16t-22 -16Z"/><circle cx="40" cy="80" r="10" class="w1"/><circle cx="192" cy="82" r="7" class="w2"/><circle cx="208" cy="82" r="7" class="w2"/></g><circle cx="120" cy="40" r="7" class="pin"/></svg></div>
-    <div><p class="place"><b>EDINBURGH</b>经济学训练</p><h4>同时看选择、成本与约束</h4><p>生态经济学训练让我习惯比较不同目标下的取舍，也会追问一个漂亮指标背后，谁获得收益、谁承担成本。</p></div>
+<section id="edinburgh" class="sec sec-edi">
+  <p class="kicker">Learning & Living in Edinburgh</p>
+  <h3 class="big">在不同的环境中学习，拓展理解问题的视角。</h3>
+  <p class="lede">在爱丁堡大学攻读生态经济学硕士期间，我在全英文环境中完成课程与研究，最终获得 Distinction。跨学科训练让我习惯结合经济、社会与环境因素分析问题；海外学习生活与国际团队合作，则让我更关注不同背景下的表达方式、生活条件与选择依据。这些经历构成了我面向全球业务发展的语言、研究与协作基础。</p>
+  <article class="frow edi" data-reveal>
+    <figure class="collage"><img src="/img/edinburgh.webp" width="640" height="853" alt="傍晚的爱丁堡街道与钟楼" loading="lazy" decoding="async"><img src="/img/photos/uk1.webp" width="1440" height="960" alt="爱丁堡街景" loading="lazy" decoding="async"><img src="/img/gallery.webp" width="960" height="640" alt="美术馆的红色展厅" loading="lazy" decoding="async"></figure>
+    <div class="degree"><p class="school">The University of Edinburgh<small>爱丁堡大学</small></p><h4>生态经济学硕士</h4><p class="msc">MSc Ecological Economics</p><dl><div><dt>Distinction</dt><dd>学位等级</dd></div><div><dt>前 3%</dt><dd>专业排名</dd></div></dl></div>
   </article>
-  <article class="stop s-bil" data-reveal>
-    <div class="stop-art"><div class="sub"><div class="sub-pic"><i></i><i></i><i></i></div><p><span>换一种说法</span><span>Say it another way</span></p></div></div>
-    <div><p class="place"><b>BILINGUAL CONTENT</b>双语创作</p><h4>让表达适应语言与平台</h4><p>科普工作流中，中英文保留一致的事实与主线，标题、句长和措辞分别调整，并检查字幕阅读节奏。</p><button class="more" data-camp-goto="ai:science">看科普工作流 <span>→</span></button></div>
-  </article>
-  </div>
-  <p class="lede close">我希望进入出海增长与全球用户业务，继续学习不同市场中影响购买、理解与信任的因素。</p>
+  <div class="trio"><div><h4>英文学术与信息处理</h4><p>课程学习、资料分析与研究写作都在全英文环境中完成，英语可以作为工作语言。</p></div>
+  <div><h4>跨学科分析</h4><p>生态经济学把经济与环境、社会议题放在一起研究，让我习惯比较不同目标下的取舍，追问谁获得收益、谁承担成本。</p></div>
+  <div><h4>跨文化适应与协作</h4><p>在海外独立学习与生活，并在六人国际团队中完成西班牙田野研究，积累了进入陌生环境、与不同背景的人共事的经验。</p></div></div>
 </section>`;
 
 const places = [

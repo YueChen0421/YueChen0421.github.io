@@ -58,7 +58,7 @@ These audit hits are harmless and were already there:
 - the lane-track dots, the peach stage drawing and the price stamp;
 - the awning stripes on the business cover;
 - count/caption overlaps in the business figures;
-- the global view's `.sub-pic` hills and `.ask` lines.
+- the global view's `.ask` lines.
 
 ## Open items
 
