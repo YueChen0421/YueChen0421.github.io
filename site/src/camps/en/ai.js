@@ -45,7 +45,7 @@ export const html = `
     <div class="demo-in"><p class="demo-cap">INPUT · A negative review</p><p class="quote">"They promised a co-branded paper bag, but the store said it was packed and they'd run out. Ridiculous."</p><button class="run">Run the skill <span>▸</span></button></div>
     <div class="demo-out"><p class="demo-cap">OUTPUT · Appeal in the Meituan back end</p><dl>
       <div><dt>Scenario</dt><dd>Big co-branded promotion · paper bags ran out</dd></div>
-      <div><dt>Reason</dt><dd>Not the store's fault: head-office campaign rules set the bag limit</dd></div>
+      <div><dt>Type</dt><dd>Not the merchant's fault: head-office campaign rules set the bag limit</dd></div>
       <div><dt>Appeal text</dt><dd>The co-branded paper bag was a limited gift, and the Mini Program campaign page said in advance that supplies were limited. The number of bags was set by the brand's campaign rules, not by the store's service, so we ask for this review to be removed.</dd></div></dl></div>
   </div>
   <div class="pair"><div><h4>What I contributed</h4><p>I turned business experience into rules and input and output formats, so that AI applies one standard across a whole batch of records.</p></div>

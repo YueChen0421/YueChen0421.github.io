@@ -50,13 +50,13 @@ export const LEMON = {
   bits: [[46, 122, 8, "#fff3c4"], [76, 150, 9, "#fff3c4"]],
 };
 
-// The parts of a case, in her STAR order: context (the challenge and her role, each [heading, lead line, text]),
+// The parts of a case, in her STAR order (the letters themselves are never shown): context (the challenge and her role, each [heading, lead line, text]),
 // steps (A, each [title, text, lead line]), a trade-off chain, outcome (R).
 export const context = (cards) =>
   `<div class="ctx">${cards.map(([h, lead, text]) => `<div><h4>${h}</h4><p class="ctx-lead">${lead}</p><p>${text}</p></div>`).join("")}</div>`;
 
 export const steps = (items) =>
-  `<p class="acts-cap"><b>A</b>${L.a}</p><ol class="steps n${items.length}">${items
+  `<p class="acts-cap">${L.a}</p><ol class="steps n${items.length}">${items
     .map(([k, v, lead]) => `<li><b>${k}</b>${lead ? `<em class="step-lead">${lead}</em>` : ""}<span>${v}</span></li>`)
     .join("")}</ol>`;
 
@@ -73,7 +73,11 @@ export const tradeoff = (t) => `<div class="trade" data-reveal>
 </div>`;
 
 export const outcome = (text) =>
-  `<div class="outcome"><b>R</b><div><h4>${L.r}</h4><p>${text}</p></div></div>`;
+  `<div class="outcome"><h4>${L.r}</h4><p>${text}</p></div>`;
+
+// Numbered points after a case's drawing: [title, [paragraph, ...]].
+export const points = (items) =>
+  `<ol class="steps points n${items.length}">${items.map(([k, paras]) => `<li><b>${k}</b>${paras.map((p) => `<span>${p}</span>`).join("")}</li>`).join("")}</ol>`;
 
 // Numbers count up once when they scroll into view.
 export const count = (to, decimals = 0) =>

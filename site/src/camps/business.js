@@ -1,4 +1,4 @@
-import { cup, PEACH, RUBY, LEMON, steps, count, context, outcome, tradeoff } from "./kit.js";
+import { cup, PEACH, RUBY, LEMON, steps, count, context, outcome, tradeoff, points } from "./kit.js";
 
 // Drawings shared with the English page (en/business.js).
 export const seeds = () => {
@@ -17,17 +17,16 @@ export const seeds = () => {
 export const ringLength = 2 * Math.PI * 90,
   outerLength = 2 * Math.PI * 104;
 
-// Peach stage: who gets which offer. A purchase-history gate on the left fans out to three rows,
-// highest offer first; each row is a state, its coupon and how the coupon is issued. The rail on the
-// right carries the two capped coupons down to the fallback row. t holds the labels of either language.
+// Peach stage: who gets which offer. A purchase-history gate on the left points into three rows,
+// highest offer first; each row is a state, its coupon and how the coupon is issued.
+// t holds the labels of either language.
 const how = (items) => items.map(([k, text]) => `<li${k ? ` data-k="${k}"` : ""}>${text}</li>`).join("");
 export const tiers = (t) => `<div class="tiers">
   <p class="tier-h h1"><b>01</b>${t.heads[0]}</p>
   <div class="gate"><svg viewBox="0 0 40 34" aria-hidden="true"><path d="M3 3h34L24 18v11l-8 3V18Z"/></svg><p>${t.gate[0]}</p><i></i><p class="gate-out">${t.gate[1]}</p></div>
-  <svg class="fork" viewBox="0 0 26 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C13 60 13 20 26 20M0 60H26M0 60C13 60 13 100 26 100" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+  <div class="fork" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
   <div class="tier-heads"><p class="tier-h h2"><b>02</b>${t.heads[1]}</p><p class="tier-h h3"><b>03</b>${t.heads[2]}</p></div>
   ${t.rows.map(([who, gift, rank, color, items], i) => `<div class="tier" style="--lane:${color};--r:${i + 2};--i:${i}"><p class="t-who">${who}</p><p class="ticket"><span>${gift}<small>${rank}</small></span></p><ul class="t-how">${how(items)}</ul></div>`).join("")}
-  <div class="rail" aria-hidden="true"><i></i></div>
 </div>`;
 
 export const prices = ["15.9", "14.9", "13.9", "12.9"],
@@ -95,13 +94,13 @@ export const html = `
   <div class="thinks">
     <article class="think" data-reveal>
       <div class="vis vis-flip">
-        <span class="tag">同轮对照</span><span class="tag">弹窗点击率</span><span class="tag">下单率</span>
+        <span class="tag">同轮对照</span><span class="tag">弹窗点击率</span><span class="tag">指定品下单率</span>
         <span>8 折券</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>2.47%</em><i style="--w:80.2%"></i></p>
         <span>10.9 元</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>3.08%</em><i style="--w:100%"></i></p>
-        <small>下单率 = 指定品下单人数 / 成功触达人数</small>
+        <small>指定品下单率 = 指定品下单人数 / 点击人数</small>
       </div>
       <h4><b>01</b>沿着转化链路，判断策略是否有效。</h4>
-      <p>芭乐项目中，8 折券的点击率更高，但 10.9 元方案在点击后的购买转化更好。我将两种方案统一到“成功触达后，有多少人购买指定新品”来比较，发现 10.9 元方案的下单率更高。因此，策略评价需要同时看触达、点击与购买，判断优势最终能否传递到成交。</p>
+      <p>芭乐项目中，8 折券的点击率更高，但 10.9 元方案在点击后的购买转化更好。我将两种方案统一到“点击后，有多少人购买指定新品”来比较，发现 10.9 元方案的指定品下单率更高。因此，策略评价需要同时看触达、点击与购买，判断优势最终能否传递到成交。</p>
       <blockquote>点击帮助定位问题，完整链路支持策略选择。</blockquote>
     </article>
     <article class="think" data-reveal>
@@ -119,7 +118,7 @@ export const html = `
         <div class="pipe" role="tablist" aria-label="损失环节">
           <button role="tab" data-l="0"><b>曝光</b></button><button role="tab" data-l="1"><b>点击</b></button><button role="tab" data-l="2"><b>下单</b></button>
         </div>
-        <div class="leak-out"><p><span>曝光下降</span>查发布量<br>与投放情况</p><p><span>点击率下降</span>查开头、画面<br>与卖点</p><p><span>下单转化率下降</span>查价格、商品<br>与购买路径</p></div>
+        <div class="leak-out"><p><span class="lk">曝光下降</span>查发布量<br>与投放情况</p><p><span class="lk">点击率下降</span>查开头、画面<br>与卖点</p><p><span class="lk">下单转化率下降</span>查价格、商品<br>与购买路径</p></div>
       </div>
       <h4><b>03</b>先查清销量下降的原因，再决定调整什么。</h4>
       <p>葡萄项目销量回落后，我沿“曝光—点击—下单”逐层排查，判断问题出在触达规模、内容吸引力，还是购买转化。复盘发现，内容集中发布后缺少持续补充，因此将发布节奏与后续内容供给列为下一轮的改进重点。</p>
@@ -141,15 +140,13 @@ export const html = `
   <div class="case-head">
     <p class="kicker">Case 01 / User Growth</p>
     <h3 class="big">桃桃：把合适的权益，交给合适的用户。</h3>
-    <p class="role">我的角色：小程序新品活动负责人</p>
-    <p>我负责季节性新品的小程序增长。把口味偏好、活跃状态和已有权益结合起来，设计分层发券与游戏化承接，让“看到新品”顺畅地走向“愿意尝鲜”。</p>
+    <p class="role">我的角色：小程序新品项目负责人</p>
   </div>
   ${context([
     ["经营难点", "覆盖要广、参与门槛要低，尝鲜还要有动力，怎么兼顾？", "桃桃是季节性回归的新品，小程序承担品牌老用户的尝鲜和消费承接。往年用手动刮刮乐，要用户主动参与；直接发券覆盖广、好控制，但活动感弱。这次要同时平衡覆盖规模与参与门槛、用户需求与优惠力度、首发出杯与后续经营质量。"],
     ["我的职责", "把人群、券、页面和结果串成一套可执行的规则。", "独立负责小程序侧的活动方案、人群与券型设计、触达与设计提需、配置协同、上线监控和复盘，在既定的权益库存和资源下组织首发转化。"],
   ])}
   <div class="stage stage-peach" data-reveal>
-    <p class="stage-cap">两层判断，一套调整机制</p>
     ${tiers({
       heads: ["偏好是否相关", "需要怎样的激励", "上线后怎么调整"],
       gate: ["历史购买记录", "相关口味人群"],
@@ -166,20 +163,10 @@ export const html = `
       <div class="ctr"><p>点单页弹窗 CTR</p><div><i style="--w:100%"></i><em>30.15%</em></div><div class="dim"><i style="--w:78.8%"></i><em>23.77%<small>同类活动参考</small></em></div></div>
     </div>
   </div>
-  ${steps([
-    ["谁该拿什么券", "先用历史购买记录筛出口味相关的人群，再按用户状态配权益：没买过指定桃桃产品的用户，小比例投放免单券；较久未下单的用户给 9.9 元券，小比例起投；近期下过单的用户全量覆盖立减 3 元券。", "先看偏好是否相关，再按用户状态配权益。"],
-    ["权益怎么被看见", "首发头几天在首页和点单页用权益动效展示，每位用户活动期间只弹一次；系统按人群规则发券，展示后直达商品详情。企微和订阅消息配合新品通知与权益承接。", "动效展示一次，点击直达商品。"],
-    ["上线后怎么调", "跟踪各券的发放速度、库存和每日出杯，按上线前定好的规则调整：发放偏慢就扩大相关偏好人群，高价值券用完由立减 3 元券承接。首发前三天贡献了绝大部分出杯，提醒也集中在这个窗口。", "规则先定好，按发放和库存调整。"],
-    ["结果怎么看", "发券、核销、人数、订单、杯数分开统计，首页与点单页分别看 CTR；覆盖、转化和后续购买也分开评价，不让一个指标代表整场活动。", "分开统计，再判断扩不扩。"],
+  ${points([
+    ["除了匹配权益，也要让用户看见并方便使用。", ["我将权益展示安排在首页与点单场景，通过动效突出优惠信息，并让用户点击后直达商品详情，减少领取权益后重新寻找商品的步骤。同时限制活动期间的弹窗频次，兼顾新品触达与正常点单体验。"]],
+    ["项目复盘：规模扩大之后，如何判断是否值得继续投入？", ["活动取得了较大的出杯规模，弹窗点击率也高于历史同类参考。但这些结果分别反映活动规模与入口吸引力，还不足以说明补贴效率。", "这次项目让我进一步明确：扩大覆盖时，要同时关注新增购买与优惠成本。后续评估应在可比条件下判断活动带来的额外购买，再决定覆盖范围与激励力度，避免仅凭总杯数或平均核销率做选择。"]],
   ])}
-  ${tradeoff({
-    n: "04",
-    title: "关键取舍：覆盖扩大后核销率下降，还要不要扩？",
-    steps: [["遇到的差异", "覆盖扩大后，平均核销率可能下降，总出杯仍会增加，两个指标给出相反的信号。"], ["我比较的依据"], ["最终选择及原因", "覆盖、转化和后续购买分开评价，用同期对照的品牌订单与贡献决定下一轮预算。继续优化时，识别哪些人轻券即可转化、哪些人需要更强刺激。"]],
-    measures: [["额外购买", "和同期对照比，活动多带来了多少购买。"], ["补贴收益", "多发出的优惠，换来的额外购买是否值得。"]],
-    take: "核销率下降不等于活动变差，要看额外购买能否覆盖多出的补贴。",
-  })}
-  ${outcome("<strong>活动累计出杯约 35.6 万杯，点单页弹窗 CTR 30.15%。</strong>出杯是去年同类活动规模的 5 倍以上，CTR 高于历史同类的 23.77%，规模主要由首发窗口和广覆盖的权益承接。这次项目让我把活动成绩和经营判断分开：出杯与 CTR 说明规模，额外购买与补贴收益决定下一轮扩不扩。")}
 </section>
 
 <section id="pomegranate" class="sec case case-ruby">
@@ -187,7 +174,6 @@ export const html = `
     <p class="kicker">Case 02 / New Product GTM</p>
     <h3 class="big">石榴：统筹商品、价盘与渠道，推进新品经营目标达成。</h3>
     <p class="role">我的角色：全渠道新品 PM｜经营策略与上线统筹</p>
-    <p>七夕上新叠加预售、平台优惠与节日活动，需要同时考虑主副推产品的推广安排，以及不同渠道的价格和资源配置。我围绕首周店均出杯目标，整合阶段价盘、渠道推广与上线节奏，并在上线后跟踪执行和经营表现。</p>
   </div>
   ${context([
     ["经营难点", "多渠道的局部表现，如何共同支撑新品目标？", "石榴系列包含主推与副推两款产品，同时承接预售、团购、外卖及节日资源。不同平台的价格、补贴与流量机制各异，需要结合商品推广重点与上线阶段安排策略，评价效果也要回到新品整体表现。"],
@@ -228,7 +214,7 @@ export const html = `
     n: "02",
     title: "关键取舍：不同标价，如何服务整体目标？",
     steps: [["遇到的差异", "各平台的标价、券和补贴机制不同，同一款新品在不同渠道的到手价不一样，单看标价无法比较。"], ["我比较的依据"], ["最终选择及原因", "保留各渠道适配的活动方式，同时统一商品卖点、视觉与阶段安排。价差来自平台机制，所以连同机制一起比较；各渠道的打法可以不同，新品的表达和节奏保持一致。"]],
-    measures: [["用户实付", "叠加平台券与补贴后，用户实际付了多少，用来判断优惠力度。"], ["门店实收", "核对平台与品牌各自的出资，门店实际收了多少，用来判断经营收益。"]],
+    measures: [["用户实付", "叠加平台券与补贴后，用户实际付了多少，用来判断优惠力度。"], ["门店实收", "核对平台与品牌的出资，门店实际收了多少，用来判断经营收益。"]],
     take: "跨渠道经营，需要同时看清用户实际付了多少、门店实际收了多少，以及每笔成交最终在哪里完成履约。",
   })}
   ${outcome("<strong>新品整体目标达成率 124%。</strong>这次项目让我将评估视角从单个渠道扩展到新品整体：既看渠道组合对出杯目标的贡献，也看优惠叠加后的实收表现，并区分成交与核销，避免局部数据掩盖整体经营情况。")}

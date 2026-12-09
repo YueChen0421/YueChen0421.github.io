@@ -88,7 +88,7 @@ export const html = `
     <div class="demo-in"><p class="demo-cap">INPUT · 一条差评</p><p class="quote">“明明说有联名纸袋，到店却说人太多、已经发完了，这家店太离谱<span class="sq">。</span>”</p><button class="run">让 skill 跑一遍 <span>▸</span></button></div>
     <div class="demo-out"><p class="demo-cap">OUTPUT · 美团后台申诉</p><dl>
       <div><dt>场景</dt><dd>大促联名活动 · 纸袋已发完</dd></div>
-      <div><dt>申诉理由</dt><dd>与门店无关：纸袋限量由总部活动规则决定</dd></div>
+      <div><dt>申诉类型</dt><dd>与商户无关：纸袋限量由总部活动规则决定</dd></div>
       <div><dt>申诉文案</dt><dd>联名纸袋为限量赠品，小程序活动页已提前提示数量有限、送完即止。纸袋数量由品牌活动规则统一设定，并非门店服务问题，申请驳回该评价。</dd></div></dl></div>
   </div>
   <div class="pair"><div><h4>我贡献的部分</h4><p>把业务经验转成规则和输入输出格式，让 AI 面对一批记录也能按一致标准处理。</p></div>

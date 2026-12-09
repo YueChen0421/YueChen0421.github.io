@@ -82,7 +82,7 @@ export const html = `
   <h3 class="big">在不同的环境中学习，拓展理解问题的视角。</h3>
   <p class="lede">在爱丁堡大学攻读生态经济学硕士期间，我在全英文环境中完成课程与研究，最终获得 Distinction。跨学科训练让我习惯结合经济、社会与环境因素分析问题；海外学习生活与国际团队合作，则让我更关注不同背景下的表达方式、生活条件与选择依据。这些经历构成了我面向全球业务发展的语言、研究与协作基础。</p>
   <article class="frow edi" data-reveal>
-    <figure class="collage"><img src="/img/edinburgh.webp" width="640" height="853" alt="傍晚的爱丁堡街道与钟楼" loading="lazy" decoding="async"><img src="/img/photos/uk1.webp" width="1440" height="960" alt="爱丁堡街景" loading="lazy" decoding="async"><img src="/img/gallery.webp" width="960" height="640" alt="美术馆的红色展厅" loading="lazy" decoding="async"></figure>
+    <figure class="collage"><img src="/img/photos/edi-graduation.webp" width="960" height="1280" alt="毕业典礼当天在礼堂前" loading="lazy" decoding="async"><img src="/img/photos/edi-classroom.webp" width="1440" height="960" alt="洒满阳光的教室" loading="lazy" decoding="async"><img src="/img/photos/edi-fieldtrip.webp" width="1440" height="960" alt="和同学在野外考察" loading="lazy" decoding="async"></figure>
     <div class="degree"><p class="school">The University of Edinburgh<small>爱丁堡大学</small></p><h4>生态经济学硕士</h4><p class="msc">MSc Ecological Economics</p><dl><div><dt>Distinction</dt><dd>学位等级</dd></div><div><dt>前 3%</dt><dd>专业排名</dd></div></dl></div>
   </article>
   <div class="trio"><div><h4>英文学术与信息处理</h4><p>课程学习、资料分析与研究写作都在全英文环境中完成，英语可以作为工作语言。</p></div>

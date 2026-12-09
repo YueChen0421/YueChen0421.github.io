@@ -135,9 +135,11 @@
   margin-bottom: 16px;
 }
 :where(.reader) h4 { font-size: 17px; line-height: 1.5; font-weight: 600; color: var(--ink); }
-/* Chinese running text is justified; a single line keeps start alignment and centred blocks set their own.
-   English stays ragged right: justified in these columns it opens gaps wider than a word. */
+/* All Chinese running text is justified, narrow columns included; headings, lead lines, quotes, labels and centred blocks
+   set their own alignment. English stays ragged right: justified in these columns it opens gaps wider than a word. */
 :lang(zh) :where(.reader) :is(p, li), :lang(zh) .workrow span { text-align: justify; }
+/* Spread the slack over every character, not the few spaces around Latin words (Safari ignores this and does the same by default). */
+:lang(zh) .reader { text-justify: inter-character; }
 /* Headings and takeaway lines run in even lines; in Chinese they break at punctuation. */
 :where(.reader) :is(h2, h3, h4, blockquote) { text-wrap: balance; }
 :lang(zh) :where(.reader) :is(h2, h3, h4, blockquote) { word-break: keep-all; overflow-wrap: anywhere; }
@@ -190,12 +192,10 @@
 .steps li { counter-increment: s; position: relative; padding-top: 18px; border-top: 2px solid var(--ink); }
 .steps { counter-reset: s; }
 .steps li::before { content: counter(s); position: absolute; right: 0; top: 12px; font: 700 26px/1 var(--serif); color: var(--c); opacity: 0.55; }
-.steps b { display: block; font-size: 16px; margin-bottom: 7px; }
+.steps b { display: block; font-size: 16px; margin-bottom: 7px; text-align: start; }
 /* Longer English step titles stay clear of the step number. */
 :lang(en) .steps b { padding-right: 24px; }
 .steps li > span { font-size: 14px; line-height: 1.75; color: var(--soft); }
-/* Narrow columns stay ragged: justifying a short line pulls its characters apart. */
-:lang(zh) .steps li, :lang(zh) .t-have p { text-align: start; }
 .t-tag { font-size: 12px !important; line-height: 1.4 !important; letter-spacing: 0.04em; color: #8a948f !important; margin: 0 0 4px !important; }
 .t-have .t-tag + h4 { margin-top: 0; }
 .t-have .t-line + .t-tag { margin-top: 10px !important; }
@@ -220,7 +220,7 @@
 .awning i:nth-child(odd) { background: #ee6d43; }
 .cover-tea { padding-top: 132px; }
 .cover-tea .kicker { color: #9c3a14; }
-.cover-tea .lede { color: #7c4a33; }
+.cover-tea .lede { color: #7c4a33; max-width: none; }
 .counter { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 30px calc(clamp(22px, 6cqw, 56px) * -1) 0; padding: 0 clamp(16px, 8cqw, 84px); }
 .counter::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: linear-gradient(#b86a3c 0 14px, #8f4a25 14px); }
 .counter button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding: 0 0 18px; background: none; color: #fff3e4; font-size: 13px; transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
@@ -291,11 +291,12 @@
 /* Labels and checks are authored line by line; a column is a third of the funnel, or as wide as its longest line. */
 .vis-leak { padding-inline: 12px; }
 .leak-out { display: grid; grid-template-columns: repeat(3, minmax(max-content, 1fr)); gap: 6px; margin-top: 12px; }
-.leak-out p { text-align: center; font-size: 12px; line-height: 1.5; white-space: nowrap; color: var(--ink); opacity: 0.35; transition: opacity 0.3s, transform 0.3s; }
-.leak-out p > span { display: block; font-weight: 700; font-size: 14px; color: var(--c-deep); }
+/* All three checks stay at full strength; the chosen one is lifted onto a light card. */
+.leak-out p { padding: 6px 2px; border-radius: 10px; text-align: center; font-size: 12px; line-height: 1.5; white-space: nowrap; color: var(--ink); transition: background 0.3s, transform 0.3s; }
+.leak-out .lk { display: block; font-weight: 700; font-size: 14px; color: var(--c-deep); }
 :lang(en) .leak-out p { font-size: 11px; }
-:lang(en) .leak-out p > span { font-size: 13px; }
-.vis-leak[data-leak="0"] .leak-out p:nth-child(1), .vis-leak[data-leak="1"] .leak-out p:nth-child(2), .vis-leak[data-leak="2"] .leak-out p:nth-child(3) { opacity: 1; transform: translateY(-3px); }
+:lang(en) .leak-out .lk { font-size: 13px; }
+.vis-leak[data-leak="0"] .leak-out p:nth-child(1), .vis-leak[data-leak="1"] .leak-out p:nth-child(2), .vis-leak[data-leak="2"] .leak-out p:nth-child(3) { background: #ffffffc0; transform: translateY(-3px); }
 /* The captions sit in thirds under the three drawings, in a block as wide as the drawing. */
 .vis-wave { align-items: center; padding-inline: 12px; }
 .vis-wave svg { flex: none; width: 100%; max-width: 300px; height: 56px; }
@@ -324,23 +325,23 @@
 .case { background: linear-gradient(color-mix(in srgb, var(--c-tint) 70%, var(--paper)), var(--paper) 420px); }
 .case-peach { --c: #f07a4b; --c-deep: #c24a20; --c-tint: #ffe9da; }
 .stage-peach { padding: 28px clamp(18px, 4.5cqw, 36px) 0; background: linear-gradient(165deg, #fff0e2, #ffd5b8 70%, #ffc09b); }
-.stage-peach .stage-cap { color: #a85a35; margin-bottom: 16px; }
-/* Peach stage: a purchase-history gate fans out to three rows, each a state, its coupon and how the coupon is issued.
-   The three rows share one height, so the fork and the rail meet them at 1/6, 3/6 and 5/6 of theirs. */
-.tiers { display: grid; grid-template-columns: 124px 26px minmax(0, 1fr) 22px; grid-template-rows: auto repeat(3, 1fr); }
+/* Peach stage: a purchase-history gate, as tall as the three rows, points into each of them with a short arrow;
+   each row is a state, its coupon and how the coupon is issued. No braces or bracket lines: the maintainer finds them ugly. */
+.tiers { display: grid; grid-template-columns: 124px 30px minmax(0, 1fr); grid-template-rows: auto repeat(3, 1fr); }
 .tier-h { font-size: 12px !important; line-height: 1.5 !important; font-weight: 600; color: #a85a35 !important; text-align: start !important; }
 .tier-h b { margin-right: 6px; font: 700 13px/1 var(--serif); letter-spacing: 0.04em; color: #c24a20; }
 .h1 { grid-column: 1; grid-row: 1; padding-bottom: 8px; }
-.gate { grid-column: 1; grid-row: 2 / 5; align-self: center; display: grid; justify-items: center; gap: 4px; padding: 16px 10px; border-radius: 16px; background: #ffffffa8; }
+.gate { grid-column: 1; grid-row: 2 / 5; display: grid; align-content: center; justify-items: center; gap: 4px; padding: 16px 10px; border-radius: 16px; background: #ffffffa8; }
 .gate svg { width: 34px; margin-bottom: 4px; }
 .gate path { fill: #ffd9c2; stroke: #c24a20; stroke-width: 2; stroke-linejoin: round; }
 .gate p { font-size: 13px !important; line-height: 1.5 !important; color: var(--ink) !important; text-align: center !important; }
 .gate i { font-style: normal; font-size: 13px; line-height: 1; color: #c24a20; }
 .gate i::before { content: "↓"; }
 .gate .gate-out { font-weight: 600; color: #c24a20 !important; }
-.fork { grid-column: 2; grid-row: 2 / 5; width: 100%; height: 100%; }
-.fork path { fill: none; stroke: #d58a5d; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.7s ease 0.2s; }
-.in .fork path { stroke-dashoffset: 0; }
+.fork { grid-column: 2; grid-row: 2 / 5; display: grid; grid-template-rows: repeat(3, 1fr); align-items: center; }
+.fork i { position: relative; height: 1.5px; margin: 0 5px 0 8px; background: #d58a5d; opacity: 0; transition: opacity 0.5s calc(0.3s + var(--i) * 0.18s); }
+.fork i::after { content: ""; position: absolute; right: 0; top: 50%; width: 6px; height: 6px; border: solid #d58a5d; border-width: 1.5px 1.5px 0 0; transform: translateY(-50%) rotate(45deg); }
+.in .fork i { opacity: 1; }
 .tier-heads, .tier { grid-column: 3; display: grid; grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1.5fr); gap: 14px; align-items: center; }
 .tier-heads { grid-row: 1; padding: 0 0 8px 10px; }
 .h2 { grid-column: span 2; }
@@ -353,13 +354,6 @@
 .t-how li:first-child { font-weight: 600; color: var(--ink); }
 .t-how li[data-k] { padding-left: 1.35em; text-indent: -1.35em; }
 .t-how li[data-k]::before { content: attr(data-k); display: inline-block; width: 1.35em; text-indent: 0; font-weight: 700; color: var(--lane); }
-/* The rail is a bracket drawn with borders: it leaves the two capped rows, runs down and points into the fallback row. */
-.rail { grid-column: 4; grid-row: 2 / 5; position: relative; opacity: 0; transition: opacity 0.5s 1.3s; }
-.in .rail { opacity: 1; }
-.rail::before, .rail::after { content: ""; position: absolute; left: 6px; right: 3px; border: 0 solid #d58a5d; }
-.rail::before { top: calc(100% / 6); bottom: calc(100% / 6); border-width: 1.5px 1.5px 1.5px 0; border-radius: 0 7px 7px 0; }
-.rail::after { top: 50%; border-top-width: 1.5px; }
-.rail i { position: absolute; left: -3px; bottom: calc(100% / 6); border: 5px solid #0000; border-right-color: #d58a5d; transform: translateY(calc(50% - 0.75px)); }
 .ticket { position: relative; white-space: nowrap; }
 .ticket small { display: block; margin-top: 1px; font: 400 11px/1.4 "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0.06em; opacity: 0.92; }
 .ticket > span { display: block; padding: 10px 0; text-align: center; font: 700 19px/1.3 var(--serif); color: #fff; background: var(--lane); -webkit-mask: radial-gradient(circle 7px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 7px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; border-radius: 8px; }
@@ -410,6 +404,7 @@
 .channels { padding: 10px 26px 0; display: grid; gap: 0; }
 .channels li { display: grid; grid-template-columns: 6.6em 1fr; gap: 8px; padding: 12px 0; border-top: 1px solid #ffffff2e; color: #ffd9e0; font-size: 13px; line-height: 1.6; }
 .channels b { color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.channels li { text-align: start; }
 /* English channel names are longer: a wider name column, and the name above its line where the column is narrow. */
 :lang(en) .channels li { grid-template-columns: 12em 1fr; }
 @container reader (max-width: 700px) { :lang(en) .channels li { grid-template-columns: 1fr; gap: 2px; } }
@@ -544,8 +539,8 @@
 .demo-in { padding: 26px; background: #ffeadb; display: flex; flex-direction: column; }
 .demo-cap { font: 600 12px/1 ui-monospace, Menlo, Consolas, monospace !important; color: #a8633c !important; letter-spacing: 0.06em; }
 .quote { font: 700 20px/1.6 var(--serif) !important; color: var(--ink) !important; margin: 18px 0 22px !important; }
-/* The quote runs in even, start-aligned lines; in Chinese it breaks at the comma. */
-.demo .quote { text-align: start; text-wrap: balance; }
+/* The quote runs in even, start-aligned lines; in Chinese it breaks at the comma. It sits centred between the caption and the button. */
+.demo .quote { margin: auto 0 !important; padding: 18px 0 22px; text-align: start; text-wrap: balance; }
 :lang(en) .demo .quote { font-size: 18px !important; }
 :lang(zh) .demo .quote { word-break: keep-all; overflow-wrap: anywhere; }
 /* Chinese quotation marks follow clreq: the opening mark hangs into the margin so every line starts flush,
@@ -554,7 +549,7 @@
 /* .sq sets one mark half-width; the RedNote title uses it on its colon, with a quarter em of air after it, to stay on one line beside the drawing. */
 .sq { font-feature-settings: "halt"; }
 .plat-head .sq { margin-right: 0.25em; }
-.run { align-self: flex-start; margin-top: auto; padding: 11px 20px; border-radius: 99px; background: #0e5f4b; color: #fff; font-size: 14px; }
+.run { align-self: flex-start; padding: 11px 20px; border-radius: 99px; background: #0e5f4b; color: #fff; font-size: 14px; }
 .run:hover { background: #0c2f2c; }
 .demo-out { padding: 26px; background: #0c2f2c; container: demo-out / inline-size; }
 .demo-out .demo-cap { color: #7ee2b8 !important; }
@@ -579,10 +574,6 @@
 .trio { grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .pair h4, .trio h4 { margin-bottom: 6px; }
 .pair p, .trio p { font-size: 14px; }
-/* Three columns hold about 15 Chinese characters a line: justified, the short lines open wide gaps. */
-@container reader (min-width: 621px) {
-  .trio p { text-align: start; }
-}
 .film { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 32px calc(clamp(22px, 6cqw, 56px) * -0.45) 0; padding: 34px 14px; border-radius: 18px; background: #16211f; position: relative; }
 .film::before, .film::after { content: ""; position: absolute; left: 12px; right: 12px; height: 12px; background: repeating-linear-gradient(90deg, #f7fbf6 0 14px, #0000 14px 30px); border-radius: 3px; opacity: 0.86; }
 .film::before { top: 11px; }
@@ -630,8 +621,6 @@
 .share p { padding: 20px 24px; font-size: 14px; background: #ffe2cc; color: #7a4020; }
 .share p + p { background: #d5efe2; color: #0e5f4b; }
 .share b { display: block; font: 700 18px/1.5 var(--serif); }
-/* The lists stay start-aligned; in Chinese they break after a 、. */
-.share p { text-align: start; }
 :lang(zh) .share p { word-break: keep-all; overflow-wrap: anywhere; }
 /* English concept names run long: on a phone the concept sits under the episode number,
    and in the narrowest reader the arrows take their own row. */
@@ -748,6 +737,7 @@
 .degree dl { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hair); }
 .degree dt { font: 700 clamp(20px, 3.4cqw, 26px)/1.3 var(--serif); color: var(--c-deep); }
 .degree dd { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--soft); }
+.sec-edi .lede { max-width: none; }
 .sec-edi .frow { margin-top: 30px; }
 .collage { display: grid; grid-template-columns: 1fr 1.3fr; grid-template-rows: 1fr 1fr; gap: 6px; }
 .collage img { min-height: 0; }
@@ -816,7 +806,7 @@
   .steps { gap: 20px; }
   .tiers { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .h1, .gate, .tier-heads, .tier { grid-column: 1; grid-row: auto; padding-left: 0; }
-  .fork, .rail { display: none; }
+  .fork { display: none; }
   .gate { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; }
   .gate svg { width: 22px; margin: 0; }
   .gate i::before { content: "→"; }
@@ -854,7 +844,9 @@
   .stations::before { left: 26px; right: auto; top: 20px; bottom: 60px; border-top: 0; border-left: 2px dashed #8cc9b0; }
   .stations::after { display: none; }
   .stations li { padding: 2px 0 0 74px; text-align: left; min-height: 54px; }
-  .stations p { text-align: start; text-wrap: wrap; }
+  .stations p { text-align: justify; text-wrap: wrap; }
+  :lang(zh) .stations p { word-break: normal; }
+  :lang(en) .stations p { text-align: start; }
   .stations p i { display: inline; }
   .stations p br { display: none; }
   .stations li::before { left: 0; margin-left: 0; }
@@ -913,8 +905,7 @@
   .fm-edge { stroke-dashoffset: 0; }
   .demo-out dd { clip-path: none; }
   .vis-flip i, .ctr i, .tier { transform: none; }
-  .tier, .rail { opacity: 1; }
-  .fork path { stroke-dashoffset: 0; }
+  .tier, .fork i { opacity: 1; }
 }
 
 /* ---------- A case in four parts: S and T cards, A steps, R outcome ---------- */
@@ -924,11 +915,15 @@
 .ctx p { font-size: 14px; line-height: 1.8; }
 .ctx-lead { margin-bottom: 6px; font-weight: 600; color: var(--ink) !important; text-align: start !important; text-wrap: balance; }
 .acts-cap { display: flex; align-items: baseline; gap: 10px; margin: 34px 0 0 !important; font-size: 15px !important; font-weight: 600; color: var(--c-deep) !important; }
-.acts-cap b, .outcome > b { font: 700 30px/1 var(--serif); color: var(--c); }
 .acts-cap + .steps { margin-top: 14px; }
+/* A case told in two points after its drawing: full-width rows, the title clear of the number. */
+.steps.points { grid-template-columns: 1fr; gap: 30px; margin-top: 30px; }
+.points b { padding-right: 34px; }
+.points li > span { display: block; }
+.points li > span + span { margin-top: 8px; }
 .steps.n4 { grid-template-columns: 1fr 1fr; }
 :lang(zh) .ctx-lead, :lang(zh) .step-lead { word-break: keep-all; overflow-wrap: anywhere; }
-.step-lead { display: block; margin: -2px 0 8px; font-style: normal; font-size: 14px; font-weight: 600; color: var(--c-deep); }
+.step-lead { display: block; margin: -2px 0 8px; font-style: normal; font-size: 14px; font-weight: 600; color: var(--c-deep); text-align: start; }
 .steps strong { color: var(--ink); font-weight: 600; }
 /* A trade-off told as a chain: the difference met, what was compared, the choice made. */
 .trade { margin: 0 0 26px; padding: 22px 24px 20px; border: 1px solid var(--hair); border-radius: 18px; background: #fff; }
@@ -937,20 +932,20 @@
 .trade-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.6fr) auto minmax(0, 1fr); gap: 12px; align-items: stretch; }
 .trade-row > i { align-self: center; font-style: normal; line-height: 1; color: var(--c); font-size: 18px; }
 .trade-step h5 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--c-deep); letter-spacing: 0.02em; }
-.trade-step p { font-size: 13.5px; line-height: 1.75; color: var(--soft); text-align: start !important; }
+.trade-step p { font-size: 13.5px; line-height: 1.75; color: var(--soft); }
 .trade-basis { display: grid; gap: 8px; align-content: start; }
 .trade-basis h5 { margin-bottom: -2px; }
 .trade-basis > div { padding: 10px 14px; border-radius: 12px; background: var(--c-tint); }
 .trade-basis b { display: block; margin-bottom: 2px; font-size: 15px; color: var(--c-deep); }
 .trade-basis p { color: var(--ink); }
-.trade-take { margin-top: 16px !important; padding-top: 14px; border-top: 1px dashed var(--hair); font-size: 15px !important; font-weight: 600; color: var(--ink) !important; text-align: start !important; }
+.trade-take { margin-top: 16px !important; padding-top: 14px; border-top: 1px dashed var(--hair); font-size: 15px !important; font-weight: 600; color: var(--ink) !important; }
 @container reader (max-width: 760px) {
   .trade-row { grid-template-columns: 1fr; gap: 8px; }
   .trade-row > i { justify-self: start; rotate: 90deg; }
 }
 @container reader (max-width: 420px) { .trade { padding: 18px 16px; } }
 .outcome strong { display: block; margin-bottom: 4px; font-weight: 600; }
-.outcome { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; margin: 4px 0 24px; padding: 22px 24px; border-radius: 18px; background: var(--c-tint); }
+.outcome { margin: 4px 0 24px; padding: 22px 24px; border-radius: 18px; background: var(--c-tint); }
 .outcome p { font-size: 15px; color: var(--ink); }
 
 /* ---------- AI: review monitoring and store feedback ---------- */
@@ -963,7 +958,7 @@
 .loop li { counter-increment: lp; position: relative; padding: 12px 12px 12px 44px; border-radius: 12px; background: #ffffffb8; font-size: 13px; line-height: 1.55; color: var(--soft); }
 .loop li::before { content: counter(lp); position: absolute; left: 12px; top: 12px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--c-deep); color: #fff; font: 700 12px var(--serif); }
 .loop b { display: block; font-size: 14px; color: var(--ink); }
-/* Step cards run in short start-aligned lines. The copy column holds two cards side by side only in a wide reader,
+/* Step cards hold a label of one short phrase, set in even, start-aligned lines: justified, a nine-character phrase is pulled apart. The copy column holds two cards side by side only in a wide reader,
    and English cards always run one per row there. Below 741px the block stacks, so the heading keeps its two lines. */
 .loop li { text-align: start; text-wrap: balance; }
 @container reader (min-width: 741px) and (max-width: 800px) {
@@ -991,10 +986,9 @@
 .report-tip i { display: block; height: 6px; border-radius: 4px; background: #e8c3a8; margin-top: 6px; }
 .report-tip i:last-child { width: 62%; }
 @container reader (max-width: 620px) {
-  :lang(zh) .steps li { text-align: justify; }
   .ctx, .steps.n4, .watch, .loop { grid-template-columns: 1fr; }
   .watch { padding: 22px 18px; gap: 22px; }
-  .outcome { grid-template-columns: 1fr; gap: 6px; padding: 18px; }
+  .outcome { padding: 18px; }
   .report { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,4 @@
-import { cup, PEACH, RUBY, LEMON, steps, count, context, outcome, tradeoff } from "../kit.js";
+import { cup, PEACH, RUBY, LEMON, steps, count, context, outcome, tradeoff, points } from "../kit.js";
 import { seeds, ringLength, outerLength, tiers, prices, best, pomegranate, peachPlum, tangerine, rounds } from "../business.js";
 
 export { mount } from "../business.js";
@@ -31,13 +31,13 @@ export const html = `
   <div class="thinks">
     <article class="think" data-reveal>
       <div class="vis vis-flip">
-        <span class="tag">Same round</span><span class="tag">Pop-up click rate</span><span class="tag">Order rate</span>
+        <span class="tag">Same round</span><span class="tag">Pop-up click rate</span><span class="tag">Featured order rate</span>
         <span>20% off</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>2.47%</em><i style="--w:80.2%"></i></p>
         <span>¥10.9</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>3.08%</em><i style="--w:100%"></i></p>
-        <small>Order rate = <span class="nw">featured-drink buyers / users reached</span></small>
+        <small>Featured order rate = <span class="nw">featured-drink buyers / users who clicked</span></small>
       </div>
       <h4><b>01</b>Follow the conversion path to judge whether a strategy works.</h4>
-      <p>In the Guava project, the 20%-off coupon had the higher click rate, but the ¥10.9 offer converted better after the click. I compared both on one measure, how many users successfully reached went on to buy the featured drink, and the ¥10.9 offer had the higher order rate. Judging a strategy means looking at reach, clicks and purchases together, to see whether an early lead carries through to the sale.</p>
+      <p>In the Guava project, the 20%-off coupon had the higher click rate, but the ¥10.9 offer converted better after the click. I compared both on one measure, how many users who clicked went on to buy the featured drink, and the ¥10.9 offer had the higher featured-drink order rate. Judging a strategy means looking at reach, clicks and purchases together, to see whether an early lead carries through to the sale.</p>
       <blockquote>Clicks help locate the problem; the full path decides the strategy.</blockquote>
     </article>
     <article class="think" data-reveal>
@@ -55,7 +55,7 @@ export const html = `
         <div class="pipe" role="tablist" aria-label="Where sales are lost">
           <button role="tab" data-l="0"><b>Views</b></button><button role="tab" data-l="1"><b>Clicks</b></button><button role="tab" data-l="2"><b>Orders</b></button>
         </div>
-        <div class="leak-out"><p><span>Views<br>down</span>Check volume<br>and placement</p><p><span>Click rate<br>down</span>Check hook<br>visuals and<br>selling points</p><p><span>Conversion<br>down</span>Check price<br>product and<br>purchase path</p></div>
+        <div class="leak-out"><p><span class="lk">Views<br>down</span>Check volume<br>and placement</p><p><span class="lk">Click rate<br>down</span>Check hook<br>visuals and<br>selling points</p><p><span class="lk">Conversion<br>down</span>Check price<br>product and<br>purchase path</p></div>
       </div>
       <h4><b>03</b>Find out why sales fell before deciding what to change.</h4>
       <p>When Grape sales dropped, I checked step by step along views, clicks and orders to see whether the problem was reach, how appealing the content was, or purchase conversion. The review found that content went out in one burst with little follow-up, so publishing rhythm and ongoing content supply became the focus for the next round.</p>
@@ -77,15 +77,13 @@ export const html = `
   <div class="case-head">
     <p class="kicker">Case 01 / User Growth</p>
     <h3 class="big">Taotao: the right offer for the right user.</h3>
-    <p class="role">My role: Mini Program launch campaign lead</p>
-    <p>I led growth for a seasonal new drink on the brand's WeChat Mini Program, its in-app ordering channel. Combining taste preferences, recent activity and the offers users already held, I designed segmented coupons and a gamified pop-up, so that seeing the new drink led smoothly to trying it.</p>
+    <p class="role">My role: Mini Program launch project lead</p>
   </div>
   ${context([
-    ["The challenge", "Wide reach, a low bar to take part, and a reason to try: how to have all&nbsp;three?", "Taotao (Peach) is a seasonal drink that returns each year, and the Mini Program carries trial and purchase for existing customers. Earlier years used a manual scratch card that users had to join themselves; sending coupons directly reaches more people and is easier to control, but feels less like an event. This launch had to balance reach against effort to take part, user needs against discount depth, and first-week cups against the quality of later&nbsp;sales."],
+    ["The challenge", "Wide reach, a low bar to take part, and a reason to try: how to have all&nbsp;three?", "Taotao (Peach) is a seasonal drink that returns each year, and the brand's WeChat Mini Program, its in-app ordering channel, carries trial and purchase for existing customers. Earlier years used a manual scratch card that users had to join themselves; sending coupons directly reaches more people and is easier to control, but feels less like an event. This launch had to balance reach against effort to take part, user needs against discount depth, and first-week cups against the quality of later&nbsp;sales."],
     ["My responsibilities", "Tying audiences, coupons, pages and results into one workable set of&nbsp;rules.", "I owned the Mini Program side end to end: campaign plan, audience and coupon design, outreach and design requests, configuration, launch monitoring and review, driving first-week conversion within the set coupon stock and&nbsp;resources."],
   ])}
   <div class="stage stage-peach" data-reveal>
-    <p class="stage-cap">Two checks, and rules for adjusting after launch</p>
     ${tiers({
       heads: ["Relevant taste?", "Which incentive?", "After launch"],
       gate: ["Purchase history", "Related-taste users"],
@@ -102,20 +100,10 @@ export const html = `
       <div class="ctr"><p>Ordering-page pop-up CTR</p><div><i style="--w:100%"></i><em>30.15%</em></div><div class="dim"><i style="--w:78.8%"></i><em>23.77%<small>Similar campaigns</small></em></div></div>
     </div>
   </div>
-  ${steps([
-    ["Who gets which coupon", "I first used purchase history to pick out users with a related taste, then matched offers to their status: a free-cup coupon for a small share of users who hadn't bought the featured Taotao drink; a ¥9.9 coupon, starting with a small share, for users who hadn't ordered for a while; and ¥3 off for everyone who had ordered&nbsp;recently.", "Relevant taste first, then an offer by user&nbsp;status."],
-    ["How the offer is seen", "In the first days, the home page and ordering page revealed the offer with an animation, shown to each user once during the campaign. The system issued coupons by audience rule, and the reveal led straight to the product page. WeCom and subscription messages carried the launch notice and the&nbsp;offer.", "One animated reveal, one tap to the&nbsp;drink."],
-    ["How to adjust after launch", "I tracked each coupon's issuing pace, stock and daily cups, and adjusted by rules set before launch: widen the related-taste audience if issuing was slow, and let ¥3 off take over once the high-value coupons ran out. The first three days produced most of the cups, so reminders were concentrated in that&nbsp;window.", "Rules set first, then adjust to issuing and&nbsp;stock."],
-    ["How to read the results", "Coupons issued and redeemed, users, orders and cups were counted separately, with CTR tracked separately for the home page and the ordering page; reach, conversion and repeat purchase were judged separately too, so no single metric stood for the whole&nbsp;campaign.", "Count separately, then decide whether to&nbsp;widen."],
+  ${points([
+    ["Matching the offer is not enough: users have to see it and use it&nbsp;easily.", ["I placed the offer on the home page and in the ordering flow, used an animation to make the discount stand out, and had a tap lead straight to the product page, so users did not have to look for the drink again after claiming the offer. The pop-up was also capped for the campaign, balancing reach for the new drink with normal&nbsp;ordering."]],
+    ["Review: once the campaign scaled up, was it worth investing&nbsp;further?", ["The campaign reached a large cup volume, and the pop-up click rate beat similar past campaigns. But these results reflect the campaign's scale and the pull of the entry point; they do not yet show how efficient the subsidy&nbsp;was.", "The project made one thing clearer to me: when widening reach, look at added purchases and offer cost together. Later evaluations should measure the extra purchases a campaign brings under comparable conditions, then set reach and incentive depth, rather than choosing on total cups or the average redemption rate&nbsp;alone."]],
   ])}
-  ${tradeoff({
-    n: "04",
-    title: "Key trade-off: redemption falls as reach grows. Widen&nbsp;anyway?",
-    steps: [["The difference", "As reach grows, the average redemption rate can fall while total cups still rise: the two metrics point opposite&nbsp;ways."], ["What I compared"], ["The choice and why", "Reach, conversion and repeat purchase are judged separately, and the next round's budget follows brand orders and contribution against a same-period control. Next, tell who converts with a light coupon from who needs a stronger&nbsp;push."]],
-    measures: [["Extra purchases", "How many more purchases the campaign brought than a same-period&nbsp;control."], ["Subsidy return", "Whether the extra purchases were worth the extra&nbsp;discount."]],
-    take: "A lower redemption rate does not mean a worse campaign; what matters is whether extra purchases cover the extra&nbsp;subsidy.",
-  })}
-  ${outcome("<strong>About 356K cups sold, and a 30.15% CTR on the ordering-page pop-up.</strong> Cups were more than 5× the comparable campaign the year before, and the CTR beat the 23.77% of similar past campaigns; the scale came mainly from the launch window and broad offer coverage. The project taught me to keep campaign results apart from business judgment: cups and CTR show scale, while extra purchases and subsidy return decide whether the next round&nbsp;widens.")}
 </section>
 
 <section id="pomegranate" class="sec case case-ruby">
@@ -123,7 +111,6 @@ export const html = `
     <p class="kicker">Case 02 / New Product GTM</p>
     <h3 class="big">Pomegranate: coordinating product, pricing and channels to reach the launch's business&nbsp;goal.</h3>
     <p class="role">My role: omnichannel launch PM | business strategy and launch coordination</p>
-    <p>The launch at Qixi, the Chinese Valentine's Day, came with pre-sales, platform offers and festival campaigns, so the promotion of a lead drink and a supporting drink had to be planned together with pricing and resources on each channel. Working toward the first-week target for average cups per store, I combined phased pricing, channel promotion and launch timing, and tracked execution and results after&nbsp;launch.</p>
   </div>
   ${context([
     ["The challenge", "How do results on separate channels add up to one launch&nbsp;goal?", "The Pomegranate range had a lead drink and a supporting drink, and drew on pre-sales, group-buying, food delivery and festival resources. Each platform has its own pricing, subsidy and traffic rules, so the plan had to follow the product's promotion priorities and the launch phases, and results had to be judged on the launch as a&nbsp;whole."],
@@ -156,7 +143,7 @@ export const html = `
     <ol class="beats"><li>Pre-sale</li><li>Qixi campaign</li><li>Main run</li></ol>
   </div>
   ${steps([
-    ["How to push the drinks", "Before drafting the plan, I set out how the lead and supporting drinks would be promoted, drawing on past pomegranate and Qixi results, competitor price bands and social-media feedback. Price, cost and the cup target were weighed together, so the product priorities became the shared basis of every channel's&nbsp;plan.", "Evidence first, then lead and supporting&nbsp;drinks."],
+    ["How to push the drinks", "Before drafting the plan, I set out how the lead and supporting drinks would be promoted, drawing on past pomegranate and Qixi (Chinese Valentine's Day) results, competitor price bands and social-media feedback. Price, cost and the cup target were weighed together, so the product priorities became the shared basis of every channel's&nbsp;plan.", "Evidence first, then lead and supporting&nbsp;drinks."],
     ["How to compare prices", "Each platform has its own list prices, coupons and subsidies, so list prices alone say nothing about the real discount or the business return. I checked what customers paid and what stores received separately, then coordinated each channel's prices and promotion with the resources planned for pre-sale and the main&nbsp;run.", "What customers paid and what stores&nbsp;received."],
     ["How to read the results", "After launch, I tracked store cups, net revenue, pre-sale redemption and channel execution, found whether a problem sat in exposure, purchase or redemption, and pushed the matching fix. The count <strong>separated where a sale was made from where it was fulfilled</strong>, so a purchase made on one platform and redeemed in store was not counted&nbsp;twice.", "Sale versus fulfilment, then find the&nbsp;problem."],
   ])}
