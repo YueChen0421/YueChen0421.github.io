@@ -2,8 +2,8 @@
 import { en } from "../lang.js";
 
 const L = en
-  ? { s: "Situation", t: "Task", a: "Action", r: "Result & takeaway", skills: "Skills built" }
-  : { s: "背景", t: "任务", a: "行动", r: "结果与沉淀", skills: "能力沉淀" };
+  ? { a: "Action", r: "Result & takeaway" }
+  : { a: "行动", r: "结果与沉淀" };
 let uid = 0;
 
 // A fruit-tea cup with moving liquid. `level` is 0..1 of the cup body.
@@ -50,23 +50,30 @@ export const LEMON = {
   bits: [[46, 122, 8, "#fff3c4"], [76, 150, 9, "#fff3c4"]],
 };
 
-export const fold = (title, body) =>
-  `<details class="fold"><summary><span>${title}</span><i></i></summary><div class="fold-body">${body}</div></details>`;
-
-// The four parts of a case, in her STAR order: context(S, T), steps(A), outcome(R).
-export const context = (s, t) =>
-  `<div class="ctx"><div><b>S</b><h4>${L.s}</h4><p>${s}</p></div><div><b>T</b><h4>${L.t}</h4><p>${t}</p></div></div>`;
+// The parts of a case, in her STAR order: context (the challenge and her role, each [heading, lead line, text]),
+// steps (A, each [title, text, lead line]), a trade-off chain, outcome (R).
+export const context = (cards) =>
+  `<div class="ctx">${cards.map(([h, lead, text]) => `<div><h4>${h}</h4><p class="ctx-lead">${lead}</p><p>${text}</p></div>`).join("")}</div>`;
 
 export const steps = (items) =>
   `<p class="acts-cap"><b>A</b>${L.a}</p><ol class="steps n${items.length}">${items
-    .map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`)
+    .map(([k, v, lead]) => `<li><b>${k}</b>${lead ? `<em class="step-lead">${lead}</em>` : ""}<span>${v}</span></li>`)
     .join("")}</ol>`;
+
+export const tradeoff = (t) => `<div class="trade" data-reveal>
+  <p class="trade-h"><b>${t.n}</b><span>${t.title}</span></p>
+  <div class="trade-row">
+    <div class="trade-step"><h5>${t.steps[0][0]}</h5><p>${t.steps[0][1]}</p></div>
+    <i aria-hidden="true">→</i>
+    <div class="trade-step trade-basis"><h5>${t.steps[1][0]}</h5>${t.measures.map(([name, text]) => `<div><b>${name}</b><p>${text}</p></div>`).join("")}</div>
+    <i aria-hidden="true">→</i>
+    <div class="trade-step"><h5>${t.steps[2][0]}</h5><p>${t.steps[2][1]}</p></div>
+  </div>
+  <p class="trade-take">${t.take}</p>
+</div>`;
 
 export const outcome = (text) =>
   `<div class="outcome"><b>R</b><div><h4>${L.r}</h4><p>${text}</p></div></div>`;
-
-export const tags = (items) =>
-  `<p class="skills"><b>${L.skills}</b>${items.map((t, i) => (i ? `<em><i>×</i><span>${t}</span></em>` : `<span>${t}</span>`)).join("")}</p>`;
 
 // Numbers count up once when they scroll into view.
 export const count = (to, decimals = 0) =>

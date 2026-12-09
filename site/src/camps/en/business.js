@@ -1,5 +1,5 @@
-import { cup, PEACH, RUBY, LEMON, fold, steps, tags, count, context, outcome } from "../kit.js";
-import { seeds, ringLength, outerLength, lane, prices, best, pomegranate, peachPlum, tangerine, rounds } from "../business.js";
+import { cup, PEACH, RUBY, LEMON, steps, count, context, outcome, tradeoff } from "../kit.js";
+import { seeds, ringLength, outerLength, tiers, prices, best, pomegranate, peachPlum, tangerine, rounds } from "../business.js";
 
 export { mount } from "../business.js";
 
@@ -80,12 +80,21 @@ export const html = `
     <p class="role">My role: Mini Program launch campaign lead</p>
     <p>I led growth for a seasonal new drink on the brand's WeChat Mini Program, its in-app ordering channel. Combining taste preferences, recent activity and the offers users already held, I designed segmented coupons and a gamified pop-up, so that seeing the new drink led smoothly to trying it.</p>
   </div>
-  ${context("Taotao (Peach) is a seasonal drink that returns each year, and the Mini Program carries trial and purchase for existing customers. Earlier years used a manual scratch card that users had to join themselves; sending coupons directly reaches more people and is easier to control, but feels less like an event. This launch had to balance reach against effort to take part, user needs against discount depth, and first-week cups against the quality of later sales.", "I owned the Mini Program side end to end: campaign plan, audience and coupon design, outreach and design requests, configuration, launch monitoring and review. Within the set coupon stock and resources, I drove first-week conversion and turned audiences, coupons, pages and results into reusable operating rules.")}
+  ${context([
+    ["The challenge", "Wide reach, a low bar to take part, and a reason to try: how to have all&nbsp;three?", "Taotao (Peach) is a seasonal drink that returns each year, and the Mini Program carries trial and purchase for existing customers. Earlier years used a manual scratch card that users had to join themselves; sending coupons directly reaches more people and is easier to control, but feels less like an event. This launch had to balance reach against effort to take part, user needs against discount depth, and first-week cups against the quality of later&nbsp;sales."],
+    ["My responsibilities", "Tying audiences, coupons, pages and results into one workable set of&nbsp;rules.", "I owned the Mini Program side end to end: campaign plan, audience and coupon design, outreach and design requests, configuration, launch monitoring and review, driving first-week conversion within the set coupon stock and&nbsp;resources."],
+  ])}
   <div class="stage stage-peach" data-reveal>
-    <p class="stage-cap">Segment users → match offers → convert</p>
-    ${lane("Similar taste<br>no recent purchase", "¥9.9", "#ff7a4d", 7)}
-    ${lane("Recently active<br>likely to try", "¥3 off", "#f2a03d", 9)}
-    ${lane("Bought a related drink<br>not the new one", "Free cup", "#d9466f", 5)}
+    <p class="stage-cap">Two checks, and rules for adjusting after launch</p>
+    ${tiers({
+      heads: ["Relevant taste?", "Which incentive?", "After launch"],
+      gate: ["Purchase history", "Related-taste users"],
+      rows: [
+        ["Hasn't had the featured&nbsp;drink", "Free cup", "Top offer", "#d9466f", [["", "Small share, limited stock"], ["↓", "Runs out: ¥3 off takes over"]]],
+        ["No order for a while", "¥9.9", "Mid offer", "#ff7a4d", [["", "Starts with a small share"], ["↔", "Slow issuing: widen the audience"], ["↓", "Runs out: ¥3 off takes over"]]],
+        ["Ordered recently", "¥3 off", "Fallback offer", "#f2a03d", [["", "The whole group"], ["↑", "Takes over from the two above"]]],
+      ],
+    })}
     <p class="merge"><span>One rule set</span><span>Animated reveal</span><span>Product page</span></p>
     <div class="pour">
       ${cup({ ...PEACH, cls: "pour-cup" })}
@@ -93,20 +102,33 @@ export const html = `
       <div class="ctr"><p>Ordering-page pop-up CTR</p><div><i style="--w:100%"></i><em>30.15%</em></div><div class="dim"><i style="--w:78.8%"></i><em>23.77%<small>Similar campaigns</small></em></div></div>
     </div>
   </div>
-  ${steps([["Audiences and offers", "I mapped product relevance and user status to offers: users who had bought a related drink but not the new one got a limited free cup; users with a similar taste who hadn't bought recently got ¥9.9; users with that taste who were recently active got ¥3 off. High-value coupons had stock caps and ratios, and ¥3 off took over once they ran out."], ["Path to purchase", "In the first days, the home page and ordering page revealed the offer with an animation, the system issued coupons by audience rule, and the reveal led straight to the product page. WeCom and subscription messages carried the launch notice and the offer."], ["Launch monitoring", "I tracked each coupon's issue rate, stock, reach and daily cups, and reminded users holding unused coupons. The first three days produced most of the cups, so resources and reminders need to sit inside the launch window."], ["How results are counted", "Coupons issued and redeemed, users, orders and cups were counted separately, with CTR tracked separately for the home page and the ordering page; reach, conversion and repeat purchase were judged separately."]])}
-  ${outcome("About 356K cups were sold in the campaign, more than 5× the comparable campaign the year before; the ordering-page pop-up reached a 30.15% CTR, against 23.77% for similar past campaigns. The scale came mainly from the launch window and broad offer coverage. The practice I kept: judge reach, conversion and repeat purchase separately, and set the next round's budget from brand orders and contribution against a same-period control.")}
-  ${fold("From campaign results to business judgment", `<p>In the review, I looked at reach, redemption and purchase together: when reach grows, the average redemption rate can fall while total cups still rise. To improve further, we need to tell who converts with a light coupon from who needs a stronger push, and use a same-period control to weigh extra purchases against the cost of the subsidy.</p>`)}
-  ${tags(["User segmentation", "Offer rules", "Path to purchase"])}
+  ${steps([
+    ["Who gets which coupon", "I first used purchase history to pick out users with a related taste, then matched offers to their status: a free-cup coupon for a small share of users who hadn't bought the featured Taotao drink; a ¥9.9 coupon, starting with a small share, for users who hadn't ordered for a while; and ¥3 off for everyone who had ordered&nbsp;recently.", "Relevant taste first, then an offer by user&nbsp;status."],
+    ["How the offer is seen", "In the first days, the home page and ordering page revealed the offer with an animation, shown to each user once during the campaign. The system issued coupons by audience rule, and the reveal led straight to the product page. WeCom and subscription messages carried the launch notice and the&nbsp;offer.", "One animated reveal, one tap to the&nbsp;drink."],
+    ["How to adjust after launch", "I tracked each coupon's issuing pace, stock and daily cups, and adjusted by rules set before launch: widen the related-taste audience if issuing was slow, and let ¥3 off take over once the high-value coupons ran out. The first three days produced most of the cups, so reminders were concentrated in that&nbsp;window.", "Rules set first, then adjust to issuing and&nbsp;stock."],
+    ["How to read the results", "Coupons issued and redeemed, users, orders and cups were counted separately, with CTR tracked separately for the home page and the ordering page; reach, conversion and repeat purchase were judged separately too, so no single metric stood for the whole&nbsp;campaign.", "Count separately, then decide whether to&nbsp;widen."],
+  ])}
+  ${tradeoff({
+    n: "04",
+    title: "Key trade-off: redemption falls as reach grows. Widen&nbsp;anyway?",
+    steps: [["The difference", "As reach grows, the average redemption rate can fall while total cups still rise: the two metrics point opposite&nbsp;ways."], ["What I compared"], ["The choice and why", "Reach, conversion and repeat purchase are judged separately, and the next round's budget follows brand orders and contribution against a same-period control. Next, tell who converts with a light coupon from who needs a stronger&nbsp;push."]],
+    measures: [["Extra purchases", "How many more purchases the campaign brought than a same-period&nbsp;control."], ["Subsidy return", "Whether the extra purchases were worth the extra&nbsp;discount."]],
+    take: "A lower redemption rate does not mean a worse campaign; what matters is whether extra purchases cover the extra&nbsp;subsidy.",
+  })}
+  ${outcome("<strong>About 356K cups sold, and a 30.15% CTR on the ordering-page pop-up.</strong> Cups were more than 5× the comparable campaign the year before, and the CTR beat the 23.77% of similar past campaigns; the scale came mainly from the launch window and broad offer coverage. The project taught me to keep campaign results apart from business judgment: cups and CTR show scale, while extra purchases and subsidy return decide whether the next round&nbsp;widens.")}
 </section>
 
 <section id="pomegranate" class="sec case case-ruby">
   <div class="case-head">
-    <p class="kicker">Case 02 / Go to Market</p>
-    <h3 class="big">Pomegranate: every channel on one launch goal.</h3>
-    <p class="role">My role: omnichannel launch PM and coordinator</p>
-    <p>The launch landed on Qixi, the Chinese Valentine's Day, with pre-sales, platform coupons and festival campaigns on top. As omnichannel launch PM, I combined product judgment, price structure by phase, channel resources and launch timing into one plan.</p>
+    <p class="kicker">Case 02 / New Product GTM</p>
+    <h3 class="big">Pomegranate: coordinating product, pricing and channels to reach the launch's business&nbsp;goal.</h3>
+    <p class="role">My role: omnichannel launch PM | business strategy and launch coordination</p>
+    <p>The launch at Qixi, the Chinese Valentine's Day, came with pre-sales, platform offers and festival campaigns, so the promotion of a lead drink and a supporting drink had to be planned together with pricing and resources on each channel. Working toward the first-week target for average cups per store, I combined phased pricing, channel promotion and launch timing, and tracked execution and results after&nbsp;launch.</p>
   </div>
-  ${context("The Pomegranate range launched at Qixi with a lead drink and a supporting drink, alongside pre-sales, the festival campaign, group-buying and food-delivery resources. Each platform has its own pricing, subsidy and traffic rules, so strong sales on one channel do not mean the launch as a whole hit its goal.", "As omnichannel launch PM, I worked toward the first-week target for average cups per store: coordinating each channel's tasks, prices and promotion plans, then tracking execution and results after launch.")}
+  ${context([
+    ["The challenge", "How do results on separate channels add up to one launch&nbsp;goal?", "The Pomegranate range had a lead drink and a supporting drink, and drew on pre-sales, group-buying, food delivery and festival resources. Each platform has its own pricing, subsidy and traffic rules, so the plan had to follow the product's promotion priorities and the launch phases, and results had to be judged on the launch as a&nbsp;whole."],
+    ["My responsibilities", "Turning the business goal into a workable product and channel&nbsp;plan.", "Working toward the first-week target for average cups per store, I set out how the lead and supporting drinks would be promoted, and coordinated prices, channel resources and launch milestones for each phase; after launch I tracked execution and results to guide later&nbsp;adjustments."],
+  ])}
   <div class="stage stage-ruby" data-reveal>
     <figure class="ruby-art" role="img" aria-label="Illustration of the Pomegranate drinks">
       <em>Illustration</em>
@@ -133,10 +155,19 @@ export const html = `
     </ul>
     <ol class="beats"><li>Pre-sale</li><li>Qixi campaign</li><li>Main run</li></ol>
   </div>
-  ${steps([["Product and market evidence", "I pulled together the lead and supporting drinks, prices, costs and cup targets, with last year's pomegranate and Qixi results, competitor price bands and social-media feedback, so the plan rested on evidence rather than a list of what each channel wanted to run."], ["One channel plan", "I put pre-sale and the main run into one plan and coordinated resources and prices across the Mini Program, Douyin, Meituan group-buying and food delivery. Where platform prices differed, I compared what customers paid with what stores received, and explained the gap through platform coupons and subsidies."], ["Post-launch tracking", "I tracked average cups per store, net revenue, pre-sale redemption and each channel's execution, located whether a problem sat in exposure, conversion or redemption, and pushed channels to adjust. I separated where a sale came from and where it was fulfilled, so no cup was counted twice."]])}
-  ${outcome("The launch reached 124% of its overall target. My contribution centred on product and market judgment, combining the channel plans, coordinating prices and resources, and monitoring and adjusting after launch. Since this project, I judge a channel mix by the whole launch's target, looking at both cup volume and revenue quality.")}
-  ${fold("Key trade-off: how can different list prices serve one goal?", `<p>Platform coupons change what customers actually pay, so prices have to be compared together with subsidy rules. In execution, I kept the campaign format that suited each channel while unifying the selling points, visuals and phase timing. In the review, I separated where coupons were sold from where they were redeemed, so the same cup was not counted by several channels.</p>`)}
-  ${tags(["Market judgment", "Channel mix", "Cross-team delivery"])}
+  ${steps([
+    ["How to push the drinks", "Before drafting the plan, I set out how the lead and supporting drinks would be promoted, drawing on past pomegranate and Qixi results, competitor price bands and social-media feedback. Price, cost and the cup target were weighed together, so the product priorities became the shared basis of every channel's&nbsp;plan.", "Evidence first, then lead and supporting&nbsp;drinks."],
+    ["How to compare prices", "Each platform has its own list prices, coupons and subsidies, so list prices alone say nothing about the real discount or the business return. I checked what customers paid and what stores received separately, then coordinated each channel's prices and promotion with the resources planned for pre-sale and the main&nbsp;run.", "What customers paid and what stores&nbsp;received."],
+    ["How to read the results", "After launch, I tracked store cups, net revenue, pre-sale redemption and channel execution, found whether a problem sat in exposure, purchase or redemption, and pushed the matching fix. The count <strong>separated where a sale was made from where it was fulfilled</strong>, so a purchase made on one platform and redeemed in store was not counted&nbsp;twice.", "Sale versus fulfilment, then find the&nbsp;problem."],
+  ])}
+  ${tradeoff({
+    n: "02",
+    title: "Key trade-off: how can different list prices serve one goal?",
+    steps: [["The difference", "List prices, coupons and subsidies differ by platform, so the same drink cost a different amount on each channel and list prices could not be compared&nbsp;directly."], ["What I compared"], ["The choice and why", "Each channel kept the campaign format that suited it, while selling points, visuals and phase timing were shared. The gaps came from platform rules, so prices were compared with those rules in view: tactics could differ, the launch kept one message and one&nbsp;rhythm."]],
+    measures: [["Customer paid", "After platform coupons and subsidies: the real&nbsp;discount."], ["Store received", "After platform and brand funding are sorted out: the business&nbsp;return."]],
+    take: "Selling across channels means seeing clearly what the customer paid, what the store received, and where each sale was finally&nbsp;fulfilled.",
+  })}
+  ${outcome("<strong>The launch reached 124% of its overall target.</strong> The project widened how I judge results, from a single channel to the launch as a whole: how the channel mix added to the cup target, what stores actually received after stacked offers, and the gap between sales and redemptions, so no local number hides the overall&nbsp;picture.")}
 </section>
 
 <section id="pricing" class="sec case case-price">
@@ -146,7 +177,10 @@ export const html = `
     <p class="role">My role: experiment design and write-up</p>
     <p>I turned the usual "pick one of two prices" choice into four equally spaced prices, and used a mature, steady product to keep launch hype out of the result, giving promotional pricing a more continuous basis for comparison.</p>
   </div>
-  ${context("Launch teams often choose between prices like ¥9.9 or ¥10.9, ¥14.9 or ¥15.9. With only two prices, even if the lower one sells more, you cannot tell whether that is an ordinary discount effect or a psychological threshold being crossed; launch hype, city and user mix also skew the result.", "I designed the price study and wrote up its results, to give future promotions a testable price basis that covers purchase response, extra subsidy and business quality.")}
+  ${context([
+    ["The challenge", "With only two prices, a discount effect and a psychological threshold look the&nbsp;same.", "Launch teams often choose between prices like ¥9.9 or ¥10.9, ¥14.9 or ¥15.9. With only two prices, even if the lower one sells more, you cannot tell whether that is an ordinary discount effect or a psychological threshold being crossed; launch hype, city and user mix also skew the&nbsp;result."],
+    ["My responsibilities", "A testable price basis for future&nbsp;promotions.", "I designed the price study and wrote up its results, so that pricing decisions cover purchase response, extra subsidy and business quality&nbsp;together."],
+  ])}
   <div class="stage stage-price" data-reveal data-step="0">
     <p class="stage-cap">List price ¥16 · four promotional prices + a <span class="nw">no-coupon control</span> <em>Tap a step</em></p>
     <div class="stairs">
@@ -158,10 +192,19 @@ export const html = `
     <ul class="guards"><li><b>Steady product</b>Less launch hype</li><li><b>Equal steps</b>Compare marginal response</li><li><b>Final price shown</b>Covers the whole decision</li></ul>
     <p class="verdict"><b>¥13.9</b> became the reference promotional price for this price band.</p>
   </div>
-  ${steps([["Control the noise", "I chose a mature product with steady cup sales, away from new launches, co-brands and strong seasonal demand; split users, limited cross-claiming of coupons, and compared within the same store conditions where possible."], ["Four prices plus a control", "For a product listed at ¥16, I tested four promotional prices, ¥15.9, ¥14.9, ¥13.9 and ¥12.9, each ¥1 apart, plus a no-coupon control. This shows both the response as the price steps down and the marginal change either side of a threshold."], ["Link to business decisions", "Redemption and cups for the product were weighed together with the extra discount cost and substitution within the category, and the ordering page had to show the final price, so the test covered the full purchase decision."]])}
-  ${outcome("¥13.9 had the best redemption, and going down to ¥12.9 did no better, giving a reference for promotions in this price band. The result describes redemption within this test's range; whether to scale it also depends on marginal subsidy and net growth for the category.")}
-  ${fold("Make the experiment answer a specific business question", `<p>I first separate the goals: widening trial looks at purchase response; business returns also need actual revenue, discount cost and substitution within the category. One more yuan off means pricing that discount across every coupon order, then judging whether the extra sales are worth it; finding a psychological threshold needs further comparison of the marginal change around it.</p>`)}
-  ${tags(["Experiment design", "Cost awareness", "Knowing a result's limits"])}
+  ${steps([
+    ["Where to test", "I chose a mature product with steady cup sales, away from new launches, co-brands and strong seasonal demand; split users, limited cross-claiming of coupons, and compared within the same store conditions where&nbsp;possible.", "A steady product, free of launch&nbsp;hype."],
+    ["How to set the prices", "For a product listed at ¥16, I tested four promotional prices, ¥15.9, ¥14.9, ¥13.9 and ¥12.9, each ¥1 apart, plus a no-coupon control. This shows both the response as the price steps down and the marginal change either side of a&nbsp;threshold.", "Four equal steps, plus a no-coupon&nbsp;control."],
+    ["How to use the result", "Redemption and cups for the product were weighed together with the extra discount cost and substitution within the category, and the ordering page had to show the final price, so the test covered the full purchase&nbsp;decision.", "Beyond redemption: discount cost and&nbsp;substitution."],
+  ])}
+  ${tradeoff({
+    n: "03",
+    title: "Key trade-off: scale up the price with the best&nbsp;redemption?",
+    steps: [["The difference", "¥13.9 had the best redemption, but the extra yuan off applies to every coupon order, so the best redemption is not automatically the best&nbsp;return."], ["What I compared"], ["The choice and why", "Separate the goals first: wider trial looks at purchase response, business return at revenue, discount cost and substitution. Whether to scale ¥13.9 up waits on marginal subsidy and the category's net&nbsp;growth."]],
+    measures: [["Purchase response", "Whether each ¥1 cut still adds purchases: the pull on&nbsp;trial."], ["Business return", "Revenue, who bears the discount, and substitution within the category: whether the discount pays&nbsp;off."]],
+    take: "One more yuan off means pricing that discount across every coupon order, then judging whether the extra sales are worth&nbsp;it.",
+  })}
+  ${outcome("<strong>¥13.9 had the best redemption.</strong> Going down to ¥12.9 did no better, which gives a reference for promotions in this price band. The project taught me to split \"does the discount work?\" into two questions: do customers buy more, and is the money given away worth&nbsp;it.")}
 </section>
 
 <section id="collab" class="sec sec-work">

@@ -29,7 +29,9 @@ This repository and everything in it is public, and GitHub Pages also serves eve
 - Keep `<meta name="robots" content="noindex">` on both pages.
 - The writing section stays de-identified: no links to her social accounts and no account names. Each note is shown by its category, its likes and a first-person review (内容创作复盘 / Retrospective) of what she got right in topic choice, content structure and expression, not a summary of what it says.
 - The internship camp shows what each internship taught, not a task list. Facts and figures come from the résumé; the lessons come from her own reflection notes. The RedNote event that drew a public backlash is told without names or event details.
+- The three business cases share one structure (helpers in `src/camps/kit.js`): 经营难点 / 我的职责 cards, each with a bold lead line; action items titled as the decision they answer, each with a lead line; an open trade-off chain (the difference met, the two measures compared, the choice and why, one takeaway); a result whose first sentence is the headline figure. No skills tags and no folded sections.
 - Cases are lightly anonymised. Keep product names, prices and résumé figures. Leave out inventories, day thresholds, dates and repurchase rates, and her working notes (候选, 后续接入, 面试可说).
+- No defensive text: no line that says where a figure comes from, what a number was recorded as, or what the page does not claim (the maintainer calls these AI traces). Drawings and their labels are fine.
 - No real branded product photos: draw the products. The internship camp may show the two platforms' mascots (bilibili's 小电视, RedNote's 红薯队长), drawn by hand in the site's own style rather than copied from official image files. Follow the official look: 红薯队长 is a cream sweet potato with black outlines, a green heart-shaped sprout, pink cheeks and a red neckerchief (her official account's avatar); 小电视 is the rounded set with two antennae and two feet smiling /ω\ (bilibili's [小电视_笑] sticker), drawn in bilibili blue. Company logos are still not drawn. Photos enter the public git history, so check them before committing.
 - English names: 小红书 = RedNote, 哔哩哔哩 = bilibili, 人类观察员 = "Why You Feel" (keep the Chinese name). The English copy is a translation of the Chinese; keep the two in step.
 
@@ -55,9 +57,10 @@ Look for:
 
 These audit hits are harmless and were already there:
 
-- the lane-track dots, the peach stage drawing and the price stamp;
+- the peach stage drawing and the price stamp;
 - the awning stripes on the business cover;
 - count/caption overlaps in the business figures;
+- the bold 「区分成交来源与履约渠道」 in the pomegranate steps, which breaks across lines;
 - the global view's `.ask` lines.
 
 ## Open items
