@@ -81,9 +81,9 @@ export const html = `
   <h2>从单渠道增长到全渠道经营，用实验迭代业务决策。</h2>
   <p class="lede">在古茗科技，我独立负责新品小程序用户增长，并担任全渠道新品 PM，围绕用户分层、权益定价与渠道资源制定策略，推进跨团队落地，再通过实验与经营复盘优化决策。</p>
   <div class="counter">
-    <button data-goto="peach">${cup(PEACH)}<span><b>桃桃</b>用户分层与权益策略</span></button>
-    <button data-goto="pomegranate">${cup(RUBY)}<span><b>石榴</b>新品经营与渠道统筹</span></button>
-    <button data-goto="pricing">${cup({ ...LEMON, label: "13.9" })}<span><b>价格实验</b>价格响应与投入判断</span></button>
+    <button data-goto="peach">${cup(PEACH)}<span><b>桃桃</b>用户分层<wbr>与权益策略</span></button>
+    <button data-goto="pomegranate">${cup(RUBY)}<span><b>石榴</b>新品经营<wbr>与渠道统筹</span></button>
+    <button data-goto="pricing">${cup({ ...LEMON, label: "13.9" })}<span><b>价格实验</b>价格响应<wbr>与投入判断</span></button>
   </div>
 </header>
 
@@ -249,7 +249,7 @@ export const html = `
   ${tradeoff({
     n: "03",
     title: "关键取舍：核销最好的价格，要不要直接放大？",
-    steps: [["遇到的差异", "13.9 元核销表现最佳，但多让的一元会落在全部用券订单上，核销最好不等于经营收益最好。"], ["我比较的依据"], ["最终选择及原因", "先区分目标：扩大尝鲜看购买响应，追求经营收益看实际收入、优惠承担与品类替代。是否放大 13.9 元，结合边际补贴和品类净增量再定。"]],
+    steps: [["遇到的差异", "13.9 元核销表现最佳，但多让的一元会落在全部用券订单上，核销最好不等于经营收益最好。"], ["我比较的依据"], ["最终选择及原因", "先区分目标：扩大尝鲜看购买响应，追求经营收益看实际收入、优惠承担与品类替代。要不要放大 13.9 元，结合边际补贴和品类净增量再定。"]],
     measures: [["购买响应", "每降 1 元，额外购买是否继续增加，用来判断尝鲜拉动。"], ["经营收益", "实际收入、优惠承担与同品类替代，用来判断让利是否值得。"]],
     take: "多优惠一元，要核算全部用券订单的让利，再判断额外销量是否值得。",
   })}

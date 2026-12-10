@@ -1026,6 +1026,10 @@ dialog h2 { font: 700 26px var(--serif); letter-spacing: 0; }
   .panel-open .category-nav { flex-direction: column; }
   .brand-copy small { display: none; }
 }
+/* With the panel open, the title gives way so the language switch stays clear of the panel. */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .panel-open .brand-copy { display: none; }
+}
 @media (max-width: 700px) {
   .edge-light { opacity: 0.5; }
   .brand-copy { font-size: 15px; white-space: nowrap; padding-top: 8px; }
