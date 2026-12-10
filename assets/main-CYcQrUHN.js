@@ -204,7 +204,6 @@ import{C as ji,V as S,M as ct,T as nt,Q as Da,S as Fa,a as he,R as zi,P as Li,b 
     <p class="kicker">Case 03 / Pricing Experiment</p>
     <h3 class="big">价格实验：多让利一元，值不值？</h3>
     <p class="role">我的角色：实验方案设计与结果沉淀</p>
-    <p>我将常见的“两档价格选一个”推进为等步长四价方案，用成熟老品降低新品热度干扰，为促销价盘建立更连续的比较依据。</p>
   </div>
   ${ut([["经营难点","只比两个价格，分不清是降价起了作用，还是跨过了心理门槛。","新品运营常遇到“9.9 还是 10.9、14.9 还是 15.9”的选择。只比两个价格，即使低价卖得更多，也分不清是普通降价的作用，还是跨过了某个心理门槛；新品热度、城市和用户结构还会干扰结论。"],["我的职责","为后续促销提供可验证的价格依据。","负责价格专项的方案设计与结果沉淀，让定价判断同时覆盖成交响应、额外补贴与经营质量。"]])}
   <div class="stage stage-price" data-reveal data-step="0">
@@ -722,7 +721,6 @@ ${Ys(xn,{kicker:"成片一览",lede:"每期约 3 分钟，没有旁白，文字�
     <p class="kicker">Case 03 / Pricing Experiment</p>
     <h3 class="big">Price test: is one more yuan off worth it?</h3>
     <p class="role">My role: experiment design and write-up</p>
-    <p>I turned the usual "pick one of two prices" choice into four equally spaced prices, and used a mature, steady product to keep launch hype out of the result, giving promotional pricing a more continuous basis for comparison.</p>
   </div>
   ${ut([["The challenge","With only two prices, a discount effect and a psychological threshold look the&nbsp;same.","Launch teams often choose between prices like ¥9.9 or ¥10.9, ¥14.9 or ¥15.9. With only two prices, even if the lower one sells more, you cannot tell whether that is an ordinary discount effect or a psychological threshold being crossed; launch hype, city and user mix also skew the&nbsp;result."],["My responsibilities","A testable price basis for future&nbsp;promotions.","I designed the price study and wrote up its results, so that pricing decisions cover purchase response, extra subsidy and business quality&nbsp;together."]])}
   <div class="stage stage-price" data-reveal data-step="0">

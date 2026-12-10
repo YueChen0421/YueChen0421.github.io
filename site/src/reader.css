@@ -327,7 +327,8 @@
 .stage-peach { padding: 28px clamp(18px, 4.5cqw, 36px) 0; background: linear-gradient(165deg, #fff0e2, #ffd5b8 70%, #ffc09b); }
 /* Peach stage: a purchase-history gate, as tall as the three rows, points into each of them with a short arrow;
    each row is a state, its coupon and how the coupon is issued. No braces or bracket lines: the maintainer finds them ugly. */
-.tiers { display: grid; grid-template-columns: 124px 30px minmax(0, 1fr); grid-template-rows: auto repeat(3, 1fr); }
+/* In a wide reader the table is capped and centred. */
+.tiers { display: grid; grid-template-columns: 124px 30px minmax(0, 1fr); grid-template-rows: auto repeat(3, 1fr); max-width: 640px; margin-inline: auto; }
 .tier-h { font-size: 12px !important; line-height: 1.5 !important; font-weight: 600; color: #a85a35 !important; text-align: start !important; }
 .tier-h b { margin-right: 6px; font: 700 13px/1 var(--serif); letter-spacing: 0.04em; color: #c24a20; }
 .h1 { grid-column: 1; grid-row: 1; padding-bottom: 8px; }
@@ -343,6 +344,15 @@
 .fork i::after { content: ""; position: absolute; right: 0; top: 50%; width: 6px; height: 6px; border: solid #d58a5d; border-width: 1.5px 1.5px 0 0; transform: translateY(-50%) rotate(45deg); }
 .in .fork i { opacity: 1; }
 .tier-heads, .tier { grid-column: 3; display: grid; grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1.5fr); gap: 14px; align-items: center; }
+/* Where the Chinese table has room (a reader of 740px or more), it is set a step larger and the state column is only as wide as
+   its longest label, so the coupon sits close to it and the table fills its width instead of floating in it. */
+@container reader (min-width: 740px) {
+  :lang(zh) .tier-heads, :lang(zh) .tier { grid-template-columns: 8.4em 128px minmax(0, 1fr); gap: 18px; }
+  :lang(zh) .t-who, :lang(zh) .gate p { font-size: 14px !important; }
+  :lang(zh) .t-how li { font-size: 14px; }
+  :lang(zh) .ticket > span { font-size: 21px; }
+  :lang(zh) .tier-h { font-size: 13px !important; }
+}
 .tier-heads { grid-row: 1; padding: 0 0 8px 10px; }
 .h2 { grid-column: span 2; }
 .tier { grid-row: var(--r); padding: 12px 0 12px 10px; opacity: 0; transform: translateX(-10px); transition: opacity 0.5s calc(0.5s + var(--i) * 0.18s), transform 0.5s calc(0.5s + var(--i) * 0.18s); }

@@ -162,7 +162,6 @@ export const html = `
     <p class="kicker">Case 03 / Pricing Experiment</p>
     <h3 class="big">Price test: is one more yuan off worth it?</h3>
     <p class="role">My role: experiment design and write-up</p>
-    <p>I turned the usual "pick one of two prices" choice into four equally spaced prices, and used a mature, steady product to keep launch hype out of the result, giving promotional pricing a more continuous basis for comparison.</p>
   </div>
   ${context([
     ["The challenge", "With only two prices, a discount effect and a psychological threshold look the&nbsp;same.", "Launch teams often choose between prices like ¥9.9 or ¥10.9, ¥14.9 or ¥15.9. With only two prices, even if the lower one sells more, you cannot tell whether that is an ordinary discount effect or a psychological threshold being crossed; launch hype, city and user mix also skew the&nbsp;result."],
