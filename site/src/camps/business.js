@@ -114,9 +114,9 @@ export const html = `
       <blockquote>相似场景优先复用，条件变化重新验证。</blockquote>
     </article>
     <article class="think" data-reveal>
-      <div class="vis vis-leak" data-leak="0">
-        <div class="pipe" role="tablist" aria-label="损失环节">
-          <button role="tab" data-l="0"><b>曝光</b></button><button role="tab" data-l="1"><b>点击</b></button><button role="tab" data-l="2"><b>下单</b></button>
+      <div class="vis vis-leak">
+        <div class="pipe">
+          <span><b>曝光</b></span><span><b>点击</b></span><span><b>下单</b></span>
         </div>
         <div class="leak-out"><p><span class="lk">曝光下降</span>查发布量<br>与投放情况</p><p><span class="lk">点击率下降</span>查开头、画面<br>与卖点</p><p><span class="lk">下单转化率下降</span>查价格、商品<br>与购买路径</p></div>
       </div>
@@ -268,10 +268,6 @@ export const html = `
 </section>`;
 
 export function mount(root) {
-  const leak = root.querySelector(".vis-leak");
-  leak.querySelectorAll("button").forEach((b) =>
-    b.addEventListener("click", () => (leak.dataset.leak = b.dataset.l)),
-  );
   const price = root.querySelector(".stage-price");
   const go = (i) => (price.dataset.step = i);
   let timers = [];

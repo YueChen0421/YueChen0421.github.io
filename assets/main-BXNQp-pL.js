@@ -120,9 +120,9 @@ import{C as ji,V as S,M as ct,T as nt,Q as Da,S as Fa,a as he,R as zi,P as Li,b 
       <blockquote>相似场景优先复用，条件变化重新验证。</blockquote>
     </article>
     <article class="think" data-reveal>
-      <div class="vis vis-leak" data-leak="0">
-        <div class="pipe" role="tablist" aria-label="损失环节">
-          <button role="tab" data-l="0"><b>曝光</b></button><button role="tab" data-l="1"><b>点击</b></button><button role="tab" data-l="2"><b>下单</b></button>
+      <div class="vis vis-leak">
+        <div class="pipe">
+          <span><b>曝光</b></span><span><b>点击</b></span><span><b>下单</b></span>
         </div>
         <div class="leak-out"><p><span class="lk">曝光下降</span>查发布量<br>与投放情况</p><p><span class="lk">点击率下降</span>查开头、画面<br>与卖点</p><p><span class="lk">下单转化率下降</span>查价格、商品<br>与购买路径</p></div>
       </div>
@@ -231,7 +231,7 @@ import{C as ji,V as S,M as ct,T as nt,Q as Da,S as Fa,a as he,R as zi,P as Li,b 
     <button class="workrow" data-goto="pomegranate" data-reveal><b>02</b><span><strong>围绕共同目标协调</strong>遇到价盘与资源分歧时，把阶段目标、用户实付和各方出资放到一起讨论，明确取舍与负责人。<em>石榴：整合渠道方案与上线节奏</em></span></button>
     <button class="workrow" data-camp-goto="ai:science" data-reveal><b>03</b><span><strong>让每轮工作留下资产</strong>保留方案、判断条件和复盘记录。能重复使用的内容，进一步整理成模板、组件或 skill。<em>AI 创作：文件交接与规则回写</em></span></button>
   </div>
-</section>`;function li(e){const t=e.querySelector(".vis-leak");t.querySelectorAll("button").forEach(n=>n.addEventListener("click",()=>t.dataset.leak=n.dataset.l));const s=e.querySelector(".stage-price"),i=n=>s.dataset.step=n;let a=[];s.addEventListener("revealed",()=>{a=[1,2].map(n=>setTimeout(()=>i(n),500+n*650))}),s.querySelectorAll(".stair").forEach(n=>n.addEventListener("click",()=>{a.forEach(clearTimeout),i(n.dataset.step)}))}const kn=Object.freeze(Object.defineProperty({__proto__:null,best:qs,html:yn,mount:li,outerLength:jt,peachPlum:Bs,pomegranate:Hs,prices:Ns,ringLength:Fs,rounds:Us,seeds:Ds,tabs:vn,tangerine:Gs,tiers:Ws},Symbol.toStringTag,{value:"Module"})),xn=[["EP04","ep04","邻近效应","我想离你近一点，我们一起扛过飓风吧",6],["EP03","ep03","间歇强化","只是没挨骂，你为什么像中了奖",6]],Ys=(e,t)=>`
+</section>`;function li(e){const t=e.querySelector(".stage-price"),s=a=>t.dataset.step=a;let i=[];t.addEventListener("revealed",()=>{i=[1,2].map(a=>setTimeout(()=>s(a),500+a*650))}),t.querySelectorAll(".stair").forEach(a=>a.addEventListener("click",()=>{i.forEach(clearTimeout),s(a.dataset.step)}))}const kn=Object.freeze(Object.defineProperty({__proto__:null,best:qs,html:yn,mount:li,outerLength:jt,peachPlum:Bs,pomegranate:Hs,prices:Ns,ringLength:Fs,rounds:Us,seeds:Ds,tabs:vn,tangerine:Gs,tiers:Ws},Symbol.toStringTag,{value:"Module"})),xn=[["EP04","ep04","邻近效应","我想离你近一点，我们一起扛过飓风吧",6],["EP03","ep03","间歇强化","只是没挨骂，你为什么像中了奖",6]],Ys=(e,t)=>`
   <div class="films">
     <p class="kicker">${t.kicker}</p>
     <p class="films-lede">${t.lede}</p>
@@ -637,9 +637,9 @@ ${Ys(xn,{kicker:"成片一览",lede:"每期约 3 分钟，没有旁白，文字�
       <blockquote>Reuse first in similar settings; <span class="nw">re-test</span> when conditions change.</blockquote>
     </article>
     <article class="think" data-reveal>
-      <div class="vis vis-leak" data-leak="0">
-        <div class="pipe" role="tablist" aria-label="Where sales are lost">
-          <button role="tab" data-l="0"><b>Views</b></button><button role="tab" data-l="1"><b>Clicks</b></button><button role="tab" data-l="2"><b>Orders</b></button>
+      <div class="vis vis-leak">
+        <div class="pipe">
+          <span><b>Views</b></span><span><b>Clicks</b></span><span><b>Orders</b></span>
         </div>
         <div class="leak-out"><p><span class="lk">Views<br>down</span>Check volume<br>and placement</p><p><span class="lk">Click rate<br>down</span>Check hook<br>visuals and<br>selling points</p><p><span class="lk">Conversion<br>down</span>Check price<br>product and<br>purchase path</p></div>
       </div>

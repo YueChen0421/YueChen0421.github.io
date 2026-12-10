@@ -51,9 +51,9 @@ export const html = `
       <blockquote>Reuse first in similar settings; <span class="nw">re-test</span> when conditions change.</blockquote>
     </article>
     <article class="think" data-reveal>
-      <div class="vis vis-leak" data-leak="0">
-        <div class="pipe" role="tablist" aria-label="Where sales are lost">
-          <button role="tab" data-l="0"><b>Views</b></button><button role="tab" data-l="1"><b>Clicks</b></button><button role="tab" data-l="2"><b>Orders</b></button>
+      <div class="vis vis-leak">
+        <div class="pipe">
+          <span><b>Views</b></span><span><b>Clicks</b></span><span><b>Orders</b></span>
         </div>
         <div class="leak-out"><p><span class="lk">Views<br>down</span>Check volume<br>and placement</p><p><span class="lk">Click rate<br>down</span>Check hook<br>visuals and<br>selling points</p><p><span class="lk">Conversion<br>down</span>Check price<br>product and<br>purchase path</p></div>
       </div>
