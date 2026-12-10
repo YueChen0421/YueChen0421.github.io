@@ -143,7 +143,7 @@ export const html = `
     <p class="role">我的角色：小程序新品项目负责人</p>
   </div>
   ${context([
-    ["经营难点", "覆盖要广、参与门槛要低，尝鲜还要有动力，怎么兼顾？", "桃桃是季节性回归的新品，小程序承担品牌老用户的尝鲜和消费承接。往年用手动刮刮乐，要用户主动参与；直接发券覆盖广、好控制，但活动感弱。这次要同时平衡覆盖规模与参与门槛、用户需求与优惠力度、首发出杯与后续经营质量。"],
+    ["经营难点", "覆盖要广、参与门槛要低，尝鲜还要有动力，怎么兼顾？", "桃桃是季节性回归的新品，小程序承担品牌新老用户的尝鲜和消费承接。往年用手动刮刮乐，要用户主动参与；直接发券覆盖广、好控制，但活动感弱。这次要同时平衡覆盖规模与参与门槛、用户需求与优惠力度、首发出杯与后续经营质量。"],
     ["我的职责", "把人群、券、页面和结果串成一套可执行的规则。", "独立负责小程序侧的活动方案、人群与券型设计、触达与设计提需、配置协同、上线监控和复盘，在既定的权益库存和资源下组织首发转化。"],
   ])}
   <div class="stage stage-peach" data-reveal>
@@ -159,7 +159,7 @@ export const html = `
     <p class="merge"><span>统一规则</span><span>动效展示</span><span>商品页</span></p>
     <div class="pour">
       ${cup({ ...PEACH, cls: "pour-cup" })}
-      <div class="pour-num"><p class="num">${count(35.6, 1)}<small>万杯</small></p><p>活动累计出杯</p></div>
+      <div class="pour-num"><p class="num">${count(5)}<small>倍</small></p><p>活动累计出杯规模，对比去年</p></div>
       <div class="ctr"><p>点单页弹窗 CTR</p><div><i style="--w:100%"></i><em>30.15%</em></div><div class="dim"><i style="--w:78.8%"></i><em>23.77%<small>同类活动参考</small></em></div></div>
     </div>
   </div>

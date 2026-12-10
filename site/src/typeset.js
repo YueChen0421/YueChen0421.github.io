@@ -19,13 +19,15 @@ function lastText(el) {
   return last;
 }
 
-// Chinese: the last two characters and the closing marks share a line. English: the last two words do.
+// Chinese: the last two characters and the closing marks share a line. English: the last two words do, in ragged blocks only.
 // A longer tail empties the line above, and justification then pulls that line apart.
 function glueTail(el) {
   const node = lastText(el);
   if (!node || node.parentElement.closest("svg, .nw")) return;
   if (en) {
-    node.data = node.data.replace(/ (\S{1,12})\s*$/, " $1");
+    // A justified block takes no glued tail, hand-authored &nbsp; included: the glue empties the line above into wide word gaps.
+    if (getComputedStyle(el).textAlign === "justify") node.data = node.data.replace(/\u00a0(\S{1,12})\s*$/, " $1");
+    else node.data = node.data.replace(/ (\S{1,12})\s*$/, "\u00a0$1");
     return;
   }
   // A link label is a flex row: a glued tail would become its own item, set apart by the gap.

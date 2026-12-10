@@ -24,7 +24,7 @@ const pages = en
   : { business, ai, expression, global, practice, about };
 const say = en
   ? {
-      about: "About",
+      about: "About Me",
       map: "Map: ",
       roam: "Click to walk · drag to look around · step into a ring to read",
       arrived: "Arrived · ",

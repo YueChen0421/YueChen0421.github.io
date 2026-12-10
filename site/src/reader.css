@@ -135,13 +135,16 @@
   margin-bottom: 16px;
 }
 :where(.reader) h4 { font-size: 17px; line-height: 1.5; font-weight: 600; color: var(--ink); }
-/* All Chinese running text is justified, narrow columns included; headings, lead lines, quotes, labels and centred blocks
-   set their own alignment. English stays ragged right: justified in these columns it opens gaps wider than a word. */
+/* All running text is justified in both languages, narrow columns included; headings, lead lines, quotes, labels and
+   centred blocks set their own alignment. English hyphenates, so a narrow column does not open gaps wider than a word. */
 :lang(zh) :where(.reader) :is(p, li), :lang(zh) .workrow span { text-align: justify; }
+:lang(en) :where(.reader) :is(p, li):where(:not(.kicker, .who-role, .role, .t-line, .demo-cap, .stage-cap, .report-cap, .film-loop, .ep)), :lang(en) .workrow span { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 5 2 3; }
+/* English one-phrase lines inside a justified block wrap on narrow screens: they keep a ragged edge. */
+:lang(en) :is(.workrow strong, .outcome strong) { text-align: start; -webkit-hyphens: manual; hyphens: manual; }
 /* Spread the slack over every character, not the few spaces around Latin words (Safari ignores this and does the same by default). */
 :lang(zh) .reader { text-justify: inter-character; }
-/* Justified Chinese wraps greedily: pretty wrapping pushes characters onto the glued last line and leaves gaps in the line above. typeset.js keeps the last line from holding one character. */
-:lang(zh) .reader { text-wrap-style: auto; }
+/* Justified text wraps greedily: pretty wrapping pushes characters onto the last line and leaves gaps in the line above. typeset.js keeps a Chinese last line from holding one character. */
+.reader { text-wrap-style: auto; }
 /* Headings and takeaway lines run in even lines; in Chinese they break at punctuation. */
 :where(.reader) :is(h2, h3, h4, blockquote) { text-wrap: balance; }
 :lang(zh) :where(.reader) :is(h2, h3, h4, blockquote) { word-break: keep-all; overflow-wrap: anywhere; }
@@ -552,7 +555,7 @@
   :lang(en) .stations::after { display: none; }
   :lang(en) .stations li { padding: 2px 0 0 74px; text-align: left; min-height: 54px; }
   :lang(en) .stations li::before { left: 0; margin-left: 0; }
-  :lang(en) .stations p { text-align: start; text-wrap: wrap; }
+  :lang(en) .stations p { text-align: justify; text-wrap: wrap; }
 }
 .demo { display: grid; grid-template-columns: 1fr 1.25fr; margin-top: 34px; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 44px #0c2f2c1f; }
 .demo-in { padding: 26px; background: #ffeadb; display: flex; flex-direction: column; }
@@ -864,7 +867,6 @@
   .stations li { padding: 2px 0 0 74px; text-align: left; min-height: 54px; }
   .stations p { text-align: justify; text-wrap: wrap; }
   :lang(zh) .stations p { word-break: normal; }
-  :lang(en) .stations p { text-align: start; }
   .stations p i { display: inline; }
   .stations p br { display: none; }
   .stations li::before { left: 0; margin-left: 0; }

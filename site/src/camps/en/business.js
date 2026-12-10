@@ -80,7 +80,7 @@ export const html = `
     <p class="role">My role: Mini Program launch project lead</p>
   </div>
   ${context([
-    ["The challenge", "Wide reach, a low bar to take part, and a reason to try: how to have all&nbsp;three?", "Taotao (Peach) is a seasonal drink that returns each year, and the brand's WeChat Mini Program, its in-app ordering channel, carries trial and purchase for existing customers. Earlier years used a manual scratch card that users had to join themselves; sending coupons directly reaches more people and is easier to control, but feels less like an event. This launch had to balance reach against effort to take part, user needs against discount depth, and first-week cups against the quality of later&nbsp;sales."],
+    ["The challenge", "Wide reach, a low bar to take part, and a reason to try: how to have all&nbsp;three?", "Taotao (Peach) is a seasonal drink that returns each year, and the brand's WeChat Mini Program, its in-app ordering channel, carries trial and purchase for new and existing customers. Earlier years used a manual scratch card that users had to join themselves; sending coupons directly reaches more people and is easier to control, but feels less like an event. This launch had to balance reach against effort to take part, user needs against discount depth, and first-week cups against the quality of later&nbsp;sales."],
     ["My responsibilities", "Tying audiences, coupons, pages and results into one workable set of&nbsp;rules.", "I owned the Mini Program side end to end: campaign plan, audience and coupon design, outreach and design requests, configuration, launch monitoring and review, driving first-week conversion within the set coupon stock and&nbsp;resources."],
   ])}
   <div class="stage stage-peach" data-reveal>
@@ -96,7 +96,7 @@ export const html = `
     <p class="merge"><span>One rule set</span><span>Animated reveal</span><span>Product page</span></p>
     <div class="pour">
       ${cup({ ...PEACH, cls: "pour-cup" })}
-      <div class="pour-num"><p class="num">${count(356)}<small>K cups</small></p><p>Sold during the campaign</p></div>
+      <div class="pour-num"><p class="num">${count(5)}<small>×</small></p><p>Campaign cups sold vs. last year</p></div>
       <div class="ctr"><p>Ordering-page pop-up CTR</p><div><i style="--w:100%"></i><em>30.15%</em></div><div class="dim"><i style="--w:78.8%"></i><em>23.77%<small>Similar campaigns</small></em></div></div>
     </div>
   </div>

@@ -1084,9 +1084,10 @@ dialog h2 { font: 700 26px var(--serif); letter-spacing: 0; }
 .welcome h1 em { font-style: normal; color: #b95a2a; }
 /* A and I each take one character cell, so they stand under 内 and 容 in the line above. */
 .welcome h1 em.latin span { display: inline-block; width: 1em; margin-right: 0.03em; letter-spacing: 0; text-align: center; }
-/* Running text is justified in Chinese; the emphasised phrase stays on one line. */
-.welcome-story { margin: 0; font-size: 15px; line-height: 1.8; color: #46655b; }
-:lang(zh) .welcome-story { text-align: justify; }
+/* Running text is justified; English hyphenates. The emphasised phrase stays on one line. */
+.welcome-story { margin: 0; font-size: 15px; line-height: 1.8; color: #46655b; text-align: justify; }
+.welcome-story { text-wrap-style: auto; }
+:lang(en) .welcome-story { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 5 2 3; }
 .welcome-story strong { white-space: nowrap; }
 /* Who she is, readable before anything else. */
 .creds { list-style: none; margin: var(--gap) 0 0; padding: 0; display: grid; gap: 6px; }
