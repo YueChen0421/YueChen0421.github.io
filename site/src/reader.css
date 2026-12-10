@@ -1079,6 +1079,8 @@
 .in .link { stroke-dashoffset: 0; }
 
 .sec-onefold .steps { margin-bottom: 34px; }
+/* The idea runs more than twice as long as the other two steps, so its column is wider and the three end closer together; narrower side columns would stretch their justified lines. */
+@container reader (min-width: 740px) { .sec-onefold .steps { grid-template-columns: 1.6fr 1fr 1fr; } }
 .troupe { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 4cqw, 40px); align-items: center; padding: clamp(22px, 4cqw, 36px); border-radius: 22px; background: var(--c-tint); }
 .troupe-art { margin: 0; }
 .seats { display: block; width: 100%; height: auto; }
