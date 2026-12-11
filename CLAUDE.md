@@ -8,6 +8,7 @@ This repository and everything in it is public, and GitHub Pages also serves eve
 
 - Source is in `site/`. GitHub Pages serves the root of `main` (`.nojekyll`), so the built site lives at the repository root. `npm run release` builds and copies it there.
 - `site/index.html` and `site/en/index.html` are the two Vite inputs. `src/lang.js` reads `<html lang>`.
+- The root page sends a browser whose `navigator.languages` holds no `zh` entry to `/en/` (hash kept), from an inline script in `site/index.html`. A click on 中 or EN stores `localStorage.lang`, and the redirect then stops for that visitor. `/en/` never redirects. Her LinkedIn links point at the root and rely on this.
 - `src/content.js`: camp names, colours and positions. The start point and the camps are spaced evenly on one ring, in nav order (now a regular hexagon of radius 7.9). A new camp re-spaces the ring; it never sits outside it.
 - `src/camps/<camp>.js`: Chinese text and drawings of each camp.
 - `src/camps/en/<camp>.js`: English text; imports the drawings and `mount` from the Chinese file.

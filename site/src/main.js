@@ -295,9 +295,11 @@ try {
 }
 
 // The language switch keeps the open camp: /#business <-> /en/#business.
+// A pick is remembered, and the root page then stops sending non-Chinese browsers to /en/.
 document.querySelectorAll(".lang a").forEach((a) =>
   a.addEventListener("click", (e) => {
     e.preventDefault();
+    localStorage.setItem("lang", a.lang);
     if (a.getAttribute("aria-current") !== "page") location.href = a.getAttribute("href") + location.hash;
   }),
 );

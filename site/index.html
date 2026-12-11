@@ -2,6 +2,10 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // A browser that lists no Chinese goes to the English page, unless the visitor has picked a language in the switch.
+      if (!localStorage.getItem("lang") && !navigator.languages.some((l) => l.toLowerCase().startsWith("zh"))) location.replace("/en/" + location.hash);
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <meta name="theme-color" content="#d5eef0" />
     <meta name="robots" content="noindex" />
