@@ -31,10 +31,10 @@ export const html = `
   <div class="thinks">
     <article class="think" data-reveal>
       <div class="vis vis-flip">
-        <span class="tag">Same round</span><span class="tag">Pop-up click rate</span><span class="tag">Order rate after click</span><span class="tag">Order rate per view</span>
-        <span>20% off</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>11.02%</em><i style="--w:70.4%"></i></p><p><em>2.47%</em><i style="--w:80.2%"></i></p>
-        <span>¥10.9</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>15.66%</em><i style="--w:100%"></i></p><p class="win"><em>3.08%</em><i style="--w:100%"></i></p>
-        <small>Order rate per view = click rate × order rate after click = featured-drink buyers / users who saw the pop-up</small>
+        <span class="tag">Same round</span><span class="tag">Pop-up click rate</span><span class="tag">Order rate after click</span>
+        <span>20% off</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>11.02%</em><i style="--w:70.4%"></i></p>
+        <span>¥10.9</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>15.66%</em><i style="--w:100%"></i></p>
+        <small>Multiplied, order rate per view: <span class="nw">20% off 2.47%,</span> <span class="nw">¥10.9 <strong>3.08%</strong></span></small>
       </div>
       <h4><b>01</b>Follow the conversion path to judge whether a strategy works.</h4>
       <p>In the Guava project, the 20%-off coupon had the higher pop-up click rate, but the ¥10.9 offer had the higher order rate after the click. Neither tells the whole story, so I multiplied the two to get the order rate per view: the share of users who saw the pop-up and went on to buy the featured drink. The ¥10.9 offer reached 3.08%, ahead of the coupon's 2.47%. Judging a strategy means following reach, clicks and purchases along the whole path, to see whether an early lead carries through to the sale.</p>

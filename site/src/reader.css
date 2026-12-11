@@ -259,20 +259,19 @@
 /* English labels take more lines (two-line column heads, three-line checks), so the four boxes are taller. */
 :lang(en) .vis { height: 228px; }
 /* Card 01: the click-rate leader and the order-rate leader swap places. */
-.vis-flip { display: grid; grid-template-columns: auto 1fr 1fr 1fr; align-items: end; align-content: center; gap: 12px 14px; }
+.vis-flip { display: grid; grid-template-columns: auto 1fr 1fr; align-items: end; align-content: center; gap: 12px 18px; }
 .vis-flip .tag { font-size: 12px; color: #9a6a4c; }
 /* A Chinese column head breaks only at its <wbr>, between the two words. */
 :lang(zh) .vis-flip .tag { word-break: keep-all; }
 .vis-flip > span:not(.tag) { font-size: 14px; color: var(--ink); }
-.vis-flip p em { display: block; font: 700 17px/1.2 var(--serif); color: #b4917a; }
+.vis-flip p em { display: block; font: 700 20px/1.2 var(--serif); color: #b4917a; }
 .vis-flip p.win em { color: var(--ink); }
-/* English row labels are wider ("20% off"), so the three figures take one size less. */
-:lang(en) .vis-flip p em { font-size: 16px; }
-@container reader (max-width: 380px) { :lang(en) .vis-flip { column-gap: 10px; } :lang(en) .vis-flip p em { font-size: 15px; } }
 .vis-flip p i { display: block; width: var(--w); height: 10px; margin-top: 5px; border-radius: 99px; background: #dcbfa8; transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s; }
 .vis-flip p.win i { background: linear-gradient(90deg, #ff9a62, #e8552a); }
 .in .vis-flip p i { transform: none; }
 .vis-flip small { grid-column: 1 / -1; margin-top: 2px; }
+/* The product of the two columns, the measure the offers are compared on. */
+.vis-flip small strong { color: var(--ink); }
 .vis-retest { display: grid; grid-template-columns: 1fr 48px 1fr; align-items: start; align-content: center; gap: 0 4px; padding: 14px 12px; }
 :lang(en) .vis-retest { grid-template-columns: 1fr 62px 1fr; }
 /* Captions are authored line by line; each line is short enough for the narrowest card. */

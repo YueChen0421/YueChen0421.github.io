@@ -94,10 +94,10 @@ export const html = `
   <div class="thinks">
     <article class="think" data-reveal>
       <div class="vis vis-flip">
-        <span class="tag">同轮对照</span><span class="tag">弹窗<wbr>点击率</span><span class="tag">点击后<wbr>下单率</span><span class="tag">曝光<wbr>下单率</span>
-        <span>8 折券</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>11.02%</em><i style="--w:70.4%"></i></p><p><em>2.47%</em><i style="--w:80.2%"></i></p>
-        <span>10.9 元</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>15.66%</em><i style="--w:100%"></i></p><p class="win"><em>3.08%</em><i style="--w:100%"></i></p>
-        <small>曝光下单率 = 弹窗点击率 × 点击后下单率 = 指定品下单人数 / 弹窗曝光人数</small>
+        <span class="tag">同轮对照</span><span class="tag">弹窗<wbr>点击率</span><span class="tag">点击后<wbr>下单率</span>
+        <span>8 折券</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>11.02%</em><i style="--w:70.4%"></i></p>
+        <span>10.9 元</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>15.66%</em><i style="--w:100%"></i></p>
+        <small>两者相乘得曝光下单率：8&nbsp;折券&nbsp;2.47%，<span class="nw">10.9&nbsp;元&nbsp;<strong>3.08%</strong></span></small>
       </div>
       <h4><b>01</b>沿着转化链路，判断策略是否有效。</h4>
       <p>芭乐项目中，8 折券的弹窗点击率更高，但 10.9 元方案点击后的下单率更高。单看任何一个都不完整，我把两者相乘，得到曝光下单率，即看到弹窗的用户中最终购买指定新品的比例：10.9 元方案为 3.08%，高于 8 折券的 2.47%。因此，策略评价要沿着触达、点击与购买整条链路看，判断优势最终能否传递到成交。</p>
