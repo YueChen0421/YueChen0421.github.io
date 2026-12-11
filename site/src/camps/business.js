@@ -94,13 +94,13 @@ export const html = `
   <div class="thinks">
     <article class="think" data-reveal>
       <div class="vis vis-flip">
-        <span class="tag">同轮对照</span><span class="tag">弹窗点击率</span><span class="tag">指定品下单率</span>
-        <span>8 折券</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>2.47%</em><i style="--w:80.2%"></i></p>
-        <span>10.9 元</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>3.08%</em><i style="--w:100%"></i></p>
-        <small>指定品下单率 = 指定品下单人数 / 点击人数</small>
+        <span class="tag">同轮对照</span><span class="tag">弹窗<wbr>点击率</span><span class="tag">点击后<wbr>下单率</span><span class="tag">曝光<wbr>下单率</span>
+        <span>8 折券</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>11.02%</em><i style="--w:70.4%"></i></p><p><em>2.47%</em><i style="--w:80.2%"></i></p>
+        <span>10.9 元</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>15.66%</em><i style="--w:100%"></i></p><p class="win"><em>3.08%</em><i style="--w:100%"></i></p>
+        <small>曝光下单率 = 弹窗点击率 × 点击后下单率 = 指定品下单人数 / 弹窗曝光人数</small>
       </div>
       <h4><b>01</b>沿着转化链路，判断策略是否有效。</h4>
-      <p>芭乐项目中，8 折券的点击率更高，但 10.9 元方案在点击后的购买转化更好。我将两种方案统一到“点击后，有多少人购买指定新品”来比较，发现 10.9 元方案的指定品下单率更高。因此，策略评价需要同时看触达、点击与购买，判断优势最终能否传递到成交。</p>
+      <p>芭乐项目中，8 折券的弹窗点击率更高，但 10.9 元方案点击后的下单率更高。单看任何一个都不完整，我把两者相乘，得到曝光下单率，即看到弹窗的用户中最终购买指定新品的比例：10.9 元方案为 3.08%，高于 8 折券的 2.47%。因此，策略评价要沿着触达、点击与购买整条链路看，判断优势最终能否传递到成交。</p>
       <blockquote>点击帮助定位问题，完整链路支持策略选择。</blockquote>
     </article>
     <article class="think" data-reveal>
@@ -130,7 +130,7 @@ export const html = `
         <div class="rounds-cap"><p><small>葡萄</small><b>发现问题</b>内容集中发布<br>后续补充不足</p><p><small>果蔬</small><b>分批迭代</b>前批收集反馈<br>后批优化 Brief</p><p><small>椰椰冰淇淋拿铁</small><b>同期验证</b>两版同期投放<br>比较效果后<br>择优加推</p></div>
       </div>
       <h4><b>04</b>跨三轮上新，逐步完善双&nbsp;Brief 测试机制。</h4>
-      <p>从葡萄项目发现发布节奏问题，到果蔬项目采用两批达人、两版 Brief，根据前批反馈优化后批内容；再到椰椰冰淇淋拿铁，将两版 Brief 同期投放，减少发布时间差异的干扰，并依据效果择优加推。我将每轮复盘落实为下一轮具体的测试与投放安排。</p>
+      <p>果蔬项目采用两批达人、两版 Brief，根据前批反馈优化后批内容；椰椰冰淇淋拿铁将两版 Brief 同期投放，减少发布时间差异的干扰，并依据效果择优加推。我将每轮复盘落实为下一轮具体的测试与投放安排。</p>
       <blockquote>从发现问题、分批改进到同期对照，让每轮项目都推进方法升级。</blockquote>
     </article>
   </div>
@@ -156,7 +156,7 @@ export const html = `
         ["近期下过单", "立减 3 元", "兜底权益", "#f2a03d", [["", "全量覆盖"], ["↑", "承接上两档用完后的用户"]]],
       ],
     })}
-    <p class="merge"><span>统一规则</span><span>动效展示</span><span>商品页</span></p>
+    <p class="merge"><span>统一规则</span><span>用互动型动效展示分层投放的权益</span><span>商品页</span></p>
     <div class="pour">
       ${cup({ ...PEACH, cls: "pour-cup" })}
       <div class="pour-num"><p class="num">${count(5)}<small>倍</small></p><p>活动累计出杯规模，对比去年</p></div>
