@@ -385,7 +385,7 @@ ${Ys(xo,{kicker:"成片一览",lede:"每期约 3 分钟，没有旁白，文字�
   <h3 class="big">在不同的环境中学习，拓展理解问题的视角。</h3>
   <p class="lede">在爱丁堡大学攻读生态经济学硕士期间，我在全英文环境中完成课程与研究，最终获得 Distinction。跨学科训练让我习惯结合经济、社会与环境因素分析问题；海外学习生活与国际团队合作，则让我更关注不同背景下的表达方式、生活条件与选择依据。这些经历构成了我面向全球业务发展的语言、研究与协作基础。</p>
   <article class="frow edi" data-reveal>
-    <figure class="collage"><img src="/img/photos/edi-street.webp" width="720" height="1260" alt="在爱丁堡街头" loading="lazy" decoding="async"><img src="/img/photos/edi-classroom.webp" width="1440" height="960" alt="洒满阳光的教室" loading="lazy" decoding="async"><img src="/img/photos/edi-fieldtrip.webp" width="1440" height="960" alt="和同学在野外考察" loading="lazy" decoding="async"></figure>
+    <figure class="collage"><img src="/img/photos/edi-street.webp" width="1097" height="1920" alt="在爱丁堡街头" loading="lazy" decoding="async"><img src="/img/photos/edi-classroom.webp" width="1440" height="960" alt="洒满阳光的教室" loading="lazy" decoding="async"><img src="/img/photos/edi-fieldtrip.webp" width="1440" height="960" alt="和同学在野外考察" loading="lazy" decoding="async"></figure>
     <div class="degree"><p class="school">The University of Edinburgh<small>爱丁堡大学</small></p><h4>生态经济学硕士</h4><p class="msc">MSc Ecological Economics</p><dl><div><dt>Distinction</dt><dd>学位等级</dd></div><div><dt>前 3%</dt><dd>专业排名</dd></div></dl></div>
   </article>
   <div class="trio"><div><h4>英文学术与信息处理</h4><p>课程学习、资料分析与研究写作都在全英文环境中完成，英语可以作为工作语言。</p></div>
@@ -888,7 +888,7 @@ ${Ys(Bo,{kicker:"The Finished Films",lede:"Each episode runs about three minutes
   <h3 class="big">Learning in a different setting, widening how I see a&nbsp;problem.</h3>
   <p class="lede">During my MSc in Ecological Economics at the University of Edinburgh, I completed my courses and research entirely in English and graduated with Distinction. Interdisciplinary training taught me to analyze a problem through economic, social and environmental factors together. Studying and living abroad and working in an international team made me more attentive to how people from different backgrounds express themselves, how they live and what their choices rest on. Together these are my foundation in language, research and collaboration for global&nbsp;business.</p>
   <article class="frow edi" data-reveal>
-    <figure class="collage"><img src="/img/photos/edi-street.webp" width="720" height="1260" alt="On a street in Edinburgh" loading="lazy" decoding="async"><img src="/img/photos/edi-classroom.webp" width="1440" height="960" alt="A sunlit classroom" loading="lazy" decoding="async"><img src="/img/photos/edi-fieldtrip.webp" width="1440" height="960" alt="A field trip with classmates" loading="lazy" decoding="async"></figure>
+    <figure class="collage"><img src="/img/photos/edi-street.webp" width="1097" height="1920" alt="On a street in Edinburgh" loading="lazy" decoding="async"><img src="/img/photos/edi-classroom.webp" width="1440" height="960" alt="A sunlit classroom" loading="lazy" decoding="async"><img src="/img/photos/edi-fieldtrip.webp" width="1440" height="960" alt="A field trip with classmates" loading="lazy" decoding="async"></figure>
     <div class="degree"><p class="school">The University of Edinburgh</p><h4>MSc Ecological Economics</h4><dl><div><dt>Distinction</dt><dd>Degree result</dd></div><div><dt>Top 3%</dt><dd>Programme rank</dd></div></dl></div>
   </article>
   <div class="trio"><div><h4>Academic work in English</h4><p>Coursework, source analysis and research writing were all done in English, and I use English as a working&nbsp;language.</p></div>
