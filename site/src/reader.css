@@ -141,6 +141,12 @@
 :lang(en) :where(.reader) :is(p, li):where(:not(.kicker, .who-role, .role, .t-line, .demo-cap, .stage-cap, .report-cap, .film-loop, .ep)), :lang(en) .workrow span { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 5 2 3; }
 /* English one-phrase lines inside a justified block wrap on narrow screens: they keep a ragged edge. */
 :lang(en) :is(.workrow strong, .outcome strong) { text-align: start; -webkit-hyphens: manual; hyphens: manual; }
+/* Running text that sits outside p and li: the appeal draft and the film-frame captions. */
+.demo-out dd, .film figcaption { text-align: justify; }
+:lang(en) :is(.demo-out dd, .film figcaption) { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 5 2 3; }
+.film figcaption b { text-align: start; -webkit-hyphens: manual; hyphens: manual; }
+/* On phones a frame caption is about 170px wide: too narrow for justified English. */
+@media (max-width: 700px) { :lang(en) .film figcaption { text-align: start; } }
 /* Spread the slack over every character, not the few spaces around Latin words (Safari ignores this and does the same by default). */
 :lang(zh) .reader { text-justify: inter-character; }
 /* Justified text wraps greedily: pretty wrapping pushes characters onto the last line and leaves gaps in the line above. typeset.js keeps a Chinese last line from holding one character. */
@@ -616,7 +622,6 @@
 .film figcaption { padding: 12px 14px 16px; font-size: 13px; line-height: 1.65; color: #a9c2b8; }
 .film figcaption b { display: block; font-size: 15px; color: #fff; }
 /* Chinese captions break at the comma. */
-:lang(zh) .film figcaption { word-break: keep-all; overflow-wrap: anywhere; }
 /* Two columns are too narrow for the captions in the narrowest reader. */
 @container reader (max-width: 340px) {
   .film-sec .film { grid-template-columns: 1fr; }
@@ -983,10 +988,10 @@
 .loop { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px !important; counter-reset: lp; }
 .loop li { counter-increment: lp; position: relative; padding: 12px 12px 12px 44px; border-radius: 12px; background: #ffffffb8; font-size: 13px; line-height: 1.55; color: var(--soft); }
 .loop li::before { content: counter(lp); position: absolute; left: 12px; top: 12px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--c-deep); color: #fff; font: 700 12px var(--serif); }
+.loop li { text-align: start; text-wrap: balance; }
 .loop b { display: block; font-size: 14px; color: var(--ink); }
 /* Step cards hold a label of one short phrase, set in even, start-aligned lines: justified, a nine-character phrase is pulled apart. The copy column holds two cards side by side only in a wide reader,
    and English cards always run one per row there. Below 741px the block stacks, so the heading keeps its two lines. */
-.loop li { text-align: start; text-wrap: balance; }
 @container reader (min-width: 741px) and (max-width: 800px) {
   .loop { grid-template-columns: 1fr; }
 }
