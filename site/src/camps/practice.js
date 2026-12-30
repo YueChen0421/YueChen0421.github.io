@@ -129,11 +129,11 @@ export const art = ({ C, D, T, P, R, L }) => {
   <text x="16" y="54" class="lb">${t.mine}</text>
   <rect x="16" y="62" width="288" height="24" rx="12" fill="${T}"/>
   <rect class="grow" x="16" y="62" width="288" height="24" rx="12" fill="${C}"/>
-  <text x="292" y="79" text-anchor="end" class="lv">${t.times}</text>
+  <text x="292" y="79" text-anchor="end" class="lv">5.4%</text>
   <text x="16" y="112" class="lb">${t.avg}</text>
   <rect x="16" y="120" width="288" height="24" rx="12" fill="${T}"/>
   <rect class="grow" style="--i:1" x="16" y="120" width="117" height="24" rx="12" fill="${R}"/>
-  <text x="143" y="137" class="ld">${t.base}</text>
+  <text x="143" y="137" class="ld">2.2%</text>
   <rect x="16" y="160" width="126" height="54" rx="10" fill="#fff" stroke="${L}" stroke-width="1.5"/>
   <path d="M28 181l5-8 5 8Z" fill="${OK}"/><text x="44" y="181" class="lb">Top</text>
   <path d="M28 194h86M28 203h60" stroke="${L}" stroke-width="5" stroke-linecap="round"/>
@@ -242,7 +242,7 @@ export const html = `
   <p class="kicker">Content Operations & Entrepreneurship</p>
   <h2>在内容平台优化分发与推荐，在真实市场中探索内容的商业价值。</h2>
   <p class="lede">从小红书的奥运会专项、哔哩哔哩的大会员策略，到参与创办知识型脱口秀品牌，我持续探索：什么内容值得推荐，如何让目标用户愿意参与，以及怎样让内容获得持续经营的机会。</p>
-  <p class="masked">部分经营数据已脱敏</p>
+  <p class="masked">以下经营数据均经过脱敏处理</p>
   ${bill([
     ["rednote", "小红书", "运动户外组 · 产品运营实习", "<span>让优质内容</span><wbr><span>获得更有效的分发</span>", "查看内容分发<wbr>与活动实践"],
     ["bilibili", "哔哩哔哩", "大会员中心 · 产品运营实习", "<span>结合用户偏好，</span><span>优化内容推荐</span>", "查看推荐策略<wbr>与数据分析"],
@@ -272,7 +272,7 @@ export const html = `
     <figure class="plat-art">${player}</figure>
   </div>
   <div class="lessons">
-    ${lesson(1, bili.weekly({ title: "每周平均 CTR", mine: "我负责的物料", avg: "品类均值", times: "约 2.5 倍", base: "1 倍", swap: "替换" }), "把“哪个素材更好”，变成每周固定的比较。", "我负责《凡人修仙传》等 21 部剧集的首页推荐素材。每个分发周结束后，我按 CTR、主动 ECPM、主动 GMV 汇总各品类表现最好和最差的物料，对比它们的封面、首帧与文案，替换表现落后的素材，再把有效的做法整理成模板。所负责物料的每周平均 CTR 约为品类均值的 2.5 倍；配合预算管理与人群定向，月度投放 ROI 整体提高 7%。", "素材、人群与算法一起优化，效果才会叠加。")}
+    ${lesson(1, bili.weekly({ title: "每周平均 CTR", mine: "我负责的物料", avg: "品类均值", swap: "替换" }), "把“哪个素材更好”，变成每周固定的比较。", "我负责《凡人修仙传》等 21 部剧集的首页推荐素材。每个分发周结束后，我按 CTR、主动 ECPM、主动 GMV 汇总各品类表现最好和最差的物料，对比它们的封面、首帧与文案，替换表现落后的素材，再把有效的做法整理成模板。所负责物料的每周平均 CTR 达到 5.4%，品类均值为 2.2%；配合预算管理与人群定向，月度投放 ROI 整体提高 7%。", "素材、人群与算法一起优化，效果才会叠加。")}
     ${lesson(2, bili.beats({ beat: "节拍", types: ["高燃打斗", "人物成长"], ai: "AI 识别与拼接" }), "先把剪辑判断写成结构，AI 才接得住。", "团队希望用 AI 加人工的方式批量生产剧集混剪。我向算法团队提交了可行性方案：按高燃打斗、人物成长等混剪类型，以每周更新的剧集为单位，写出节拍表和结构化脚本，标明每段放什么镜头、节奏如何推进，作为 AI 识别和拼接的依据，让自动成片更可控。", "AI 能接手的，是已经被讲清楚的判断。")}
     ${lesson(3, bili.path({ steps: ["混剪", "陪看", "互动"], ups: "10 位 UP 主", unis: "6 所高校", key: 58 }), "把一场晚会拆成三段，让观众一步步参与。", "在《永远22！2024 bilibili 毕业歌会》中，我跟进五周年混剪策划和陪看活动策划，联系了 10 位 UP 主和 6 所高校。活动按混剪、陪看、互动三段设计参与路径，每段都有自己的目标和指标，如点击率、互动率和直播观看时长；直播也从官方单一入口，扩展为 UP 主和高校直播间同步陪看。", "从被动观看到主动参与，每一步都要有入口，也要能衡量。")}
   </div>

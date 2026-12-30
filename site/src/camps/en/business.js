@@ -1,5 +1,5 @@
 import { cup, PEACH, RUBY, LEMON, steps, count, context, outcome, tradeoff, points } from "../kit.js";
-import { seeds, ringLength, outerLength, tiers, prices, usual, best, bands, pomegranate, peachPlum, tangerine, rounds } from "../business.js";
+import { seeds, ringLength, outerLength, tiers, prices, best, bands, pomegranate, peachPlum, tangerine, rounds } from "../business.js";
 
 export { mount } from "../business.js";
 
@@ -33,22 +33,22 @@ export const html = `
     <article class="think" data-reveal>
       <div class="vis vis-flip">
         <span class="tag">Same round</span><span class="tag">Pop-up click rate</span><span class="tag">Order rate after click</span>
-        <span>Discount</span><p class="win"><em>100</em><i style="--w:100%"></i></p><p><em>70</em><i style="--w:70%"></i></p>
-        <span>Fixed price</span><p><em>88</em><i style="--w:88%"></i></p><p class="win"><em>100</em><i style="--w:100%"></i></p>
-        <small>Highest = 100. Multiplied, order rate per view: <span class="nw">discount 80,</span> <span class="nw">fixed price <strong>100</strong></span></small>
+        <span>20% off</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>11.02%</em><i style="--w:70.4%"></i></p>
+        <span>¥10.9</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>15.66%</em><i style="--w:100%"></i></p>
+        <small>Multiplied, order rate per view: <span class="nw">20% off 2.47%,</span> <span class="nw">¥10.9 <strong>3.08%</strong></span></small>
       </div>
       <h4><b>01</b>Follow the conversion path to judge whether a strategy works.</h4>
-      <p>In the Guava project, the discount coupon had the higher pop-up click rate, but the fixed-price coupon had the higher order rate after the click. Neither tells the whole story, so I multiplied the two to get the order rate per view: the share of users who saw the pop-up and went on to buy the featured drink. With the fixed-price coupon set at 100, the discount coupon came to 80. Judging a strategy means following reach, clicks and purchases along the whole path, to see whether an early lead carries through to the sale.</p>
+      <p>In the Guava project, the 20%-off coupon had the higher pop-up click rate, but the ¥10.9 offer had the higher order rate after the click. Neither tells the whole story, so I multiplied the two to get the order rate per view: the share of users who saw the pop-up and went on to buy the featured drink. The ¥10.9 offer reached 3.08%, ahead of the coupon's 2.47%. Judging a strategy means following reach, clicks and purchases along the whole path, to see whether an early lead carries through to the sale.</p>
       <blockquote>Clicks help locate the problem; the full path decides the strategy.</blockquote>
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-retest">
         <div class="fruit f1">${peachPlum}<b>Peach &amp; Plum</b><span>Single cup<br>redeemed <strong>4.4×</strong><br>the half-price<br>2nd cup</span></div>
         <p class="hop"><i></i><span>New drink<br>&amp; channel<br>re-test</span></p>
-        <div class="fruit f2">${tangerine}<b>Thai Tangerine</b><span>Both channels<br>back single cup<br>Subscription<br><strong>about 2.3×</strong></span></div>
+        <div class="fruit f2">${tangerine}<b>Thai Tangerine</b><span>Both channels<br>back single cup<br>Subscription<br><strong>7.4% vs. 3.2%</strong></span></div>
       </div>
       <h4><b>02</b>Re-test across projects so experience becomes a basis for strategy.</h4>
-      <p>In the Peach &amp; Plum project, the single-cup discount coupon was redeemed at about 4.4 times the rate of the half-price second cup. From this I proposed that lowering the bar of buying two cups at once may suit new-drink trials better. For Thai Tangerine, I compared the two offers again on WeCom and subscription messages, and both backed the single cup. This raised the priority of single-cup offers in similar settings, and I keep testing when the drink, audience or offer terms change.</p>
+      <p>In the Peach &amp; Plum project, the single-cup 20%-off coupon was redeemed at about 4.4 times the rate of the half-price second cup. From this I proposed that lowering the bar of buying two cups at once may suit new-drink trials better. For Thai Tangerine, I compared the two offers again on WeCom and subscription messages, and both backed the single cup. This raised the priority of single-cup offers in similar settings, and I keep testing when the drink, audience or offer terms change.</p>
       <blockquote>Reuse first in similar settings; <span class="nw">re-test</span> when conditions change.</blockquote>
     </article>
     <article class="think" data-reveal>
@@ -89,16 +89,16 @@ export const html = `
       heads: ["By purchase history", "Purchase activity", "After launch"],
       groups: [["Cross-product triers", ["Bought a listed peach drink", "Not yet bought the new drink"]], ["Regular similar-drink buyers", ["Bought a listed similar drink", "Never bought those peach drinks"]]],
       rows: [
-        ["Not split by recent activity", "Free cup", "Top offer", "#d9466f", [["", "Small share, limited stock"], ["↓", "Runs out: fallback takes over"]]],
-        ["No order for a while", "Low price", "Mid offer", "#ff7a4d", [["", "Starts with a small share"], ["↔", "Slow issuing: widen the audience"], ["↓", "Runs out: fallback takes over"]]],
-        ["Ordered recently", "Money off", "Fallback offer", "#f2a03d", [["", "The whole group"], ["↑", "Takes over from the two above"]]],
+        ["Not split by recent activity", "Free cup", "Top offer", "#d9466f", [["", "Small share, limited stock"], ["↓", "Runs out: ¥3 off takes over"]]],
+        ["No order for a while", "¥9.9", "Mid offer", "#ff7a4d", [["", "Starts with a small share"], ["↔", "Slow issuing: widen the audience"], ["↓", "Runs out: ¥3 off takes over"]]],
+        ["Ordered recently", "¥3 off", "Fallback offer", "#f2a03d", [["", "The whole group"], ["↑", "Takes over from the two above"]]],
       ],
     })}
     <p class="merge"><span>One rule set</span><span>Interactive animation of the tiered offers</span><span>Product page</span></p>
     <div class="pour">
       ${cup({ ...PEACH, cls: "pour-cup" })}
       <div class="pour-num"><p class="num">${count(5)}<small>×</small></p><p>Campaign cups sold vs. last year</p></div>
-      <div class="ctr"><p>Ordering-page pop-up CTR</p><div><i style="--w:100%"></i><em>1.27×</em></div><div class="dim"><i style="--w:78.8%"></i><em>1×<small>Similar campaigns</small></em></div></div>
+      <div class="ctr"><p>Ordering-page pop-up CTR</p><div><i style="--w:100%"></i><em>30.15%</em></div><div class="dim"><i style="--w:78.8%"></i><em>23.77%<small>Similar campaigns</small></em></div></div>
     </div>
   </div>
   ${points([
@@ -170,10 +170,10 @@ export const html = `
     ["My responsibilities", "A testable price basis for future&nbsp;promotions.", "I designed the price study and wrote up its results, so that pricing decisions cover purchase response, extra subsidy and business quality&nbsp;together."],
   ])}
   <div class="stage stage-price" data-reveal data-step="0">
-    <p class="stage-cap">Y-yuan band · four promotional prices + a <span class="nw">no-coupon control</span> <em>Tap a step</em></p>
+    <p class="stage-cap">List price Y yuan · four promotional prices + a <span class="nw">no-coupon control</span> <em>Tap a step</em></p>
     <div class="stairs">
       <div class="stair-cup">${cup({ ...LEMON })}</div>
-      ${prices.map((p, i) => `<button class="stair${i === best ? " best" : ""}" style="--i:${i}" data-step="${i}" aria-label="${p} yuan">${i ? `<small>−¥1</small>` : ""}<b>${p}</b><span>yuan</span>${i === usual ? `<em>Usual</em>` : ""}</button>`).join("")}
+      ${prices.map((p, i) => `<button class="stair${i === best ? " best" : ""}" style="--i:${i}" data-step="${i}" aria-label="${p} yuan">${i ? `<small>−¥1</small>` : ""}<b>${p}</b><span>CNY</span></button>`).join("")}
       <p class="stamp">Best<br>redemption</p>
     </div>
     <p class="control"><b>No-coupon control</b>No coupon, to separate the extra purchases a promotion brings</p>
@@ -182,7 +182,7 @@ export const html = `
   </div>
   ${steps([
     ["Where to test", "I chose a mature product with steady cup sales, away from new launches, co-brands and strong seasonal demand; split users, limited cross-claiming of coupons, and compared within the same store conditions where&nbsp;possible.", "A steady product, free of launch&nbsp;hype."],
-    ["How to set the prices", "In the Y-yuan band, with the usual price of Y−1.1 as the reference, I tested four promotional prices, Y−0.1, Y−1.1, Y−2.1 and Y−3.1, each ¥1 apart, plus a no-coupon control. This shows both the response as the price steps down and the marginal change either side of a&nbsp;threshold.", "Four equal steps, plus a no-coupon&nbsp;control."],
+    ["How to set the prices", "For a product listed at Y yuan, I tested four promotional prices, Y−0.1, Y−1.1, Y−2.1 and Y−3.1, each ¥1 apart, plus a no-coupon control. This shows both the response as the price steps down and the marginal change either side of a&nbsp;threshold.", "Four equal steps, plus a no-coupon&nbsp;control."],
     ["How to use the result", "Redemption and cups for the product were weighed together with the extra discount cost and substitution within the category, and the ordering page had to show the final price, so the test covered the full purchase&nbsp;decision.", "Beyond redemption: discount cost and&nbsp;substitution."],
   ])}
   ${tradeoff({

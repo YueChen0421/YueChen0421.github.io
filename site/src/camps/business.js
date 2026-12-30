@@ -30,9 +30,8 @@ export const tiers = (t) => `<div class="tiers">
   ${t.rows.map(([who, gift, rank, color, items], i) => `<div class="tier" style="--lane:${color};--r:${i + 2};--i:${i}"><p class="t-who">${who}</p><p class="ticket"><span>${gift}<small>${rank}</small></span></p><ul class="t-how">${how(items)}</ul></div>`).join("")}
 </div>`;
 
-// Prices are written against the list price of a price band (X, Y), never as amounts.
+// The price test is written against the list price of its band (X, Y).
 export const prices = ["Y−0.1", "Y−1.1", "Y−2.1", "Y−3.1"],
-  usual = 1,
   best = 2;
 // The usual promotional price of each band: [band, price], in either language.
 export const bands = (t) => `<div class="bands" data-reveal><p>${t.cap}</p><ul>${t.list.map(([name, price]) => `<li><span>${name}</span><b>${price}</b><small>${t.unit}</small></li>`).join("")}</ul></div>`;
@@ -101,22 +100,22 @@ export const html = `
     <article class="think" data-reveal>
       <div class="vis vis-flip">
         <span class="tag">同轮对照</span><span class="tag">弹窗<wbr>点击率</span><span class="tag">点击后<wbr>下单率</span>
-        <span>折扣券</span><p class="win"><em>100</em><i style="--w:100%"></i></p><p><em>70</em><i style="--w:70%"></i></p>
-        <span>一口价券</span><p><em>88</em><i style="--w:88%"></i></p><p class="win"><em>100</em><i style="--w:100%"></i></p>
-        <small>各项最高值记为&nbsp;100。两者相乘得曝光下单率：<span class="nw">折扣券&nbsp;80，</span><span class="nw">一口价券&nbsp;<strong>100</strong></span></small>
+        <span>8 折券</span><p class="win"><em>22.43%</em><i style="--w:100%"></i></p><p><em>11.02%</em><i style="--w:70.4%"></i></p>
+        <span>10.9 元</span><p><em>19.67%</em><i style="--w:87.7%"></i></p><p class="win"><em>15.66%</em><i style="--w:100%"></i></p>
+        <small>两者相乘得曝光下单率：8&nbsp;折券&nbsp;2.47%，<span class="nw">10.9&nbsp;元&nbsp;<strong>3.08%</strong></span></small>
       </div>
       <h4><b>01</b>沿着转化链路，判断策略是否有效。</h4>
-      <p>芭乐项目中，折扣券的弹窗点击率更高，但一口价券点击后的下单率更高。单看任何一个都不完整，我把两者相乘，得到曝光下单率，即看到弹窗的用户中最终购买指定新品的比例：把一口价券记为 100，折扣券为 80。因此，策略评价要沿着触达、点击与购买整条链路看，判断优势最终能否传递到成交。</p>
+      <p>芭乐项目中，8 折券的弹窗点击率更高，但 10.9 元方案点击后的下单率更高。单看任何一个都不完整，我把两者相乘，得到曝光下单率，即看到弹窗的用户中最终购买指定新品的比例：10.9 元方案为 3.08%，高于 8 折券的 2.47%。因此，策略评价要沿着触达、点击与购买整条链路看，判断优势最终能否传递到成交。</p>
       <blockquote>点击帮助定位问题，完整链路支持策略选择。</blockquote>
     </article>
     <article class="think" data-reveal>
       <div class="vis vis-retest">
         <div class="fruit f1">${peachPlum}<b>桃李</b><span>单杯券核销更好<br>约为第二杯半价的<br><strong>4.4 倍</strong></span></div>
         <p class="hop"><i></i><span>换商品<br>换渠道<br>再验证</span></p>
-        <div class="fruit f2">${tangerine}<b>泰橘</b><span>企微、订阅渠道<br>均支持单杯方案<br>订阅渠道<br><strong>约 2.3 倍</strong></span></div>
+        <div class="fruit f2">${tangerine}<b>泰橘</b><span>企微、订阅渠道<br>均支持单杯方案<br>订阅渠道<br><strong>7.4% vs. 3.2%</strong></span></div>
       </div>
       <h4><b>02</b>跨项目复验，让经验成为策略依据。</h4>
-      <p>桃李项目中，单杯折扣券的核销率约为第二杯半价的 4.4 倍。我由此提出：降低一次购买两杯的门槛，可能更适合新品尝鲜。到泰橘项目，我在企微与订阅渠道再次比较两种权益，结果均支持单杯方案。这让我提高了相似场景下单杯权益的使用优先级，并在商品、人群或优惠条件变化后继续验证。</p>
+      <p>桃李项目中，单杯 8 折券的核销率约为第二杯半价的 4.4 倍。我由此提出：降低一次购买两杯的门槛，可能更适合新品尝鲜。到泰橘项目，我在企微与订阅渠道再次比较两种权益，结果均支持单杯方案。这让我提高了相似场景下单杯权益的使用优先级，并在商品、人群或优惠条件变化后继续验证。</p>
       <blockquote>相似场景优先复用，条件变化重新验证。</blockquote>
     </article>
     <article class="think" data-reveal>
@@ -157,16 +156,16 @@ export const html = `
       heads: ["按历史购买圈人", "购买活跃度", "上线后怎么调整"],
       groups: [["跨品尝新人群", ["买过指定相邻桃味", "未买过本次目标新品"]], ["常规相似品人群", ["买过指定相似饮品", "未买过上述相邻桃味"]]],
       rows: [
-        ["不按近期活跃度细分", "免单券", "最高权益", "#d9466f", [["", "小比例限量"], ["↓", "用完由立减券承接"]]],
-        ["较久未下单", "低价券", "中档权益", "#ff7a4d", [["", "小比例起投"], ["↔", "发放偏慢就扩大人群"], ["↓", "用完由立减券承接"]]],
-        ["近期有下单", "立减券", "兜底权益", "#f2a03d", [["", "全量覆盖"], ["↑", "承接上两档<wbr>用完后的用户"]]],
+        ["不按近期活跃度细分", "免单券", "最高权益", "#d9466f", [["", "小比例限量"], ["↓", "用完由立减 3 元承接"]]],
+        ["较久未下单", "9.9 元券", "中档权益", "#ff7a4d", [["", "小比例起投"], ["↔", "发放偏慢就扩大人群"], ["↓", "用完由立减 3 元承接"]]],
+        ["近期有下单", "立减 3 元", "兜底权益", "#f2a03d", [["", "全量覆盖"], ["↑", "承接上两档<wbr>用完后的用户"]]],
       ],
     })}
     <p class="merge"><span>统一规则</span><span>用互动型动效展示分层投放的权益</span><span>商品页</span></p>
     <div class="pour">
       ${cup({ ...PEACH, cls: "pour-cup" })}
       <div class="pour-num"><p class="num">${count(5)}<small>倍</small></p><p>活动累计出杯规模，对比去年</p></div>
-      <div class="ctr"><p>点单页弹窗 CTR</p><div><i style="--w:100%"></i><em>1.27 倍</em></div><div class="dim"><i style="--w:78.8%"></i><em>1 倍<small>同类活动参考</small></em></div></div>
+      <div class="ctr"><p>点单页弹窗 CTR</p><div><i style="--w:100%"></i><em>30.15%</em></div><div class="dim"><i style="--w:78.8%"></i><em>23.77%<small>同类活动参考</small></em></div></div>
     </div>
   </div>
   ${points([
@@ -238,10 +237,10 @@ export const html = `
     ["我的职责", "为后续促销提供可验证的价格依据。", "负责价格专项的方案设计与结果沉淀，让定价判断同时覆盖成交响应、额外补贴与经营质量。"],
   ])}
   <div class="stage stage-price" data-reveal data-step="0">
-    <p class="stage-cap">Y 元价格带 · 四档促销价 + 空白对照组 <em>点一级台阶试试</em></p>
+    <p class="stage-cap">原价 Y 元 · 四档促销价 + 空白对照组 <em>点一级台阶试试</em></p>
     <div class="stairs">
       <div class="stair-cup">${cup({ ...LEMON })}</div>
-      ${prices.map((p, i) => `<button class="stair${i === best ? " best" : ""}" style="--i:${i}" data-step="${i}" aria-label="${p} 元">${i ? `<small>−1 元</small>` : ""}<b>${p}</b><span>元</span>${i === usual ? `<em>常用价</em>` : ""}</button>`).join("")}
+      ${prices.map((p, i) => `<button class="stair${i === best ? " best" : ""}" style="--i:${i}" data-step="${i}" aria-label="${p} 元">${i ? `<small>−1 元</small>` : ""}<b>${p}</b><span>元</span></button>`).join("")}
       <p class="stamp">核销表现<br>最佳</p>
     </div>
     <p class="control"><b>空白对照组</b>不发券，识别促销带来的额外购买</p>
@@ -250,7 +249,7 @@ export const html = `
   </div>
   ${steps([
     ["在哪里测", "选出杯稳定的成熟老品，避开新品、联名和强季节热度；按用户分流并控制交叉领券，尽量在相同门店环境下比较。", "选稳定老品，排除热度干扰。"],
-    ["价格怎么设", "在 Y 元价格带，以常用价 Y−1.1 元为参照，测 Y−0.1、Y−1.1、Y−2.1、Y−3.1 四档促销价，每档相差 1 元，另设不发券的空白对照组。既看价格逐步下降的响应，也比较跨过阈值前后的边际变化。", "四档等步长，加不发券的对照组。"],
+    ["价格怎么设", "原价 Y 元的产品，测 Y−0.1、Y−1.1、Y−2.1、Y−3.1 四档促销价，每档相差 1 元，另设不发券的空白对照组。既看价格逐步下降的响应，也比较跨过阈值前后的边际变化。", "四档等步长，加不发券的对照组。"],
     ["结果怎么用", "把目标品核销与出杯、额外优惠成本和同品类替代一起评估，并要求前端展示实际到手价，让实验覆盖完整的选购决策。", "核销之外，还要算让利和替代。"],
   ])}
   ${tradeoff({

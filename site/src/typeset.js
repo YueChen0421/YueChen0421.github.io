@@ -72,7 +72,7 @@ export function typeset(root) {
   for (const node of nodes) {
     if (node.parentElement.closest("svg")) continue;
     node.data = node.data
-      .replace(/(\d[%+]?) (?=[㐀-鿿])/g, "$1 ") // 100 元
+      .replace(/(\d[%+]?) (?=[㐀-鿿])/g, "$1 ") // 10.9 元
       .replace(/(\d)(?=[㐀-鿿])/g, "$1⁠") // 8折
       .replace(/ vs\. /g, " vs. ");
   }

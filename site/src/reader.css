@@ -397,7 +397,6 @@
 .t-how li[data-k] { padding-left: 1.35em; text-indent: -1.35em; }
 .t-how li[data-k]::before { content: attr(data-k); display: inline-block; width: 1.35em; text-indent: 0; font-weight: 700; color: var(--lane); }
 .ticket { position: relative; white-space: nowrap; }
-:lang(en) .ticket > span { font-size: 16.5px; line-height: 1.5; }
 .ticket small { display: block; margin-top: 1px; font: 400 11px/1.4 "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0.06em; opacity: 0.92; }
 .ticket > span { display: block; padding: 10px 0; text-align: center; font: 700 19px/1.3 var(--serif); color: #fff; background: var(--lane); -webkit-mask: radial-gradient(circle 7px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 7px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; border-radius: 8px; }
 /* Three steps on one line, each arrow centred in the gap before its step. */
@@ -480,7 +479,6 @@
 .stair::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: #e9c45c; }
 .stair b { font: 700 clamp(22px, 4.6cqw, 34px)/1.1 var(--serif); }
 .stair span { font-size: 12px; margin-top: 2px; }
-.stair em { margin-top: 6px; padding: 1px 9px; border-radius: 9px; background: #fff0bd; color: #8a6a1f; font-size: 12px; font-style: normal; line-height: 1.6; white-space: nowrap; }
 .stair small { position: absolute; left: 0; top: -28px; transform: translateX(-50%); font-size: 12px; color: #a98327; background: #fff6d9; padding: 1px 8px; border-radius: 9px; white-space: nowrap; }
 .stage-price[data-step="0"] .stair[data-step="0"], .stage-price[data-step="1"] .stair[data-step="1"], .stage-price[data-step="3"] .stair[data-step="3"] { background: #ffd564; color: #5f3f06; }
 .stage-price[data-step="2"] .stair.best { background: #e8552a; color: #fff; }
