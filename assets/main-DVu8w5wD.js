@@ -559,9 +559,9 @@ ${Ks(In,{kicker:"成片一览",lede:"每期约 3 分钟，没有旁白，文字�
   </div>
 </section>`;function yi(){}const qn=Object.freeze(Object.defineProperty({__proto__:null,BILI:xe,FOLD:F,RED:le,art:na,bili:et,bill:ha,feed:aa,html:Bn,icons:vi,jobs:la,lesson:he,mount:yi,player:ia,reach:ca,red:Je,road:ra,showPhotos:da,stage:oa,tabs:Hn},Symbol.toStringTag,{value:"Module"})),ki=[{entry:"用户分层与转化策略",name:"用户拉新与促活",line:"分层、权益与路径一起设计",done:"按偏好与活跃状态匹配优惠，打通触达到购买。",use:"面向互联网产品的用户激活、召回与转化：先定位用户阻力，再设计利益点、触达节奏与承接页面。",from:"桃桃",to:"business:peach",color:"#f07a4b"},{entry:"新品上市与渠道经营",name:"新品 GTM 全局策略",line:"把局部动作放到整体目标下",done:"整合渠道方案、消费节点、平台资源与价盘，整体目标达成 124%。",use:"面向消费电子新品上市：梳理主推卖点、预售与首发节奏，协调渠道价格、资源和库存承接。",from:"石榴",to:"business:pomegranate",color:"#b3163f"},{entry:"增长实验与投入判断",name:"实验与商业判断",line:"把策略比较接到成本收益",done:"四价梯度比较，形成特定价格带的促销参考。",use:"面向促销、会员权益或市场试点：明确分组与指标，评估购买响应、让利成本和品牌整体增量。",from:"价格实验",to:"business:pricing",color:"#d99a1c"},{entry:"AI 工作流与内容生产",name:"AI 流程设计",line:"把重复工作变成可复用流程",done:"规则分类与批量文案、分阶段双语内容生产。",use:"面向运营与内容团队：梳理高频任务，统一输入输出和审核节点，沉淀模板、组件与工作规则。",from:"两个 AI 工作流",to:"ai:appeals",color:"#2fa37c"}],Yn=[],Gn=`
 <header class="cover cover-about">
-  <figure><img src="/img/profile.webp" alt="陈越的个人照"></figure>
+  <figure><img src="/img/profile.webp" alt="Yue Chen 的个人照"></figure>
   <div><p class="kicker">Who I Am</p>
-  <h2>陈越<small>Yue Chen</small></h2>
+  <h2>Yue Chen</h2>
   <p class="who-role">用户视角 / 增长策略 / 产品运营</p>
   <p class="lede">多年经济学与跨学科研究训练，让我习惯拆解目标、识别约束、分配资源；互联网行业的两段产品运营实习，让我理解内容呈现如何影响用户选择；在品牌方独立负责的多个新品 GTM 增长项目，则让我将用户洞察转化为具体策略，推进跨团队协作、活动上线与业务复盘。</p>
   <p class="lede">我擅长把复杂问题整理成清晰的判断和可执行方案，也持续通过写作、摄影与 AI 创作，提升观察与表达能力，并将有效经验沉淀为可复用工作流。</p></div>
@@ -944,7 +944,7 @@ ${Ks(Xn,{kicker:"The Finished Films",lede:"Each episode runs about three minutes
 <header class="cover cover-about">
   <figure><img src="/img/profile.webp" alt="Portrait of Yue Chen"></figure>
   <div><p class="kicker">Who I Am</p>
-  <h2>Yue Chen<small>陈越</small></h2>
+  <h2>Yue Chen</h2>
   <p class="who-role">User perspective / Growth strategy / Product operations</p>
   <p class="lede">Years of training in economics and interdisciplinary research taught me to break down goals, identify constraints and allocate resources. Two product operations internships in the internet industry showed me how the way content is presented shapes what users choose. Leading several new-product go-to-market growth projects on my own on the brand side taught me to turn user insight into concrete strategy and drive cross-team work, campaign launches and business reviews.</p>
   <p class="lede">I'm good at turning complex problems into clear judgments and workable plans. Through writing, photography and AI-assisted creation I keep sharpening how I observe and express things, and I turn what works into reusable workflows.</p></div>

@@ -1,8 +1,7 @@
 import { en } from "./lang.js";
 
 export const profile = {
-  name: "陈越",
-  latin: "Yue Chen",
+  name: "Yue Chen",
   title: en ? "Yue Chen · Portfolio" : "Yue Chen 全画像",
 };
 
